@@ -16,6 +16,10 @@ export default defineConfig({
         find: /^@k-lopards\/litha-coffee-loader$/,
         replacement: `${rootDir}packages/litha-coffee-loader/src/index.ts`,
       },
+      {
+        find: /^@k-lopards\/litha-coffee-loader\/([\w-]+)$/,
+        replacement: `${rootDir}packages/litha-coffee-loader/src/$1.ts`,
+      },
     ],
   },
   server: {

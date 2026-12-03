@@ -11,5 +11,6 @@ export const routes: RouteObject[] = [
   { path: 'visite', lazy: lazyPage(() => import('./pages/TourPage')) },
   { path: 'expositions/:id', lazy: lazyPage(() => import('./pages/ExhibitionPage')) },
   { path: 'recherche', lazy: lazyPage(() => import('./pages/SearchPage')) },
+  { path: 'profil', lazy: lazyPage(() => import('./pages/ProfilePage')) },
   { path: 'credits', lazy: lazyPage(() => import('./pages/CreditsPage')) },
 ];

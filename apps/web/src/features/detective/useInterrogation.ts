@@ -1,6 +1,11 @@
 import type { DetectiveTurn, TurnResponse, TypingSignals } from '@mnemosyne/core/detective';
 import { useCallback, useRef, useState } from 'react';
+import { useCoffeeLoader } from '../cafe/useCoffeeLoader';
 import { requestTurn } from './api';
+
+/** L'analyse finale seulement : une modale à chaque réplique serait pénible. */
+const LOADER_FROM_ANSWER = 5;
+const LOADER_DELAY_MS = 400;
 
 export type InterrogationPhase = 'idle' | 'waiting' | 'asking' | 'concluded' | 'quit';
 
@@ -19,12 +24,18 @@ export interface InterrogationState {
   latest?: TurnResponse;
 }
 
-export const INITIAL_STATE: InterrogationState = { phase: 'idle', messages: [], turns: [], question: '' };
+export const INITIAL_STATE: InterrogationState = {
+  phase: 'idle',
+  messages: [],
+  turns: [],
+  question: '',
+};
 
-const withMessage = (messages: ChatMessage[], from: ChatMessage['from'], text: string): ChatMessage[] => [
-  ...messages,
-  { id: messages.length + 1, from, text },
-];
+const withMessage = (
+  messages: ChatMessage[],
+  from: ChatMessage['from'],
+  text: string,
+): ChatMessage[] => [...messages, { id: messages.length + 1, from, text }];
 
 export type TurnRequester = (turns: readonly DetectiveTurn[]) => Promise<TurnResponse>;
 
@@ -33,6 +44,7 @@ export function useInterrogation(request: TurnRequester = requestTurn) {
   const [state, setState] = useState<InterrogationState>(INITIAL_STATE);
   /** Change à chaque départ ou redémarrage : une réponse tardive d'un ancien interrogatoire est ignorée. */
   const generation = useRef(0);
+  const loader = useCoffeeLoader({ context: 'argus' });
 
   const ask = useCallback(
     (turns: DetectiveTurn[]) => {
@@ -47,11 +59,13 @@ export function useInterrogation(request: TurnRequester = requestTurn) {
           latest: res,
         }));
       };
-      request(turns)
-        .then(onResult)
-        .catch(() => undefined);
+      const call =
+        turns.length >= LOADER_FROM_ANSWER
+          ? loader.run(() => request(turns), { openDelay: LOADER_DELAY_MS })
+          : request(turns);
+      call.then(onResult).catch(() => undefined);
     },
-    [request],
+    [request, loader],
   );
 
   const start = useCallback(() => {
@@ -64,7 +78,11 @@ export function useInterrogation(request: TurnRequester = requestTurn) {
     (answer: string, signals: TypingSignals) => {
       if (state.phase !== 'asking') return;
       const turns = [...state.turns, { question: state.question, answer, signals }];
-      setState((prev) => ({ ...prev, phase: 'waiting', messages: withMessage(prev.messages, 'visitor', answer) }));
+      setState((prev) => ({
+        ...prev,
+        phase: 'waiting',
+        messages: withMessage(prev.messages, 'visitor', answer),
+      }));
       ask(turns);
     },
     [ask, state.phase, state.question, state.turns],

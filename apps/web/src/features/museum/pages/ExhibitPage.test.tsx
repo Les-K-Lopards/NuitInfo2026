@@ -29,6 +29,8 @@ describe('ExhibitPage', () => {
   it('propose des pistes quand l’œuvre n’existe pas', () => {
     renderAt('/oeuvres/inconnue');
     expect(screen.getByRole('heading', { level: 1, name: 'Œuvre introuvable' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Rechercher une œuvre' }).getAttribute('href')).toBe('/recherche');
+    expect(screen.getByRole('link', { name: 'Rechercher une œuvre' }).getAttribute('href')).toBe(
+      '/recherche',
+    );
   });
 });

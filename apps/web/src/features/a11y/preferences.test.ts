@@ -9,7 +9,9 @@ import {
   systemPrefersReducedMotion,
 } from './preferences';
 
-const fakeWindow = (matches: boolean) => ({ matchMedia: vi.fn(() => ({ matches }) as MediaQueryList) });
+const fakeWindow = (matches: boolean) => ({
+  matchMedia: vi.fn(() => ({ matches }) as MediaQueryList),
+});
 
 describe('systemPrefersReducedMotion', () => {
   it.each([true, false])('suit la préférence système (%s)', (matches) => {
@@ -59,12 +61,19 @@ describe('taille du texte', () => {
 describe('applyA11yPreferences', () => {
   it('pose les attributs lus par les tokens', () => {
     const root = document.createElement('html');
-    applyA11yPreferences({ ...defaultA11yPreferences(false), textScale: 1.5, highContrast: true, easyReading: true }, root);
+    applyA11yPreferences(
+      { ...defaultA11yPreferences(false), textScale: 1.5, highContrast: true, easyReading: true },
+      root,
+    );
     expect(root.style.getPropertyValue('--text-scale')).toBe('1.5');
     expect(root.dataset).toMatchObject({ contrast: 'high', easyReading: 'true', motion: 'full' });
 
     applyA11yPreferences(defaultA11yPreferences(true), root);
-    expect(root.dataset).toMatchObject({ contrast: 'normal', easyReading: 'false', motion: 'reduce' });
+    expect(root.dataset).toMatchObject({
+      contrast: 'normal',
+      easyReading: 'false',
+      motion: 'reduce',
+    });
   });
 
   it('agit sur <html> par défaut', () => {

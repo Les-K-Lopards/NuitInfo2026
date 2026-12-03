@@ -9,7 +9,11 @@ function setup(overrides = {}) {
   const onChange = vi.fn();
   const onReset = vi.fn();
   const view = render(
-    <A11ySettingsForm preferences={{ ...defaultA11yPreferences(false), ...overrides }} onChange={onChange} onReset={onReset} />,
+    <A11ySettingsForm
+      preferences={{ ...defaultA11yPreferences(false), ...overrides }}
+      onChange={onChange}
+      onReset={onReset}
+    />,
   );
   return { ...view, onChange, onReset };
 }

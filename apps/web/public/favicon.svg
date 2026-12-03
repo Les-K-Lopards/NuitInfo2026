@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Jeton Mnémosyne">
+  <circle cx="16" cy="16" r="15" fill="#e9b949"/>
+  <circle cx="16" cy="16" r="10" fill="#14111f" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="16" y="20.5" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#e9b949">M</text>
+</svg>

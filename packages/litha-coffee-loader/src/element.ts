@@ -4,7 +4,7 @@ import type { CoffeeDrink, CoffeeLoaderEventType, ReducedMotionSetting } from '.
 /** Nom de balise par défaut du Web Component. */
 export const ELEMENT_TAG = 'litha-coffee-loader';
 
-const OBSERVED_ATTRIBUTES = ['open', 'progress', 'heading', 'message', 'drink', 'dismissible', 'reduced-motion'];
+const OBSERVED_ATTRIBUTES = ['open', 'progress', 'heading', 'message', 'drink', 'dismissible', 'sound', 'reduced-motion'];
 const FORWARDED_EVENTS: readonly CoffeeLoaderEventType[] = ['open', 'progress', 'complete', 'cancel', 'close'];
 const DRINKS: readonly CoffeeDrink[] = ['espresso', 'lungo', 'cappuccino', 'latte'];
 
@@ -123,6 +123,9 @@ function createElementClass(base: typeof HTMLElement): CustomElementConstructor 
         case 'dismissible':
           loader.setDismissible(value !== null);
           break;
+        case 'sound':
+          loader.setSound(value !== null);
+          break;
         default:
           loader.setReducedMotion(parseMotion(value));
       }
@@ -136,6 +139,7 @@ function createElementClass(base: typeof HTMLElement): CustomElementConstructor 
         progress: parseProgress(this.getAttribute('progress')) ?? undefined,
         drink: parseDrink(this.getAttribute('drink')),
         dismissible: this.hasAttribute('dismissible'),
+        sound: this.hasAttribute('sound'),
         reducedMotion: parseMotion(this.getAttribute('reduced-motion')),
       });
       const message = this.getAttribute('message');

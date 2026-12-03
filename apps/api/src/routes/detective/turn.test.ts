@@ -100,6 +100,11 @@ describe('judgeEvidence', () => {
 });
 
 describe('schémas', () => {
+  it('accepte une réplique complète d’Argus (pique + question) comme question suivante', () => {
+    const longReply = `${'p'.repeat(400)} ${'q'.repeat(400)}`;
+    expect(turnRequestSchema.safeParse({ turns: [{ question: longReply, answer: 'ok', signals }] }).success).toBe(true);
+  });
+
   it('refuse les entrées hors limites', () => {
     expect(turnRequestSchema.safeParse(request(Array.from({ length: 9 }, () => 'x'))).success).toBe(false);
     expect(turnRequestSchema.safeParse(request(['x'.repeat(2001)])).success).toBe(false);

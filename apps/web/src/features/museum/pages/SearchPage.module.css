@@ -1,0 +1,42 @@
+.filters {
+  display: block;
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-weight: var(--font-weight-bold);
+}
+
+.field input,
+.field select {
+  min-height: var(--target-min-size);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.count {
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-bold);
+}

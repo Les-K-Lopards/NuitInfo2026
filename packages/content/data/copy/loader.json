@@ -1,0 +1,10 @@
+{
+  "loading_init": "Initialisation des archives Mnémosyne…",
+  "loading_calibrating": "Calibrage de la ligne temporelle 2006 → 2046…",
+  "loading_memories": "Extraction des souvenirs du futur…",
+  "loading_archive_era": "Ouverture des archives numériques (2006–2026)…",
+  "loading_future_era": "Projection des artefacts prospectifs (2027–2046)…",
+  "loading_ready": "Le musée Mnémosyne est prêt. Bienvenue.",
+  "loading_error": "Une interférence temporelle ralentit le chargement. Veuillez patienter.",
+  "loading_skip": "Passer l'introduction"
+}

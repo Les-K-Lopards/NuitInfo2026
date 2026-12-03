@@ -47,7 +47,8 @@ describe('stripCssComments', () => {
 
 describe('parseColorTokens', () => {
   it('lit chaque bloc et ignore les valeurs non hexadécimales', () => {
-    const themes = parseColorTokens(`/* c */ .a { /* d : e */ --color-x: #112233; --color-y: rgb(0 0 0); --space: #000000; }
+    const themes =
+      parseColorTokens(`/* c */ .a { /* d : e */ --color-x: #112233; --color-y: rgb(0 0 0); --space: #000000; }
       .b { color: red; }`);
     expect([...themes.entries()]).toEqual([['.a', { x: '#112233' }]]);
   });
@@ -55,7 +56,9 @@ describe('parseColorTokens', () => {
 
 describe('auditContrast', () => {
   it('signale un couple insuffisant', () => {
-    const failures = auditContrast({ a: '#777777', b: '#ffffff' }, [{ foreground: 'a', background: 'b', minimum: AA_TEXT }]);
+    const failures = auditContrast({ a: '#777777', b: '#ffffff' }, [
+      { foreground: 'a', background: 'b', minimum: AA_TEXT },
+    ]);
     expect(failures).toHaveLength(1);
   });
 

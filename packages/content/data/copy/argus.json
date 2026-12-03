@@ -1,0 +1,10 @@
+{
+  "argus_greeting": "Bonjour, je suis Argus, détective des archives. Quelle énigme temporelle souhaitez-vous résoudre ?",
+  "argus_placeholder": "Posez votre question à Argus…",
+  "argus_thinking": "Argus consulte les registres 2006–2046…",
+  "argus_clue_found": "Indice repéré ! Vérifiez la date et la source de cet artefact.",
+  "argus_no_clue": "Aucune trace directe dans ce dossier. Essayez avec un autre mot-clé ou une autre époque.",
+  "argus_error": "La liaison avec les archives est momentanément perturbée. Réessayez dans un instant.",
+  "argus_hint_prompt": "Besoin d'un coup de pouce ? Demandez-moi un indice sur la salle actuelle.",
+  "argus_disclaimer": "Les réponses d'Argus sont générées pour vous guider dans l'enquête."
+}

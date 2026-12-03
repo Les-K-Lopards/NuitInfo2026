@@ -1,0 +1,7 @@
+{
+  "error_404_code": "404",
+  "error_404_title": "Souvenir introuvable dans la ligne temporelle",
+  "error_404_description": "Cette page semble avoir été effacée ou n'a pas encore été archivée entre 2006 et 2046.",
+  "error_404_cta_home": "Retourner à l'accueil du musée",
+  "error_404_cta_explore": "Explorer la galerie"
+}

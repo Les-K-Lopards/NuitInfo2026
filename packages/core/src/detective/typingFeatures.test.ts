@@ -43,12 +43,15 @@ describe('extractTypingEvidence', () => {
   });
 
   it('atténue les indices de frappe quand une aide technique est déclarée', () => {
-    const [e] = extractTypingEvidence(makeSignals({ keystrokes: 0, assistiveTech: true }), ANSWER_40, 3);
+    const [e] = extractTypingEvidence(makeSignals({ tabSwitches: 1, assistiveTech: true }), ANSWER_40, 3);
     expect(e).toEqual({
-      id: 'no-typing:3',
-      weight: 0.6,
-      reason: 'Réponse 3 : 40 caractères apparus sans une seule frappe ni collage (atténué : aide technique déclarée).',
+      id: 'tab-switch:3',
+      weight: 0.12,
+      reason: 'Réponse 3 : 1 départ vers un autre onglet pendant la réponse (atténué : aide technique déclarée).',
     });
+    expect(extractTypingEvidence(makeSignals({ keystrokes: 0, assistiveTech: true }), ANSWER_40, 3)).toEqual([]);
+    const ids = extractTypingEvidence(makeSignals({ keystrokes: 5, assistiveTech: true }), ANSWER_40, 3).map((x) => x.id);
+    expect(ids).not.toContain('keystrokes:3');
   });
 
   it('accorde le pluriel des collages et des onglets', () => {

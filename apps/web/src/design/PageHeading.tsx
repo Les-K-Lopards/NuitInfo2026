@@ -18,17 +18,21 @@ export type PageHeadingProps = Readonly<{
  * Titre principal (`h1`) de chaque page. À chaque changement de route, il reçoit le focus :
  * le lecteur d'écran annonce la nouvelle page et la tabulation repart du contenu.
  * Au premier chargement, le focus reste au début du document (lien d'évitement).
+ * Un simple changement de paramètres (`?q=…` d'une recherche) ne déplace pas le focus.
  */
 export function PageHeading({ children, documentTitle, eyebrow, className, id }: PageHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const location = useLocation();
+  const { key, pathname } = useLocation();
+  const skipFocus = useRef(key === 'default');
   usePageTitle(documentTitle ?? (typeof children === 'string' ? children : undefined));
 
   useEffect(() => {
-    if (location.key !== 'default') {
-      ref.current?.focus();
+    if (skipFocus.current) {
+      skipFocus.current = false;
+      return;
     }
-  }, [location.key]);
+    ref.current?.focus();
+  }, [pathname]);
 
   return (
     <header className={[styles.header, className].filter(Boolean).join(' ')}>

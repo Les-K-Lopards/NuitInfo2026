@@ -35,9 +35,15 @@ describe('SiteHeader et SiteFooter', () => {
     expect(screen.getByRole('contentinfo')).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navigation principale' });
     expect(within(nav).getAllByRole('link')).toHaveLength(MAIN_NAV.length);
-    expect(within(nav).getByRole('link', { name: /Frise/ }).getAttribute('aria-current')).toBe('page');
-    expect(screen.getByRole('link', { name: /1\s234 jetons de mémoire/ }).getAttribute('href')).toBe('/casino');
-    expect(screen.getByRole('link', { name: /Code source/ }).getAttribute('rel')).toBe('noopener noreferrer');
+    expect(within(nav).getByRole('link', { name: /Frise/ }).getAttribute('aria-current')).toBe(
+      'page',
+    );
+    expect(
+      screen.getByRole('link', { name: /1\s234 jetons de mémoire/ }).getAttribute('href'),
+    ).toBe('/casino');
+    expect(screen.getByRole('link', { name: /Code source/ }).getAttribute('rel')).toBe(
+      'noopener noreferrer',
+    );
     await expectNoAxeViolations(container);
   });
 
@@ -52,6 +58,8 @@ describe('SiteHeader et SiteFooter', () => {
 
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('link', { name: /Salles/ }));
-    expect(screen.getByRole('button', { name: /Menu/ }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('button', { name: /Menu/ }).getAttribute('aria-expanded')).toBe(
+      'false',
+    );
   });
 });

@@ -2,7 +2,7 @@ import type { DetectiveTurn } from '@mnemosyne/core/detective';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
-import { useCasinoStore } from '../../casino/store';
+import { useCasinoStore, VIP_BONUS } from '../../casino/store';
 import { localTurn } from '../api';
 import ArgusPage, { VIP_REWARD } from './ArgusPage';
 
@@ -90,7 +90,7 @@ describe('ArgusPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Verdict d’Argus : Humain/ })).toBeInTheDocument();
     expect(screen.getByText(/Statut VIP accordé/)).toBeInTheDocument();
     expect(useCasinoStore.getState().vip).toBe(true);
-    expect(useCasinoStore.getState().balance).toBe(100 + VIP_REWARD);
+    expect(useCasinoStore.getState().balance).toBe(100 + VIP_BONUS + VIP_REWARD);
     expect(screen.queryByRole('button', { name: 'Quitter l’interrogatoire' })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -1,14 +1,20 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LEARNING_REWARDS } from '@mnemosyne/core/casino';
 import { makeExhibit } from '../../../../../packages/core/src/museum/search.fixtures';
 import { expectNoAxeViolations } from '../../lib/axe';
 import { useA11yStore } from '../a11y/store';
 import { useCasinoStore } from '../casino/store';
 import { ExhibitCard, spokenText } from './ExhibitCard';
-import { QUIZ_REWARD, READ_REWARD, useVisitStore } from './visitStore';
+import { useVisitStore } from './visitStore';
 
-const quiz = { question: 'En quelle année ?', choices: ['2005', '2007', '2009'], answerIndex: 1, explanation: 'Présenté en janvier 2007.' };
+const quiz = {
+  question: 'En quelle année ?',
+  choices: ['2005', '2007', '2009'],
+  answerIndex: 1,
+  explanation: 'Présenté en janvier 2007.',
+};
 const archive = makeExhibit({
   id: 'smartphone',
   title: 'Le smartphone tactile',
@@ -18,7 +24,13 @@ const archive = makeExhibit({
   happyAccident: true,
   quiz,
 });
-const future = makeExhibit({ id: 'jardins', title: 'Jardins lunaires', year: 2041, era: 'future', sources: [] });
+const future = makeExhibit({
+  id: 'jardins',
+  title: 'Jardins lunaires',
+  year: 2041,
+  era: 'future',
+  sources: [],
+});
 
 beforeEach(() => {
   useVisitStore.getState().reset();
@@ -37,7 +49,7 @@ describe('ExhibitCard', () => {
     expect(screen.getByText(/Archive 2007/)).toBeTruthy();
     expect(screen.getByText('Hasard heureux')).toBeTruthy();
     expect(screen.getByText('Souvenir fragile')).toBeTruthy();
-    expect(useCasinoStore.getState().balance).toBe(balance + READ_REWARD);
+    expect(useCasinoStore.getState().balance).toBe(balance + LEARNING_REWARDS['exhibit-read']);
     await expectNoAxeViolations(container);
   });
 
@@ -47,7 +59,7 @@ describe('ExhibitCard', () => {
     await userEvent.click(screen.getByRole('radio', { name: '2007' }));
     await userEvent.click(screen.getByRole('button', { name: 'Valider ma réponse' }));
     expect(screen.getByRole('status').textContent).toContain('Bonne réponse');
-    expect(useCasinoStore.getState().balance).toBe(before + QUIZ_REWARD);
+    expect(useCasinoStore.getState().balance).toBe(before + LEARNING_REWARDS['quiz-passed']);
     expect(screen.getByText('Souvenir stabilisé')).toBeTruthy();
   });
 

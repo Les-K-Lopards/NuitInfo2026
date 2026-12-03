@@ -29,6 +29,19 @@ describe('requestTurn', () => {
   });
 });
 
+describe('délai maximal', () => {
+  it('abandonne un serveur muet et rejoue le moteur localement', async () => {
+    const hanging = vi.fn<typeof fetch>(
+      (_url, init) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new DOMException('délai', 'TimeoutError')));
+        }),
+    );
+    const res = await requestTurn(turns, hanging, 10);
+    expect(res.source).toBe('offline');
+  });
+});
+
 describe('textes et fichiers', () => {
   it('fournit tous les textes par défaut', () => {
     expect(argusCopy()).toEqual(DEFAULT_ARGUS_COPY);

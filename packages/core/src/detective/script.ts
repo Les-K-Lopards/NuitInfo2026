@@ -71,6 +71,11 @@ export const TAUNTS: Readonly<Record<string, readonly string[]>> = {
   'corrections+': ['Pas une seule correction. Vous ne vous trompez jamais ? Moi si, parfois.'],
   'corrections-': ['Vous vous êtes corrigé plusieurs fois. Hésitant, comme un humain… ou comme quelqu’un qui veut le paraître.'],
   empty: ['Le silence. Stratégie risquée, mais très humaine.'],
+  'lipogram+': ['Pas un seul « e ». Impressionnant. Un peu trop, même.'],
+  'lipogram-': ['Quelques « e » se sont échappés. Ça m’arrive aussi, rassurez-vous.'],
+  'refused-error+': ['Je vous demandais une erreur, et vous me servez la bonne réponse. Les machines détestent se tromper exprès.'],
+  'refused-error-': ['Belle faute, bien assumée. Voilà qui est humain.'],
+  restate: ['Vous reformulez ma question avant d’y répondre ? Je la connais, c’est moi qui l’ai posée.'],
 };
 
 export const NEUTRAL_TAUNTS: readonly string[] = [

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { DetectiveTurn, Evidence } from './contract';
 import { offlineLine, pickQuestion, pickTaunt, seedFrom, shorten } from './director';
 import { AI_ANSWERS, HUMAN_ANSWERS, humanSignals, makeSignals, pastedSignals, turnsFrom } from './fixtures';
-import { OPENING, QUESTIONS, STRATEGY_ORDER, VERDICT_LINES } from './script';
+import { NEUTRAL_TAUNTS, OPENING, QUESTIONS, STRATEGY_ORDER, VERDICT_LINES } from './script';
 import { assess } from './session';
 
 const ev = (id: string, weight: number, quote?: string): Evidence => ({ id, weight, reason: id, ...(quote ? { quote } : {}) });
@@ -84,5 +84,29 @@ describe('mise en scène hors ligne d’Argus', () => {
     const line = offlineLine(turns, assess(turns));
     expect(line.question).toBeUndefined();
     expect(line.reply.endsWith(VERDICT_LINES.ia)).toBe(true);
+  });
+});
+
+describe('piques des consignes', () => {
+  it.each([
+    [ev('refused-error:1', 0.6), 'détestent se tromper'],
+    [ev('refused-error:1', -0.3), 'Belle faute'],
+    [ev('lipogram:1', 0.4), 'Pas un seul'],
+    [ev('restate:1', 0.5), 'reformulez'],
+  ])('pique adaptée (%#)', (evidence, expected) => {
+    expect(pickTaunt([evidence], 1, 0)).toContain(expected);
+  });
+});
+
+describe('pas de redite', () => {
+  it('passe à l’indice suivant quand la pique a déjà été dite', () => {
+    const evidence = [ev('no-typing:2', 2), ev('em-dash:2', 0.7)];
+    const said = ['Le texte est apparu sans une seule touche. Télépathie ou téléguidage ? Question ?'];
+    expect(pickTaunt(evidence, 2, 0, said)).toContain('tiret cadratin');
+  });
+
+  it('varie les piques neutres, puis accepte de se répéter quand tout a été dit', () => {
+    expect(pickTaunt([], 1, 0, ['Hmm. Rien qui vous trahisse… pour l’instant.'])).toBe('Je vous observe. Continuez.');
+    expect(pickTaunt([], 1, 0, [NEUTRAL_TAUNTS.join(' ')])).toBe(NEUTRAL_TAUNTS[0]);
   });
 });

@@ -12,19 +12,31 @@ interface ToggleSpec {
 }
 
 const TOGGLES: readonly ToggleSpec[] = [
-  { key: 'highContrast', label: 'Contraste élevé', hint: 'Fond noir, texte blanc, accents jaunes et contours épais.' },
+  {
+    key: 'highContrast',
+    label: 'Contraste élevé',
+    hint: 'Fond noir, texte blanc, accents jaunes et contours épais.',
+  },
   {
     key: 'easyReading',
     label: 'Lecture facilitée',
     hint: 'Interlignage, espacement des lettres et des mots augmentés, lignes plus courtes.',
   },
-  { key: 'reducedMotion', label: 'Animations réduites', hint: 'Coupe les animations, la roue s’arrête aussitôt.' },
+  {
+    key: 'reducedMotion',
+    label: 'Animations réduites',
+    hint: 'Coupe les animations, la roue s’arrête aussitôt.',
+  },
   {
     key: 'easyReadByDefault',
     label: 'Textes faciles à lire (FALC) par défaut',
     hint: 'Les cartels s’ouvrent sur la version en phrases courtes et mots simples.',
   },
-  { key: 'audio', label: 'Lecture audio des cartels', hint: 'Affiche un bouton « Écouter » (synthèse vocale de votre navigateur).' },
+  {
+    key: 'audio',
+    label: 'Lecture audio des cartels',
+    hint: 'Affiche un bouton « Écouter » (synthèse vocale de votre navigateur).',
+  },
 ];
 
 export type A11ySettingsFormProps = Readonly<{

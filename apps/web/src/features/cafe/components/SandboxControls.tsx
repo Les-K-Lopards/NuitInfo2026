@@ -10,7 +10,7 @@ interface SandboxControlsProps {
 
 type TextKey = 'title' | 'message';
 type ColorKey = 'primary' | 'coffee' | 'surface';
-type FlagKey = 'indeterminate' | 'reducedMotion' | 'dismissible';
+type FlagKey = 'indeterminate' | 'reducedMotion' | 'dismissible' | 'sound';
 
 const TEXT_FIELDS: ReadonlyArray<{ key: TextKey; label: string; hint?: string }> = [
   { key: 'title', label: 'Titre de la modale' },
@@ -27,6 +27,7 @@ const FLAG_FIELDS: ReadonlyArray<{ key: FlagKey; label: string }> = [
   { key: 'indeterminate', label: 'Mode indéterminé (durée inconnue)' },
   { key: 'reducedMotion', label: 'Aperçu « mouvement réduit »' },
   { key: 'dismissible', label: 'Refermable (Échap et bouton « Annuler »)' },
+  { key: 'sound', label: 'Carillon à « Votre café est prêt ! » (son coupé par défaut)' },
 ];
 
 const DRINKS = Object.keys(DRINK_LABELS) as CoffeeDrink[];

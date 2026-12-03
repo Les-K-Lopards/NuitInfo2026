@@ -29,10 +29,6 @@
   min-height: var(--target-min-size);
 }
 
-.external {
-  font-size: var(--font-size-xs);
-}
-
 .note {
   margin: 0;
   color: var(--color-text-muted);

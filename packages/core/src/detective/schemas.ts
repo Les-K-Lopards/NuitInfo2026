@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 export const MAX_ANSWER_CHARS = 2000;
-export const MAX_QUESTION_CHARS = 800;
+/** Une réplique d'Argus = pique (≤ 400) + question (≤ 400), ou la présentation suivie d'une question. */
+export const MAX_QUESTION_CHARS = 1200;
 const MAX_MS = 24 * 60 * 60 * 1000;
 const count = z.number().int().min(0).max(1_000_000);
 

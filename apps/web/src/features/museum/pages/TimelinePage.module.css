@@ -1,0 +1,70 @@
+.era {
+  margin-block: var(--space-7);
+}
+
+.era[data-era='future'] {
+  padding-top: var(--space-6);
+  border-top: 4px solid var(--color-accent);
+}
+
+.eraTitle {
+  color: var(--color-archive);
+}
+
+.era[data-era='future'] .eraTitle {
+  color: var(--color-future);
+}
+
+.years {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+  border-left: 3px solid var(--color-archive);
+}
+
+.era[data-era='future'] .years {
+  border-left-style: dashed;
+  border-left-color: var(--color-future);
+}
+
+.year {
+  position: relative;
+  margin-bottom: var(--space-5);
+}
+
+.yearTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+.dot {
+  position: absolute;
+  left: calc(-1 * var(--space-6) - 0.6rem);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  background-color: var(--color-archive);
+}
+
+.year[data-era='future'] .dot {
+  background-color: var(--color-future);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary {
+  color: var(--color-text-muted);
+}

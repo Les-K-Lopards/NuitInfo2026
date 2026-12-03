@@ -1,5 +1,5 @@
 import type { DetectiveTurn, Evidence, Verdict } from './contract';
-import { analyzeTurn, buildVerdict, probabilityFromEvidence, sessionEvidence } from './scoring';
+import { analyzeTurn, buildVerdict, dampRepeats, probabilityFromEvidence, sessionEvidence } from './scoring';
 import { EARLY_CERTAINTY, MAX_TURNS, MIN_TURNS } from './weights';
 
 export interface Assessment {
@@ -19,7 +19,7 @@ export function shouldConclude(answers: number, probabilityAi: number): boolean 
 /** Indices du moteur seul (texte, frappe, ensemble) sur les 8 premières réponses. */
 export function heuristicEvidence(allTurns: readonly DetectiveTurn[]): Evidence[] {
   const turns = allTurns.slice(0, MAX_TURNS);
-  return [...turns.flatMap((turn, i) => analyzeTurn(turn, i + 1)), ...sessionEvidence(turns)];
+  return [...dampRepeats(turns.flatMap((turn, i) => analyzeTurn(turn, i + 1))), ...sessionEvidence(turns)];
 }
 
 /**

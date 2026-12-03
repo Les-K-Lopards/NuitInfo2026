@@ -23,6 +23,7 @@ export const MAIN_NAV: readonly NavItem[] = [
 /** Liens du pied de page (la page jury reste discrète). */
 export const FOOTER_NAV: readonly NavItem[] = [
   { to: '/recherche', label: 'Rechercher une œuvre', icon: '🔎' },
+  { to: '/profil', label: 'Mon profil', icon: '👤' },
   { to: '/accessibilite', label: 'Accessibilité et réglages', icon: '♿' },
   { to: '/credits', label: 'Crédits et licences', icon: '📜' },
   { to: '/jury', label: 'Espace jury', icon: '⚖️' },

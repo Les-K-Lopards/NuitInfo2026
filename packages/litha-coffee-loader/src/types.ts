@@ -59,6 +59,8 @@ export interface CoffeeLoaderOptions {
   drink?: CoffeeDrink;
   /** Échap et bouton « Annuler » ferment la modale. Par défaut `false`. */
   dismissible?: boolean;
+  /** Carillon synthétisé à « Votre café est prêt ! ». Coupé par défaut (`false`). */
+  sound?: boolean;
   /** Gestion du mouvement réduit. Par défaut `auto`. */
   reducedMotion?: ReducedMotionSetting;
   /** Élément qui accueille la modale. Par défaut `document.body`. */

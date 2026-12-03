@@ -16,7 +16,13 @@ function Harness({ onClose }: Readonly<{ onClose?: () => void }>) {
       <button type="button" onClick={() => setOpen(true)}>
         Ouvrir
       </button>
-      <Dialog open={open} onClose={close} title="Règles du jeu" description="Aucun argent réel." actions={<span>Action</span>}>
+      <Dialog
+        open={open}
+        onClose={close}
+        title="Règles du jeu"
+        description="Aucun argent réel."
+        actions={<span>Action</span>}
+      >
         <p>Les jetons ne s'achètent pas.</p>
       </Dialog>
     </>

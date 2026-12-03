@@ -15,8 +15,15 @@ export type LiveRegionProps = Readonly<{
  * Montez-la dès l'affichage de la page, vide, puis changez `message` : une région créée
  * en même temps que son texte n'est pas toujours annoncée.
  */
-export function LiveRegion({ message, politeness = 'polite', visible = false, className }: LiveRegionProps) {
-  const classes = [visible ? undefined : visuallyHiddenClassName, className].filter(Boolean).join(' ');
+export function LiveRegion({
+  message,
+  politeness = 'polite',
+  visible = false,
+  className,
+}: LiveRegionProps) {
+  const classes = [visible ? undefined : visuallyHiddenClassName, className]
+    .filter(Boolean)
+    .join(' ');
   return (
     <div
       role={politeness === 'assertive' ? 'alert' : 'status'}

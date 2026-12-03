@@ -64,7 +64,10 @@ export interface ContrastFailure extends ContrastPair {
 }
 
 /** Renvoie les couples qui n'atteignent pas leur minimum (liste vide = thème conforme AA). */
-export function auditContrast(tokens: ColorTokens, pairs: readonly ContrastPair[] = CONTRAST_PAIRS): ContrastFailure[] {
+export function auditContrast(
+  tokens: ColorTokens,
+  pairs: readonly ContrastPair[] = CONTRAST_PAIRS,
+): ContrastFailure[] {
   return pairs
     .map((pair) => {
       const foreground = tokens[pair.foreground];

@@ -10,7 +10,8 @@ const TABS = [
   { id: 'falc', label: 'Facile à lire', content: <p>Texte facile</p> },
 ];
 
-const selectedTab = () => screen.getAllByRole('tab').find((tab) => tab.getAttribute('aria-selected') === 'true');
+const selectedTab = () =>
+  screen.getAllByRole('tab').find((tab) => tab.getAttribute('aria-selected') === 'true');
 
 describe('nextTabIndex', () => {
   it.each([

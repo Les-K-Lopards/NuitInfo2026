@@ -27,7 +27,9 @@ export function defaultPreferences(): A11yPreferences {
 }
 
 function sanitize(changes: Partial<A11yPreferences>): Partial<A11yPreferences> {
-  return changes.textScale === undefined ? changes : { ...changes, textScale: clampTextScale(changes.textScale) };
+  return changes.textScale === undefined
+    ? changes
+    : { ...changes, textScale: clampTextScale(changes.textScale) };
 }
 
 /** Réglages d'accessibilité du visiteur, mémorisés dans son navigateur (clé `mnemosyne-a11y`). */

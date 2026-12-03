@@ -8,7 +8,14 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 export const workspaceAliases = [
   { find: /^@mnemosyne\/core\/(\w+)$/, replacement: `${rootDir}packages/core/src/$1/index.ts` },
   { find: /^@mnemosyne\/content$/, replacement: `${rootDir}packages/content/src/index.ts` },
-  { find: /^@k-lopards\/litha-coffee-loader$/, replacement: `${rootDir}packages/litha-coffee-loader/src/index.ts` },
+  {
+    find: /^@k-lopards\/litha-coffee-loader$/,
+    replacement: `${rootDir}packages/litha-coffee-loader/src/index.ts`,
+  },
+  {
+    find: /^@k-lopards\/litha-coffee-loader\/([\w-]+)$/,
+    replacement: `${rootDir}packages/litha-coffee-loader/src/$1.ts`,
+  },
 ];
 
 export default defineConfig({
@@ -30,14 +37,25 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['apps/api/src/**/*.test.ts', 'packages/*/src/**/*.test.{ts,tsx}', 'api/**/*.test.ts'],
+          include: [
+            'apps/api/src/**/*.test.ts',
+            'packages/*/src/**/*.test.{ts,tsx}',
+            'api/**/*.test.ts',
+          ],
         },
       },
     ],
     coverage: {
       provider: 'v8',
       include: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}', 'api/**/*.ts'],
-      exclude: ['**/*.test.*', '**/*.spec.*', '**/test/**', '**/tests/**', '**/*.d.ts', '**/dist/**'],
+      exclude: [
+        '**/*.test.*',
+        '**/*.spec.*',
+        '**/test/**',
+        '**/tests/**',
+        '**/*.d.ts',
+        '**/dist/**',
+      ],
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: 'coverage',
     },

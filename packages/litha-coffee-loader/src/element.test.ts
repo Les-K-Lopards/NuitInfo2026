@@ -56,6 +56,7 @@ describe('<litha-coffee-loader>', () => {
       message: 'Les salles arrivent',
       drink: 'latte',
       dismissible: '',
+      sound: '',
       'reduced-motion': '',
     });
     const dialog = dialogOf(element);
@@ -86,6 +87,7 @@ describe('<litha-coffee-loader>', () => {
     element.setAttribute('drink', 'inconnue');
     expect(dialogOf(element).dataset.drink).toBe('espresso');
     element.setAttribute('dismissible', '');
+    element.setAttribute('sound', '');
     element.setAttribute('reduced-motion', 'never');
     expect(element.loader.reducedMotion).toBe(false);
     element.setAttribute('reduced-motion', 'always');

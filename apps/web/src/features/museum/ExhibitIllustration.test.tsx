@@ -6,7 +6,13 @@ import { ExhibitIllustration } from './ExhibitIllustration';
 describe('ExhibitIllustration', () => {
   it('est une image nommée par son texte alternatif', async () => {
     const { container } = render(
-      <ExhibitIllustration exhibitId="rosetta" motif="orbit" alt="Une sonde en orbite autour d’une comète" fragile className="x" />,
+      <ExhibitIllustration
+        exhibitId="rosetta"
+        motif="orbit"
+        alt="Une sonde en orbite autour d’une comète"
+        fragile
+        className="x"
+      />,
     );
     const image = screen.getByRole('img', { name: 'Une sonde en orbite autour d’une comète' });
     expect(image.getAttribute('data-family')).toBe('orbit');

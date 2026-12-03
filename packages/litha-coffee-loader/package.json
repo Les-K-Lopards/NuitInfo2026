@@ -12,7 +12,9 @@
     "web-component",
     "dialog",
     "accessibility",
-    "a11y"
+    "a11y",
+    "react",
+    "vue"
   ],
   "license": "MIT",
   "author": "Les K-Lopards",
@@ -38,6 +40,14 @@
       "types": "./dist/auto.d.ts",
       "import": "./dist/auto.js"
     },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -55,5 +65,20 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

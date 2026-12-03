@@ -8,7 +8,10 @@ export type SkipLinkProps = Readonly<{
 }>;
 
 /** Premier élément focalisable de la page : saute l'en-tête et la navigation. */
-export function SkipLink({ targetId = MAIN_CONTENT_ID, children = 'Aller au contenu' }: SkipLinkProps) {
+export function SkipLink({
+  targetId = MAIN_CONTENT_ID,
+  children = 'Aller au contenu',
+}: SkipLinkProps) {
   return (
     <a className={styles.skipLink} href={`#${targetId}`}>
       {children}

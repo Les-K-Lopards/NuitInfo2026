@@ -1,5 +1,6 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Button, LiveRegion } from '../../design';
+import { useCoffeeLoader } from '../cafe/useCoffeeLoader';
 import { messageOf, proposeMemory, type MemoryDraft, type ProposalStatus } from './api';
 import styles from './MemoryForm.module.css';
 
@@ -25,6 +26,7 @@ export function MemoryForm({ onPublished }: MemoryFormProps) {
   const [draft, setDraft] = useState<MemoryDraft>(EMPTY);
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const loader = useCoffeeLoader({ context: 'guestbook' });
 
   const update =
     (field: keyof MemoryDraft) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -36,7 +38,7 @@ export function MemoryForm({ onPublished }: MemoryFormProps) {
     setSending(true);
     setFeedback(null);
     try {
-      const result = await proposeMemory(draft);
+      const result = await loader.run(() => proposeMemory(draft), { openDelay: 400 });
       setFeedback({ tone: result.status, message: result.message });
       if (result.status !== 'rejected') {
         setDraft(EMPTY);

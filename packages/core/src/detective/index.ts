@@ -11,3 +11,5 @@ export * from './typingFeatures';
 export * from './weights';
 export * from './report';
 export * from './typingRecorder';
+export * from './contradictions';
+export * from './calibration';

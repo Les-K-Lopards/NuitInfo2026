@@ -40,6 +40,17 @@ describe('PageHeading', () => {
     expect(document.title).toBe(`Frise · ${APP_NAME}`);
   });
 
+  it('ne vole pas le focus quand seuls les paramètres changent', async () => {
+    const router = createMemoryRouter([
+      { path: '/', element: <Page title="Recherche" to="/?q=robot" /> },
+    ]);
+    render(<RouterProvider router={router} />);
+    const link = screen.getByRole('link', { name: 'Suivant' });
+    await userEvent.click(link);
+    expect(router.state.location.search).toBe('?q=robot');
+    expect(document.activeElement).toBe(link);
+  });
+
   it('accepte un titre d’onglet explicite pour un titre riche', () => {
     const router = createMemoryRouter([
       {

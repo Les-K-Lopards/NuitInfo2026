@@ -1,0 +1,15 @@
+{
+  "museum_title": "Mnémosyne — Le Musée des souvenirs du futur",
+  "museum_subtitle": "Voyage interactif entre archives réelles (2006–2026) et fictions optimistes (2027–2046)",
+  "nav_home": "Accueil",
+  "nav_gallery": "Galerie",
+  "nav_casino": "Salon Fortuna",
+  "nav_detective": "Enquête Argus",
+  "nav_accessibility": "Accessibilité",
+  "era_archive_badge": "Archive réelle (2006–2026)",
+  "era_future_badge": "Fiction optimiste (2027–2046)",
+  "toggle_2d_view": "Basculer en vue 2D accessible",
+  "toggle_3d_view": "Basculer en vue 3D",
+  "sound_muted": "Son coupé (activable à tout moment)",
+  "footer_credits": "Équipe Les K-Lopards · Nuit de l'Info 2026"
+}

@@ -1,0 +1,11 @@
+{
+  "fortuna_welcome": "Bienvenue au Salon Fortuna. Ici, chaque tirage est transparent et sans argent réel.",
+  "fortuna_rules_summary": "Misez des jetons de mémoire gratuits pour débloquer des anecdotes rares du musée.",
+  "fortuna_spin_start": "La roue des probabilités tourne… Bonne chance !",
+  "fortuna_win_common": "Bravo ! Vous remportez un fragment d'archive.",
+  "fortuna_win_rare": "Coup de maître ! Un souvenir rare vient d'être ajouté à votre collection.",
+  "fortuna_win_jackpot": "Jackpot temporel ! Vous débloquez un artefact légendaire de 2046.",
+  "fortuna_lose": "Pas cette fois-ci, mais la mémoire reste intacte. Tentez un autre tour !",
+  "fortuna_no_tokens": "Vos jetons de mémoire sont épuisés. Explorez le musée pour en gagner gratuitement.",
+  "fortuna_odds_label": "Probabilités affichées en toute transparence."
+}

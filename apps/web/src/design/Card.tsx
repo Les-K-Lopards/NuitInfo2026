@@ -31,7 +31,9 @@ export function Card({
   className,
 }: CardProps) {
   const Heading = `h${headingLevel}` as const;
-  const classes = [styles.card, interactive ? styles.interactive : undefined, className].filter(Boolean).join(' ');
+  const classes = [styles.card, interactive ? styles.interactive : undefined, className]
+    .filter(Boolean)
+    .join(' ');
   return (
     <Element className={classes}>
       {media === undefined ? null : <div className={styles.media}>{media}</div>}

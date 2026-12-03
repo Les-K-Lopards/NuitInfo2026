@@ -1,6 +1,12 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { defaultPreferences, prefersReducedMotion, selectPreferences, useA11yStore, useApplyA11yPreferences } from './store';
+import {
+  defaultPreferences,
+  prefersReducedMotion,
+  selectPreferences,
+  useA11yStore,
+  useApplyA11yPreferences,
+} from './store';
 
 describe('useA11yStore', () => {
   afterEach(() => {

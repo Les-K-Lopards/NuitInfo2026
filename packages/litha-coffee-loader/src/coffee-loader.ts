@@ -8,6 +8,7 @@ import {
 } from './defaults';
 import { html } from './dom';
 import { createMachine, GLASS_HEIGHT } from './machine';
+import { playReadyChime } from './sound';
 import { LOADER_CSS } from './styles';
 import type {
   CloseReason,
@@ -76,6 +77,7 @@ export class CoffeeLoader extends EventTarget {
   private value: number | null;
   private drinkValue: CoffeeDrink;
   private dismissibleValue: boolean;
+  private soundValue: boolean;
   private reducedMotionSetting: ReducedMotionSetting;
   private readonly completeDelay: number;
   private readonly inline: boolean;
@@ -103,6 +105,7 @@ export class CoffeeLoader extends EventTarget {
     this.value = this.initialProgress;
     this.drinkValue = options.drink ?? 'espresso';
     this.dismissibleValue = options.dismissible ?? false;
+    this.soundValue = options.sound ?? false;
     this.reducedMotionSetting = options.reducedMotion ?? 'auto';
     this.completeDelay = options.completeDelay ?? DEFAULT_COMPLETE_DELAY;
     this.messageInterval = options.messageInterval ?? DEFAULT_MESSAGE_INTERVAL;
@@ -277,6 +280,12 @@ export class CoffeeLoader extends EventTarget {
     return this;
   }
 
+  /** Active ou coupe le carillon de fin (coupé par défaut). */
+  setSound(sound: boolean): this {
+    this.soundValue = sound;
+    return this;
+  }
+
   /** Force (`always`), interdit (`never`) ou suit (`auto`) le mouvement réduit. */
   setReducedMotion(setting: ReducedMotionSetting): this {
     this.reducedMotionSetting = setting;
@@ -302,6 +311,9 @@ export class CoffeeLoader extends EventTarget {
     this.stopRotation();
     this.render();
     this.announcer.sayNow(this.messages.done);
+    if (this.soundValue) {
+      playReadyChime(this.doc.defaultView);
+    }
     this.emit('progress', { value: 100 });
     this.emit('complete', null);
     this.completion = new Promise<void>((resolve) => {

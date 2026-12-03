@@ -1,0 +1,71 @@
+.frame {
+  inline-size: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.wheel {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.spinning {
+  transform-origin: 0 0;
+  transition: transform 4.2s cubic-bezier(0.15, 0.7, 0.2, 1);
+}
+
+.spinIn {
+  transform-origin: 0 0;
+  animation: wheel-spin-in 4.2s cubic-bezier(0.15, 0.7, 0.2, 1) both;
+}
+
+@keyframes wheel-spin-in {
+  from {
+    transform: rotate(0deg);
+  }
+}
+
+.still {
+  transform-origin: 0 0;
+  transition: none;
+}
+
+.slice {
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+.gold .slice {
+  fill: var(--color-accent);
+}
+
+.gold .label {
+  fill: var(--color-text-on-accent);
+}
+
+.night .slice {
+  fill: var(--color-surface-raised);
+}
+
+.night .label {
+  fill: var(--color-text);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+}
+
+.hub {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.pointer {
+  fill: var(--color-focus);
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}

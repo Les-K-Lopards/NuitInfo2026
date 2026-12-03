@@ -49,6 +49,11 @@ describe('scoring', () => {
     expect(topReasons([], 'indecis')).toEqual([]);
   });
 
+  it('préfère trois raisons différentes à trois fois la même', () => {
+    const all = [ev('paste:1', 1.8), ev('paste:2', 1.1), ev('paste:3', 0.6), ev('em-dash:2', 0.7)];
+    expect(topReasons(all, 'ia')).toEqual(['raison paste:1', 'raison em-dash:2', 'raison paste:2']);
+  });
+
   it('avoue ses limites selon le contexte', () => {
     const conflicting = [ev('a:1', 2), ev('b:2', -2)];
     const limits = verdictLimits(conflicting, 'indecis', { answers: 5, assistiveTech: true, early: true, typingObserved: false });
@@ -72,7 +77,7 @@ describe('scoring', () => {
   it('repère la régularité sur l’ensemble des réponses', () => {
     const steady = Array.from({ length: 4 }, () => 'Une réponse soignée de vingt mots environ, écrite avec régularité et application, comme un bon élève appliqué et sérieux.');
     const ids = sessionEvidence(turnsFrom(steady, humanSignals)).map((e) => e.id);
-    expect(ids).toEqual(['uniform-lengths:0', 'constant-rigor:0']);
+    expect(ids).toEqual(['uniform-lengths:0', 'constant-rigor:0', 'same-mold:0']);
     expect(sessionEvidence(turnsFrom(steady, humanSignals))[0]?.reason).toMatch(/^Sur l’ensemble : /);
     expect(sessionEvidence(turnsFrom(['ok', 'non', 'bof'], humanSignals))).toEqual([]);
   });

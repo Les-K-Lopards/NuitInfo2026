@@ -23,6 +23,8 @@ export interface LlmClient {
   mode: LlmMode;
   completeJson<T>(opts: CompleteJsonOptions<T>): Promise<T>;
   completeText(opts: CompleteTextOptions): Promise<string>;
+  /** Optional native streaming (live client); use `streamText(llm, opts)` to stream with any client. */
+  streamText?(opts: CompleteTextOptions): AsyncIterable<string>;
 }
 
 /** Subset of the server environment read by the gateway (structurally compatible with `Env`). */

@@ -1,6 +1,11 @@
 import { useMemo } from 'react';
 import styles from './ExhibitIllustration.module.css';
-import { buildIllustration, ILLUSTRATION_HEIGHT, ILLUSTRATION_WIDTH, type Shape } from './illustration';
+import {
+  buildIllustration,
+  ILLUSTRATION_HEIGHT,
+  ILLUSTRATION_WIDTH,
+  type Shape,
+} from './illustration';
 
 export type ExhibitIllustrationProps = Readonly<{
   exhibitId: string;
@@ -27,14 +32,29 @@ function ShapeElement({ shape }: Readonly<{ shape: Shape }>) {
       />
     );
   }
-  return <path className={`${className} ${styles.stroked}`} d={shape.d} strokeWidth={shape.width} opacity={shape.opacity} />;
+  return (
+    <path
+      className={`${className} ${styles.stroked}`}
+      d={shape.d}
+      strokeWidth={shape.width}
+      opacity={shape.opacity}
+    />
+  );
 }
 
 /** Illustration SVG générative d'une œuvre (déterministe : même œuvre, même image). */
-export function ExhibitIllustration({ exhibitId, motif, alt, fragile = false, className }: ExhibitIllustrationProps) {
+export function ExhibitIllustration({
+  exhibitId,
+  motif,
+  alt,
+  fragile = false,
+  className,
+}: ExhibitIllustrationProps) {
   const illustration = useMemo(() => buildIllustration(exhibitId, motif), [exhibitId, motif]);
   const decorative = alt.trim() === '';
-  const classes = [styles.illustration, fragile ? styles.fragile : undefined, className].filter(Boolean).join(' ');
+  const classes = [styles.illustration, fragile ? styles.fragile : undefined, className]
+    .filter(Boolean)
+    .join(' ');
   return (
     <svg
       className={classes}

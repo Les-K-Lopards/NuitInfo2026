@@ -1,9 +1,10 @@
 import type { DetectiveTurn, Evidence, Verdict } from './contract';
+import { bodyContradictionRule, questionHits, sameMoldRule } from './contradictions';
 import { applyRules, toEvidence, type Rule } from './evidence';
 import { coefficientOfVariation, endsWithPunctuation, mean, startsUpper, words } from './text';
 import { extractTextEvidence } from './textFeatures';
 import { extractTypingEvidence } from './typingFeatures';
-import { AI_THRESHOLD, HUMAN_THRESHOLD, TEMPERATURE, TURN_CAP, WEIGHTS } from './weights';
+import { AI_THRESHOLD, HUMAN_THRESHOLD, REPEAT_DECAY, TEMPERATURE, TURN_CAP, WEIGHTS } from './weights';
 
 /** Ramène la somme des poids d'une réponse dans [-TURN_CAP, TURN_CAP] : une réponse ne décide pas seule. */
 export function capTurn(evidence: readonly Evidence[]): Evidence[] {
@@ -13,9 +14,27 @@ export function capTurn(evidence: readonly Evidence[]): Evidence[] {
   return evidence.map((e) => ({ ...e, weight: Math.round(e.weight * scale * 100) / 100 }));
 }
 
+/**
+ * Le même indice qui revient à chaque réponse (même clavier, même personne) n'est pas une preuve nouvelle :
+ * sa k-ième occurrence est pondérée par REPEAT_DECAY^k. Les poids affichés sont les poids réellement comptés.
+ */
+export function dampRepeats(evidence: readonly Evidence[]): Evidence[] {
+  const seen = new Map<string, number>();
+  return evidence.map((e) => {
+    const key = `${e.id.slice(0, e.id.lastIndexOf(':'))}${e.weight > 0 ? '+' : '-'}`;
+    const k = seen.get(key) ?? 0;
+    seen.set(key, k + 1);
+    return k === 0 ? e : { ...e, weight: Math.round(e.weight * REPEAT_DECAY ** k * 100) / 100 };
+  });
+}
+
 /** Tous les indices d'une réponse (numérotée à partir de 1). */
 export function analyzeTurn(turn: DetectiveTurn, n: number): Evidence[] {
-  return capTurn([...extractTextEvidence(turn.answer, n), ...extractTypingEvidence(turn.signals, turn.answer, n)]);
+  return capTurn([
+    ...extractTextEvidence(turn.answer, n),
+    ...extractTypingEvidence(turn.signals, turn.answer, n),
+    ...questionHits(turn).map((hit) => toEvidence(hit, n)),
+  ]);
 }
 
 const answered = (turns: readonly DetectiveTurn[]): string[] =>
@@ -41,7 +60,7 @@ const constantRigorRule: Rule<readonly DetectiveTurn[]> = (turns) => {
   };
 };
 
-const SESSION_RULES: readonly Rule<readonly DetectiveTurn[]>[] = [uniformLengthRule, constantRigorRule];
+const SESSION_RULES: readonly Rule<readonly DetectiveTurn[]>[] = [uniformLengthRule, constantRigorRule, sameMoldRule, bodyContradictionRule];
 
 /** Indices qui portent sur l'ensemble de l'interrogatoire (id « clé:0 »). */
 export function sessionEvidence(turns: readonly DetectiveTurn[]): Evidence[] {
@@ -69,15 +88,29 @@ export function labelFor(probabilityAi: number): Verdict['label'] {
 
 const byStrength = (a: Evidence, b: Evidence): number => Math.abs(b.weight) - Math.abs(a.weight);
 
+const keyOf = (e: Evidence): string => e.id.slice(0, e.id.lastIndexOf(':'));
+
+/** Un indice de chaque sorte d'abord, les répétitions ensuite : trois raisons différentes valent mieux qu'une triplée. */
+function diverse(list: readonly Evidence[]): Evidence[] {
+  const seen = new Set<string>();
+  const firsts: Evidence[] = [];
+  const repeats: Evidence[] = [];
+  for (const e of list) {
+    (seen.has(keyOf(e)) ? repeats : firsts).push(e);
+    seen.add(keyOf(e));
+  }
+  return [...firsts, ...repeats];
+}
+
 /** Les 3 indices qui portent le verdict ; pour « indécis », le meilleur de chaque camp d'abord. */
 export function topReasons(evidence: readonly Evidence[], label: Verdict['label']): string[] {
   const sorted = [...evidence].sort(byStrength);
-  if (label === 'ia') return sorted.filter((e) => e.weight > 0).slice(0, 3).map((e) => e.reason);
-  if (label === 'humain') return sorted.filter((e) => e.weight < 0).slice(0, 3).map((e) => e.reason);
+  if (label === 'ia') return diverse(sorted.filter((e) => e.weight > 0)).slice(0, 3).map((e) => e.reason);
+  if (label === 'humain') return diverse(sorted.filter((e) => e.weight < 0)).slice(0, 3).map((e) => e.reason);
   const bestAi = sorted.find((e) => e.weight > 0);
   const bestHuman = sorted.find((e) => e.weight < 0);
   const heads = [bestAi, bestHuman].filter((e): e is Evidence => e !== undefined);
-  const rest = sorted.filter((e) => !heads.includes(e));
+  const rest = diverse(sorted.filter((e) => !heads.includes(e)));
   return [...heads, ...rest].slice(0, 3).map((e) => e.reason);
 }
 

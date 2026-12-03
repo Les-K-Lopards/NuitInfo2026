@@ -1,10 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-/** Jetons de mémoire gagnés en apprenant (jamais achetables). */
-export const READ_REWARD = 5;
-export const QUIZ_REWARD = 15;
-
 interface VisitState {
   /** Œuvres dont le cartel a été ouvert. */
   visited: string[];
@@ -19,7 +15,8 @@ interface VisitState {
   reset(): void;
 }
 
-const addOnce = (list: readonly string[], id: string): string[] => (list.includes(id) ? [...list] : [...list, id]);
+const addOnce = (list: readonly string[], id: string): string[] =>
+  list.includes(id) ? [...list] : [...list, id];
 
 /** Parcours du visiteur, gardé dans son navigateur (clé `mnemosyne-visite`). */
 export const useVisitStore = create<VisitState>()(
@@ -35,7 +32,10 @@ export const useVisitStore = create<VisitState>()(
       },
       stabilize: (id) => {
         const first = !get().stabilized.includes(id);
-        set((state) => ({ stabilized: addOnce(state.stabilized, id), visited: addOnce(state.visited, id) }));
+        set((state) => ({
+          stabilized: addOnce(state.stabilized, id),
+          visited: addOnce(state.visited, id),
+        }));
         return first;
       },
       toggleFavorite: (id) =>

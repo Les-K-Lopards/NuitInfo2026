@@ -29,6 +29,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+function loaderDialog() {
+  return document.querySelector('[data-litha-coffee-loader]')?.shadowRoot?.querySelector('dialog') ?? null;
+}
+
 function renderPage() {
   return render(
     <MemoryRouter initialEntries={['/livre-dor']}>
@@ -99,6 +103,22 @@ describe('GuestbookPage', () => {
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(expected));
     expect(screen.getByLabelText('Titre du souvenir')).toHaveValue(titleAfter);
   });
+
+  it('ouvre le loader café quand la modération dépasse 400 ms, puis annonce le résultat', async () => {
+    stubFetch((init) =>
+      init?.method === 'POST'
+        ? new Promise((resolve) => {
+            setTimeout(() => resolve(new Response(JSON.stringify({ id: 'm3', status: 'published', message: 'Merci, c’est publié.' }), { status: 201 })), 700);
+          })
+        : json({ memories: [] }),
+    );
+    renderPage();
+    await fillForm();
+    await waitFor(() => expect(loaderDialog()?.hasAttribute('open')).toBe(true), { timeout: 1500 });
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Merci, c’est publié.'), { timeout: 6000 });
+    await waitFor(() => expect(loaderDialog()?.hasAttribute('open') ?? false).toBe(false), { timeout: 6000 });
+    expect(screen.getByLabelText('Titre du souvenir')).toHaveValue('');
+  }, 15000);
 });
 
 describe('api', () => {

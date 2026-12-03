@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import { MAIN_CONTENT_ID, SkipLink } from '../design/SkipLink';
 import { useApplyA11yPreferences } from '../features/a11y/store';
+import { CasinoEasterEggs } from '../features/casino/components/CasinoEasterEggs';
 import styles from './Layout.module.css';
 import { SiteFooter } from './shell/SiteFooter';
 import { SiteHeader } from './shell/SiteHeader';
@@ -16,6 +17,7 @@ export function Layout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <CasinoEasterEggs />
     </div>
   );
 }

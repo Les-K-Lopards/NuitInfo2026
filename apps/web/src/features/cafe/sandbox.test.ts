@@ -11,6 +11,7 @@ describe('toLoaderOptions', () => {
     expect(toLoaderOptions(config())).toEqual({
       drink: 'espresso',
       dismissible: true,
+      sound: false,
       messages: { title: 'Votre café se prépare' },
       theme: { primary: LITHA_THEME.primary, coffee: LITHA_THEME.coffee, surface: LITHA_THEME.surface },
     });
@@ -42,6 +43,7 @@ describe('buildSnippet', () => {
       config({
         drink: 'latte',
         reducedMotion: true,
+        sound: true,
         title: "L'aile de l'espace",
         message: 'Mise en orbite…',
         primary: '#123456',
@@ -51,6 +53,7 @@ describe('buildSnippet', () => {
     expect(snippet).toContain("  drink: 'latte',");
     expect(snippet).toContain('  dismissible: true,');
     expect(snippet).toContain("  reducedMotion: 'always',");
+    expect(snippet).toContain('  sound: true,');
     expect(snippet).toContain("  messages: { title: 'L\\'aile de l\\'espace' },");
     expect(snippet).toContain("  theme: { primary: '#123456' },");
     expect(snippet).toContain("loader.setMessage('Mise en orbite…');");

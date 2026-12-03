@@ -38,7 +38,17 @@ describe('/api/ai', () => {
     const json = (await res.json()) as Record<string, unknown>;
     expect(json).toMatchObject({ llm: 'mock', features: ['narrate-tour', 'bluff', 'explain'] });
     expect(json).toHaveProperty('usage');
-    expect(JSON.stringify(json)).not.toMatch(/key|https/i);
+    expect(json).toMatchObject({ config: { mode: 'mock' } });
+    expect(JSON.stringify(json)).not.toMatch(/https|bearer/i);
+  });
+
+  it('sonde le fournisseur, au plus 3 fois par 10 minutes et par visiteur', async () => {
+    const app = makeApp();
+    const first = await postJson(app, '/api/ai/probe', {}, 'sonde');
+    expect(await first.json()).toMatchObject({ mode: 'mock', ok: true });
+    await postJson(app, '/api/ai/probe', {}, 'sonde');
+    await postJson(app, '/api/ai/probe', {}, 'sonde');
+    expect((await postJson(app, '/api/ai/probe', {}, 'sonde')).status).toBe(429);
   });
 
   it('raconte une visite sans transmettre le titre libre au modèle', async () => {
@@ -108,6 +118,41 @@ describe('/api/ai', () => {
   it('refuse une charge utile géante', async () => {
     const res = await post(makeApp(), 'explain', { exhibitId: 'x'.repeat(40_000), level: 'enfant' });
     expect(res.status).toBe(413);
+  });
+
+  it('diffuse la narration en SSE, morceau par morceau', async () => {
+    const res = await post(makeApp(), 'narrate-tour/stream', tourBody);
+    expect(res.headers.get('content-type')).toContain('text/event-stream');
+    const raw = await res.text();
+    const chunks = raw
+      .split('\n')
+      .filter((line) => line.startsWith('data: {"text"'))
+      .map((line) => (JSON.parse(line.slice(6)) as { text: string }).text);
+    expect(chunks.length).toBeGreaterThan(3);
+    expect(chunks.join('')).toContain('Œuvre archive-2010');
+    expect(raw).toContain('event: done');
+  });
+
+  it('nettoie les morceaux et signale une coupure du flux en SSE', async () => {
+    const streaming: LlmClient = {
+      ...createMockLlm(),
+      async *streamText() {
+        yield '<b>Début</b>\u0007';
+        yield '';
+        throw new LlmError('llm_unavailable', 'coupure');
+      },
+    };
+    const raw = await (await post(makeApp(streaming), 'narrate-tour/stream', tourBody)).text();
+    expect(raw).toContain('{"text":"bDébut/b"}');
+    expect(raw).toContain('event: error');
+    expect(raw).toContain('interrompue');
+  });
+
+  it.each([
+    [{ tour: { exhibitIds: ['inconnue'] }, profile: { audience: 'tous' } }, 404],
+    [{ tour: {} }, 400],
+  ])('valide la requête du flux avant de l’ouvrir (%j)', async (body, status) => {
+    expect((await post(makeApp(), 'narrate-tour/stream', body)).status).toBe(status);
   });
 
   it('exporte des routes par défaut branchées sur le contenu du musée', () => {

@@ -38,14 +38,19 @@ function tauntsFor(e: Evidence): readonly string[] | undefined {
   return TAUNTS[`${key}${e.weight > 0 ? '+' : '-'}`] ?? TAUNTS[key];
 }
 
-/** Pique sur l'indice le plus fort de la dernière réponse, en citant la réponse si le texte le prévoit. */
-export function pickTaunt(evidence: readonly Evidence[], turn: number, seed: number): string {
+/**
+ * Pique sur l'indice le plus fort de la dernière réponse, en citant la réponse si le texte le prévoit.
+ * `said` = répliques déjà dites : Argus ne ressert pas deux fois la même pique.
+ */
+export function pickTaunt(evidence: readonly Evidence[], turn: number, seed: number, said: readonly string[] = []): string {
+  const fresh = (text: string): boolean => !said.some((s) => s.includes(text));
   const candidates = evidence.filter((e) => turnOf(e) === turn).sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
   for (const e of candidates) {
-    const template = pickAt(tauntsFor(e) ?? [], seed);
-    if (template !== undefined) return template.replaceAll('{quote}', shorten(e.quote ?? ''));
+    const options = (tauntsFor(e) ?? []).map((t) => t.replaceAll('{quote}', shorten(e.quote ?? ''))).filter(fresh);
+    const taunt = pickAt(options, seed);
+    if (taunt !== undefined) return taunt;
   }
-  return pickAt(NEUTRAL_TAUNTS, seed) ?? '';
+  return pickAt(NEUTRAL_TAUNTS.filter(fresh), seed) ?? pickAt(NEUTRAL_TAUNTS, seed) ?? '';
 }
 
 function echoSource(turns: readonly DetectiveTurn[], seed: number): string | undefined {
@@ -84,7 +89,7 @@ export function offlineLine(turns: readonly DetectiveTurn[], assessment: Assessm
     const question = pickQuestion(turns, seed);
     return { reply: `${OPENING} ${question.text}`, taunt: '', question };
   }
-  const taunt = pickTaunt(assessment.evidence, turns.length, seed);
+  const taunt = pickTaunt(assessment.evidence, turns.length, seed, turns.map((t) => t.question));
   if (assessment.verdict) return { reply: `${taunt} ${VERDICT_LINES[assessment.verdict.label]}`, taunt };
   const question = pickQuestion(turns, seed);
   return { reply: `${taunt} ${question.text}`, taunt, question };

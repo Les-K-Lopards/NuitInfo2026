@@ -66,7 +66,16 @@ function orbit(rng: Rng): Shape[] {
     const r = 24 + ring * rng.int(16, 22);
     const angle = rng.next() * Math.PI * 2;
     return [
-      { id: `ring-${ring}`, kind: 'circle', cx, cy, r, filled: false, tone: tone(rng), opacity: opacity(rng) },
+      {
+        id: `ring-${ring}`,
+        kind: 'circle',
+        cx,
+        cy,
+        r,
+        filled: false,
+        tone: tone(rng),
+        opacity: opacity(rng),
+      },
       {
         id: `planet-${ring}`,
         kind: 'circle',
@@ -80,11 +89,26 @@ function orbit(rng: Rng): Shape[] {
     ];
   })
     .flat()
-    .concat({ id: 'star', kind: 'circle', cx, cy, r: rng.int(10, 18), filled: true, tone: 0, opacity: 1 });
+    .concat({
+      id: 'star',
+      kind: 'circle',
+      cx,
+      cy,
+      r: rng.int(10, 18),
+      filled: true,
+      tone: 0,
+      opacity: 1,
+    });
 }
 
 /** Tracé sinusoïdal sur toute la largeur. */
-export function sinePath(baseline: number, amplitude: number, period: number, phase: number, samples = 32): string {
+export function sinePath(
+  baseline: number,
+  amplitude: number,
+  period: number,
+  phase: number,
+  samples = 32,
+): string {
   const points = Array.from({ length: samples + 1 }, (_, i) => {
     const x = (i * ILLUSTRATION_WIDTH) / samples;
     return `${round(x)} ${round(baseline + Math.sin((x / period) * Math.PI * 2 + phase) * amplitude)}`;
@@ -111,7 +135,14 @@ function helix(rng: Rng): Shape[] {
   const rungs = Array.from({ length: 12 }, (_, i): Shape => {
     const x = round(((i + 0.5) * ILLUSTRATION_WIDTH) / 12);
     const y = Math.sin((x / period) * Math.PI * 2) * amplitude;
-    return { id: `rung-${i}`, kind: 'path', d: `M ${x} ${round(100 + y)} L ${x} ${round(100 - y)}`, width: 2, tone: 2, opacity: 0.6 };
+    return {
+      id: `rung-${i}`,
+      kind: 'path',
+      d: `M ${x} ${round(100 + y)} L ${x} ${round(100 - y)}`,
+      width: 2,
+      tone: 2,
+      opacity: 0.6,
+    };
   });
   return [
     ...rungs,
@@ -134,7 +165,14 @@ function constellation(rng: Rng): Shape[] {
   const ordered = [...stars].sort((a, b) => a.cx - b.cx);
   const links = ordered.slice(1).map((star, i): Shape => {
     const from = ordered[i] ?? star;
-    return { id: `link-${i}`, kind: 'path', d: `M ${from.cx} ${from.cy} L ${star.cx} ${star.cy}`, width: 1, tone: 2, opacity: 0.5 };
+    return {
+      id: `link-${i}`,
+      kind: 'path',
+      d: `M ${from.cx} ${from.cy} L ${star.cx} ${star.cy}`,
+      width: 1,
+      tone: 2,
+      opacity: 0.5,
+    };
   });
   return [...links, ...stars];
 }
@@ -147,8 +185,14 @@ function bloom(rng: Rng): Shape[] {
   return [
     ...Array.from({ length: petals }, (_, i): Shape => {
       const angle = (i / petals) * Math.PI * 2;
-      const tip = { x: round(160 + Math.cos(angle) * length), y: round(100 + Math.sin(angle) * length) };
-      const side = { x: round(Math.cos(angle + Math.PI / 2) * width), y: round(Math.sin(angle + Math.PI / 2) * width) };
+      const tip = {
+        x: round(160 + Math.cos(angle) * length),
+        y: round(100 + Math.sin(angle) * length),
+      };
+      const side = {
+        x: round(Math.cos(angle + Math.PI / 2) * width),
+        y: round(Math.sin(angle + Math.PI / 2) * width),
+      };
       return {
         id: `petal-${i}`,
         kind: 'path',
@@ -158,7 +202,16 @@ function bloom(rng: Rng): Shape[] {
         opacity: opacity(rng, 0.5),
       };
     }),
-    { id: 'heart', kind: 'circle', cx: 160, cy: 100, r: rng.int(8, 14), filled: true, tone: 0, opacity: 1 },
+    {
+      id: 'heart',
+      kind: 'circle',
+      cx: 160,
+      cy: 100,
+      r: rng.int(8, 14),
+      filled: true,
+      tone: 0,
+      opacity: 1,
+    },
   ];
 }
 
@@ -182,7 +235,14 @@ function grid(rng: Rng): Shape[] {
   });
 }
 
-const GENERATORS: Record<MotifFamily, (rng: Rng) => Shape[]> = { orbit, wave, helix, constellation, bloom, grid };
+const GENERATORS: Record<MotifFamily, (rng: Rng) => Shape[]> = {
+  orbit,
+  wave,
+  helix,
+  constellation,
+  bloom,
+  grid,
+};
 
 export function buildIllustration(exhibitId: string, motif: string): Illustration {
   const family = motifFamily(motif);

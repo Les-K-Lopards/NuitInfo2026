@@ -2,12 +2,37 @@ import { describe, expect, it } from 'vitest';
 import { makeExhibit } from './search.fixtures';
 import { normalizeText, scoreExhibit, searchExhibits, tokenize } from './search';
 
-const crispr = makeExhibit({ id: 'crispr', title: 'Les ciseaux génétiques CRISPR', year: 2012, roomId: 'sante-vivant', tags: ['génome'] });
+const crispr = makeExhibit({
+  id: 'crispr',
+  title: 'Les ciseaux génétiques CRISPR',
+  year: 2012,
+  roomId: 'sante-vivant',
+  tags: ['génome'],
+});
 const exhibits = [
   crispr,
-  makeExhibit({ id: 'rosetta', title: 'Rosetta et Philae', year: 2014, roomId: 'espace', summary: 'Une sonde se pose sur une comète.' }),
-  makeExhibit({ id: 'ocean', title: 'Océans réparés', year: 2041, era: 'future', roomId: 'climat-energie', story: 'Les récifs coralliens renaissent.' }),
-  makeExhibit({ id: 'webb', title: 'Le télescope James Webb', year: 2021, roomId: 'espace', people: ['NASA', 'ESA'] }),
+  makeExhibit({
+    id: 'rosetta',
+    title: 'Rosetta et Philae',
+    year: 2014,
+    roomId: 'espace',
+    summary: 'Une sonde se pose sur une comète.',
+  }),
+  makeExhibit({
+    id: 'ocean',
+    title: 'Océans réparés',
+    year: 2041,
+    era: 'future',
+    roomId: 'climat-energie',
+    story: 'Les récifs coralliens renaissent.',
+  }),
+  makeExhibit({
+    id: 'webb',
+    title: 'Le télescope James Webb',
+    year: 2021,
+    roomId: 'espace',
+    people: ['NASA', 'ESA'],
+  }),
 ];
 
 const ids = (list: readonly { id: string }[]) => list.map((item) => item.id);
@@ -74,6 +99,8 @@ describe('scoreExhibit', () => {
   });
 
   it('additionne les poids des champs trouvés', () => {
-    expect(scoreExhibit(makeExhibit({ id: 'x', title: 'Lune', summary: 'Lune' }), ['lune'])).toBe(7);
+    expect(scoreExhibit(makeExhibit({ id: 'x', title: 'Lune', summary: 'Lune' }), ['lune'])).toBe(
+      7,
+    );
   });
 });

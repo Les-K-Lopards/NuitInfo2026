@@ -1,3 +1,4 @@
+import { getRoom } from '@mnemosyne/content';
 import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
@@ -15,34 +16,41 @@ describe('registre des routes', () => {
   it.each([
     ['/', 'Bienvenue au musée Mnémosyne'],
     ['/salles', 'Les salles'],
-    ['/salles/espace', 'Salle du musée'],
+    ['/salles/espace', getRoom('espace')?.title ?? 'Espace'],
+    ['/salles/inconnue', 'Salle introuvable'],
     ['/oeuvres/oeuvre-inconnue', 'Œuvre introuvable'],
     ['/frise', 'Frise chronologique'],
     ['/visites', 'Visites guidées'],
     ['/visite?ids=a,b', 'Ma visite'],
-    ['/expositions/permanente', 'Exposition'],
+    ['/expositions/inconnue', 'Exposition introuvable'],
     ['/recherche', 'Rechercher une œuvre'],
     ['/credits', 'Crédits'],
     ['/accessibilite', 'Accessibilité et réglages'],
-    ['/jury', 'Espace jury'],
+    ['/jury', 'Guide du jury'],
     ['/visite-3d', 'Visite en 3D'],
     ['/casino', 'Casino du Temps'],
     ['/casino/roue', 'Roue du Destin'],
-    ['/casino/vrai-ou-bluff', 'Vrai ou bluff'],
-    ['/casino/cartes', 'Cartes du temps'],
+    ['/casino/vrai-ou-bluff', 'Vrai ou Bluff avec Fortuna'],
+    ['/casino/cartes', 'Cartes Chrono'],
     ['/argus', 'Argus, le détective'],
     ['/cafe-litha', 'Café Litha'],
     ['/livre-dor', 'Livre d’or'],
-    ['/nulle-part', 'Page introuvable'],
+    ['/profil', 'Mon profil de visiteur'],
+    ['/nulle-part', 'Rien ne va plus : 404'],
   ])('%s affiche « %s »', { timeout: 15_000 }, async (path, title) => {
     renderAt(path);
-    expect(await screen.findByRole('heading', { level: 1, name: title }, LAZY_PAGE)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: title }, LAZY_PAGE),
+    ).toBeInTheDocument();
   });
 
   it('a une mise en page accessible', async () => {
     const { container } = renderAt('/');
     await screen.findByRole('heading', { level: 1 }, LAZY_PAGE);
-    expect(screen.getByRole('link', { name: 'Aller au contenu' })).toHaveAttribute('href', '#contenu');
+    expect(screen.getByRole('link', { name: 'Aller au contenu' })).toHaveAttribute(
+      'href',
+      '#contenu',
+    );
     expect(await axe(container)).toHaveNoViolations();
   });
 });

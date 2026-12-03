@@ -35,8 +35,8 @@ const tabRule: Rule<TypingContext> = ({ signals }) => {
   };
 };
 
-const speedRule: Rule<TypingContext> = ({ typedChars, activeMs }) => {
-  if (typedChars < 20 || activeMs <= 0) return null;
+const speedRule: Rule<TypingContext> = ({ signals, typedChars, activeMs }) => {
+  if (typedChars < 20 || activeMs <= 0 || signals.keystrokes === 0) return null;
   const cps = typedChars / (activeMs / 1000);
   if (cps > 15) return { key: 'speed', weight: WEIGHTS.superhumanSpeed, label: `vitesse de frappe surhumaine (${round1(cps)} caractères par seconde)` };
   if (cps < 6) return { key: 'speed', weight: WEIGHTS.humanSpeed, label: `rythme de frappe humain (${round1(cps)} caractères par seconde)` };
@@ -80,6 +80,9 @@ export const TYPING_RULES: readonly Rule<TypingContext>[] = [
   pauseRule,
 ];
 
+/** Avec une dictée ou un clavier virtuel, du texte sans frappe est normal : ces indices-là ne comptent plus. */
+const IRRELEVANT_WITH_ASSISTIVE = new Set(['no-typing', 'keystrokes']);
+
 /** Indices comportementaux d'une réponse ; atténués si une aide technique est déclarée. */
 export function extractTypingEvidence(signals: TypingSignals, answer: string, turn: number): Evidence[] {
   const length = answer.trim().length;
@@ -91,7 +94,8 @@ export function extractTypingEvidence(signals: TypingSignals, answer: string, tu
   };
   const factor = signals.assistiveTech ? ASSISTIVE_FACTOR : 1;
   const suffix = signals.assistiveTech ? ' (atténué : aide technique déclarée)' : '';
-  return applyRules(TYPING_RULES, ctx).map((hit) =>
+  const hits = applyRules(TYPING_RULES, ctx).filter((hit) => !(signals.assistiveTech && IRRELEVANT_WITH_ASSISTIVE.has(hit.key)));
+  return hits.map((hit) =>
     toEvidence({ ...hit, weight: round2(hit.weight * factor), label: `${hit.label}${suffix}` }, turn),
   );
 }

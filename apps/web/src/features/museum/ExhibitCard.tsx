@@ -5,7 +5,7 @@ import { Button } from '../../design/Button';
 import { PageHeading } from '../../design/PageHeading';
 import { Tabs, type TabItem } from '../../design/Tabs';
 import { Tag } from '../../design/Tag';
-import { VisuallyHidden } from '../../design/VisuallyHidden';
+import { ExternalLink } from '../../design/ExternalLink';
 import { useSpeech } from '../../lib/speech';
 import { useA11yStore } from '../a11y/store';
 import { useCasinoStore } from '../casino/store';
@@ -13,7 +13,7 @@ import { EraTag } from './EraTag';
 import styles from './ExhibitCard.module.css';
 import { ExhibitIllustration } from './ExhibitIllustration';
 import { ExhibitQuiz } from './ExhibitQuiz';
-import { QUIZ_REWARD, READ_REWARD, useVisitStore } from './visitStore';
+import { useVisitStore } from './visitStore';
 
 export type ExhibitCardProps = Readonly<{
   exhibit: Exhibit;
@@ -64,10 +64,7 @@ function SourcesPanel({
         <ul>
           {exhibit.sources.map((source) => (
             <li key={source.url}>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.label}
-                <VisuallyHidden> (nouvel onglet)</VisuallyHidden>
-              </a>
+              <ExternalLink href={source.url}>{source.label}</ExternalLink>
             </li>
           ))}
         </ul>
@@ -101,7 +98,11 @@ function ExhibitTags({ exhibit, stabilized }: Readonly<{ exhibit: Exhibit; stabi
 const SUB_HEADING = { 1: 'h2', 2: 'h3', 3: 'h4' } as const;
 
 /** Titre de l'œuvre ; au niveau 1, c'est le titre de la page (onglet du navigateur et focus à la navigation). */
-function CardTitle({ id, level, children }: Readonly<{ id: string; level: 1 | 2 | 3; children: string }>) {
+function CardTitle({
+  id,
+  level,
+  children,
+}: Readonly<{ id: string; level: 1 | 2 | 3; children: string }>) {
   if (level === 1) {
     return (
       <PageHeading id={id} className={styles.title}>
@@ -122,25 +123,26 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
   const titleId = useId();
   const subLevel = SUB_HEADING[headingLevel];
   const { easyReadByDefault, audio } = useA11yStore();
-  const earn = useCasinoStore((state) => state.earn);
+  const learn = useCasinoStore((state) => state.learn);
   const { stabilized, favorites, markVisited, stabilize, toggleFavorite } = useVisitStore();
   const speech = useSpeech();
   const [tab, setTab] = useState<TabId>(easyReadByDefault ? 'falc' : 'resume');
+  const [gained, setGained] = useState(0);
   const isStabilized = stabilized.includes(exhibit.id);
   const isFavorite = favorites.includes(exhibit.id);
 
   useEffect(() => {
     if (markVisited(exhibit.id)) {
-      earn(READ_REWARD, `Œuvre découverte : ${exhibit.title}`);
+      learn({ kind: 'exhibit-read', targetId: exhibit.id }, exhibit.tags);
     }
     if (exhibit.quiz === undefined) {
       stabilize(exhibit.id);
     }
-  }, [exhibit.id, exhibit.title, exhibit.quiz, markVisited, stabilize, earn]);
+  }, [exhibit.id, exhibit.tags, exhibit.quiz, markVisited, stabilize, learn]);
 
   const onAnswer = (correct: boolean) => {
     if (correct && stabilize(exhibit.id)) {
-      earn(QUIZ_REWARD, `Quiz réussi : ${exhibit.title}`);
+      setGained(learn({ kind: 'quiz-passed', targetId: exhibit.id }, exhibit.tags));
     }
   };
 
@@ -233,9 +235,9 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
               quiz={exhibit.quiz}
               onAnswer={onAnswer}
               rewardText={
-                isStabilized
-                  ? 'Souvenir déjà stabilisé.'
-                  : `+${QUIZ_REWARD} jetons de mémoire, souvenir stabilisé.`
+                gained > 0
+                  ? `+${gained} jetons de mémoire, souvenir stabilisé.`
+                  : 'Souvenir stabilisé.'
               }
             />
           </section>

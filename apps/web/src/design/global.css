@@ -132,4 +132,10 @@ textarea {
     --color-link: #000000;
     --color-border: #000000;
   }
+
+  body > #root > div > header,
+  body > #root > div > footer,
+  body > #root > div > a:first-child {
+    display: none;
+  }
 }

@@ -3,6 +3,7 @@ export { createLlm, resolveLlmConfig } from './client';
 export { createMockLlm, hasMock, readPayload, registerMock, unregisterMock } from './mock';
 export { pickBySeed, stableSeed } from './hash';
 export { clampMaxTokens, MAX_TOKENS_CAP } from './openai';
+export { chunkText, streamText } from './stream';
 export {
   LlmError,
   type CompleteJsonOptions,
@@ -15,3 +16,4 @@ export {
   type MockHandler,
   type MockRequest,
 } from './types';
+export { describeLlmConfig, probeLlm, PROBE_FEATURE, type LlmConfigReport, type ProbeReport } from './probe';

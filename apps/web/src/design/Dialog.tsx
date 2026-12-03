@@ -36,7 +36,15 @@ export function closeDialog(dialog: HTMLDialogElement): void {
  * Boîte de dialogue modale accessible, bâtie sur `<dialog>` natif (piège du focus, Échap, inertie du fond).
  * Le focus revient sur l'élément qui l'a ouverte à la fermeture.
  */
-export function Dialog({ open, onClose, title, description, children, actions, closeLabel = 'Fermer' }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  actions,
+  closeLabel = 'Fermer',
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();

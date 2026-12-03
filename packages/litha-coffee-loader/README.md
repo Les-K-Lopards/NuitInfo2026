@@ -5,9 +5,10 @@ Une modale de chargement **accessible** où une **machine à café Litha Espress
 - **Zéro dépendance**, sans framework : API JavaScript impérative **et** Web Component `<litha-coffee-loader>`.
 - Progression **réelle 0 → 100 %** ou **mode indéterminé**, et un helper `trackFetchProgress()` qui mesure un vrai téléchargement.
 - Modale **`<dialog>` native** : focus piégé, arrière-plan inerte, focus restauré, Échap si vous l'autorisez.
-- **Accessible** (WCAG 2.2 AA) : `role="progressbar"`, annonces polies et espacées, **`prefers-reduced-motion`** respecté, aucun son.
+- **Accessible** (WCAG 2.2 AA) : `role="progressbar"`, annonces polies et espacées, **`prefers-reduced-motion`** respecté, son **coupé par défaut**.
 - **Responsive**, thème par **propriétés CSS personnalisées**, messages personnalisables, 4 boissons.
-- Builds **ESM + UMD + `.d.ts`**, ~7 ko gzip.
+- Builds **ESM + UMD + `.d.ts`**, **7,2 ko gzip** tout compris (UMD), mesuré au build.
+- Wrappers officiels **React** (`/react`) et **Vue 3** (`/vue`), en points d'entrée séparés.
 
 Créé par l'équipe **Les K-Lopards** pour la Nuit de l'Info 2026 (défi Litha « Coffee Loading »). Démo en ligne : page **Café Litha** du musée Mnémosyne (`/cafe-litha`).
 
@@ -79,6 +80,7 @@ Avec `import { defineCoffeeLoaderElement } from '@k-lopards/litha-coffee-loader'
 | `progress` | `number` (0–100) | — | Progression initiale ; absente ⇒ mode indéterminé |
 | `drink` | `'espresso' \| 'lungo' \| 'cappuccino' \| 'latte'` | `'espresso'` | Boisson : niveau final, mousse, couleur |
 | `dismissible` | `boolean` | `false` | Échap et bouton « Annuler » ferment la modale |
+| `sound` | `boolean` | `false` | Petit carillon synthétisé (Web Audio, aucun fichier) à « Votre café est prêt ! » |
 | `reducedMotion` | `'auto' \| 'always' \| 'never'` | `'auto'` | `auto` suit `prefers-reduced-motion` |
 | `container` | `HTMLElement` | `document.body` | Où monter la modale |
 | `inline` | `boolean` | `false` | Affiche la carte dans le flux de `container`, sans modale ni déplacement du focus (aperçu, zone de chargement locale) |
@@ -97,6 +99,7 @@ Avec `import { defineCoffeeLoaderElement } from '@k-lopards/litha-coffee-loader'
 | `setDrink(drink)` | `this` | Change la boisson |
 | `setDismissible(bool)` | `this` | Autorise ou non la fermeture par l'utilisateur |
 | `setReducedMotion(setting)` | `this` | Force ou suit le mouvement réduit |
+| `setSound(bool)` | `this` | Active ou coupe le carillon de fin |
 | `complete()` | `Promise<void>` | Verre plein, « Votre café est prêt ! », fermeture après `completeDelay` |
 | `close()` | `this` | Ferme tout de suite |
 | `destroy()` | `void` | Ferme, retire le DOM et les écouteurs |
@@ -120,6 +123,7 @@ Avec `import { defineCoffeeLoaderElement } from '@k-lopards/litha-coffee-loader'
 | `message` | Message libre |
 | `drink` | `espresso`, `lungo`, `cappuccino`, `latte` |
 | `dismissible` | Autorise Échap et « Annuler » |
+| `sound` | Active le carillon de fin (coupé si absent) |
 | `reduced-motion` | `always` (ou vide), `never` ; absent ⇒ préférence système |
 
 Méthodes : `open()`, `close()`, `complete()`, `setProgress(value)` ; propriétés `progress` et `loader` (l'instance `CoffeeLoader`). Événements : `litha-open`, `litha-progress`, `litha-complete`, `litha-cancel`, `litha-close` (ils remontent et traversent le shadow DOM).
@@ -178,49 +182,50 @@ En mode déterminé, les étapes se répartissent sur 0 → 100 % ; en mode ind�
 - **Progression** : la scène porte `role="progressbar"`, nommée par le titre, avec `aria-valuenow` et `aria-valuetext` en mode déterminé et **sans `aria-valuenow` en mode indéterminé**.
 - **Annonces** : une région `role="status"` polie annonce l'ouverture, chaque palier de 25 % et la fin, **au plus une fois toutes les 2 s**.
 - **Mouvement réduit** (`prefers-reduced-motion: reduce` ou `reducedMotion: 'always'`) : aucune animation ; le verre se remplit par **paliers de 25 %**, le pourcentage et les messages restent affichés.
-- Rien ne clignote (voyant : 1 pulsation toutes les 2 s), aucune limite de temps, **aucun son**, mode contraste élevé (`forced-colors`) pris en charge, zoom 200 % sans perte.
+- Rien ne clignote (voyant : 1 pulsation toutes les 2 s), aucune limite de temps, **son coupé par défaut** (carillon discret sur option), mode contraste élevé (`forced-colors`) pris en charge, zoom 200 % sans perte.
 - Le dessin SVG est décoratif (`aria-hidden`) : toute l'information passe par le texte.
 
 ## Exemples par framework
 
-### React
+### React (wrapper officiel)
 
 ```tsx
-import { useEffect, useRef } from 'react';
-import { CoffeeLoader } from '@k-lopards/litha-coffee-loader';
+import { useCoffeeLoader } from '@k-lopards/litha-coffee-loader/react';
 
-export function useCoffeeLoader(options?: ConstructorParameters<typeof CoffeeLoader>[0]) {
-  const ref = useRef<CoffeeLoader | null>(null);
-  useEffect(() => {
-    ref.current = new CoffeeLoader(options);
-    return () => ref.current?.destroy();
-  }, []);
-  return ref;
+export function LoadButton() {
+  const loader = useCoffeeLoader({ drink: 'latte', messages: { title: 'Chargement' } });
+  const load = () => {
+    // openDelay : pas de modale si la réponse arrive en moins de 400 ms
+    void loader.run(() => fetch('/api/data').then((r) => r.json()), { openDelay: 400 });
+  };
+  return <button type="button" onClick={load}>Charger</button>;
 }
-
-// const loader = useCoffeeLoader({ drink: 'latte' });
-// <button onClick={() => loader.current?.open()}>Charger</button>
 ```
 
-### Vue 3
+`useCoffeeLoader(options)` renvoie `{ open, setProgress, complete, close, run }`. La modale n'est créée qu'au premier `open()` (compatible SSR) et détruite au démontage ; les options suivent le dernier rendu. `run(task, { openDelay })` ouvre le loader, attend `task` (qui reçoit de quoi appeler `setProgress`, compatible `trackFetchProgress`), affiche « Votre café est prêt ! » puis ferme ; en cas d'erreur, il ferme et relance l'erreur telle quelle.
+
+### Vue 3 (composable officiel)
 
 ```vue
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue';
-import { CoffeeLoader } from '@k-lopards/litha-coffee-loader';
+import { ref } from 'vue';
+import { useCoffeeLoader } from '@k-lopards/litha-coffee-loader/vue';
 
-const loader = new CoffeeLoader({ messages: { title: 'Chargement' } });
-onBeforeUnmount(() => loader.destroy());
+const drink = ref<'espresso' | 'cappuccino'>('espresso');
+const loader = useCoffeeLoader(() => ({ drink: drink.value })); // objet, ref ou getter
 
 async function load() {
-  loader.open();
-  loader.setProgress(50);
-  await loader.complete();
+  await loader.run(async (progress) => {
+    progress.setProgress(50);
+    return fetch('/api/data').then((r) => r.json());
+  });
 }
 </script>
 
 <template><button type="button" @click="load">Charger</button></template>
 ```
+
+Mêmes contrôles qu'en React ; la modale est détruite avec le composant. Le Web Component marche aussi tel quel dans Vue (`compilerOptions.isCustomElement: (tag) => tag === 'litha-coffee-loader'`).
 
 ### Angular
 
@@ -268,6 +273,10 @@ export class LoadComponent implements OnDestroy {
 
 Navigateurs modernes (Chrome/Edge 111+, Firefox 113+, Safari 16.2+ : `<dialog>`, Custom Elements, shadow DOM, `color-mix()`). Import sans danger côté serveur (SSR) : rien ne touche au DOM avant `new CoffeeLoader()` ou `defineCoffeeLoaderElement()`.
 
+## Taille
+
+Mesurée sur le build de production (gzip -9) : bundle UMD complet **7,2 ko**, ESM complet (loader + Web Component + `trackFetchProgress`) **7,8 ko**, wrappers React et Vue **moins de 0,3 ko** chacun (plus 0,6 ko de contrôleur partagé). Aucune dépendance.
+
 ## Développement
 
 ```bash
@@ -276,6 +285,16 @@ npm run test:unit -w packages/litha-coffee-loader  # Vitest + jsdom + axe, couve
 ```
 
 Démo autonome : `packages/litha-coffee-loader/demo/index.html` (après `build`).
+
+### Publier une version
+
+Une seule fois : `npm login`, puis créer l'organisation npm gratuite `k-lopards` (npmjs.com → *Add organization*). Ensuite, depuis la racine du dépôt :
+
+```bash
+npm publish -w packages/litha-coffee-loader --access public
+```
+
+`prepublishOnly` reconstruit `dist/` (ESM, UMD, `.d.ts`) ; seuls `dist/`, `README.md`, `LICENSE` et `package.json` sont publiés (`files`). Vérification sans rien publier : ajoutez `--dry-run`. Pour une nouvelle version : `npm version patch -w packages/litha-coffee-loader` avant de publier.
 
 ## Licence
 

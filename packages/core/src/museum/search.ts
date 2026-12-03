@@ -45,7 +45,10 @@ export function scoreExhibit(exhibit: Exhibit, tokens: readonly string[]): numbe
   const fields = weightedFields(exhibit);
   let score = 0;
   for (const token of tokens) {
-    const tokenScore = fields.reduce((sum, field) => (field.text.includes(token) ? sum + field.weight : sum), 0);
+    const tokenScore = fields.reduce(
+      (sum, field) => (field.text.includes(token) ? sum + field.weight : sum),
+      0,
+    );
     if (tokenScore === 0) {
       return 0;
     }

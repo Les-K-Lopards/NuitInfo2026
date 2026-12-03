@@ -1,8 +1,8 @@
 import type { Exhibit } from '@mnemosyne/core/museum';
 import { z } from 'zod';
-import { pickBySeed, readPayload, registerMock, type LlmClient } from '../../llm';
+import { pickBySeed, readPayload, registerMock, streamText, type CompleteTextOptions, type LlmClient } from '../../llm';
 import { narratePrompt, type Audience } from '../../llm/prompts/narrate';
-import { toPlainText } from '../../security/text';
+import { stripControlChars, toPlainText } from '../../security/text';
 import { exhibitFactSchema, futureMark, toFact, type ExhibitFact } from './facts';
 
 export const NARRATE_FEATURE = 'narrate-tour';
@@ -71,6 +71,16 @@ registerMock(NARRATE_FEATURE, (request) => {
   return payload ? templateNarration(payload, request.seed) : 'La visite est prête : suivez les cartels, salle après salle.';
 });
 
+function narrateRequest(exhibits: readonly Exhibit[], audience: Audience, easyRead: boolean): CompleteTextOptions {
+  const payload: NarratePayload = { audience, easyRead, exhibits: exhibits.map((exhibit) => toFact(exhibit)) };
+  return {
+    feature: NARRATE_FEATURE,
+    system: narratePrompt(audience, easyRead),
+    messages: [{ role: 'user', content: JSON.stringify(payload) }],
+    maxTokens: 700,
+  };
+}
+
 /** Narrates a tour made of known exhibits (already resolved against the museum content). */
 export async function narrateTour(
   llm: LlmClient,
@@ -78,12 +88,20 @@ export async function narrateTour(
   audience: Audience,
   easyRead: boolean,
 ): Promise<string> {
-  const payload: NarratePayload = { audience, easyRead, exhibits: exhibits.map((exhibit) => toFact(exhibit)) };
-  const text = await llm.completeText({
-    feature: NARRATE_FEATURE,
-    system: narratePrompt(audience, easyRead),
-    messages: [{ role: 'user', content: JSON.stringify(payload) }],
-    maxTokens: 700,
-  });
-  return toPlainText(text, 4000);
+  return toPlainText(await llm.completeText(narrateRequest(exhibits, audience, easyRead)), 4000);
+}
+
+/** Same narration, streamed; each chunk is stripped of control characters and angle brackets. */
+export async function* narrateTourStream(
+  llm: LlmClient,
+  exhibits: readonly Exhibit[],
+  audience: Audience,
+  easyRead: boolean,
+): AsyncGenerator<string> {
+  for await (const chunk of streamText(llm, narrateRequest(exhibits, audience, easyRead))) {
+    const clean = stripControlChars(chunk).replaceAll('<', '').replaceAll('>', '');
+    if (clean !== '') {
+      yield clean;
+    }
+  }
 }

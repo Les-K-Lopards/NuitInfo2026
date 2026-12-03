@@ -4,6 +4,7 @@ import { TtlCache } from './cache';
 import { sha256 } from './hash';
 import { repairInstruction, validateJson, withJsonInstructions } from './json';
 import { hasMock, mockJson, mockText } from './mock';
+import { chunkText, readEventStream, streamFailure } from './stream';
 import {
   LlmError,
   type CompleteJsonOptions,
@@ -77,21 +78,25 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
   const audit: AuditSink = deps.audit ?? (() => undefined);
   let tokensUsed = 0;
 
+  function callApi(request: ChatRequest, extra: Record<string, unknown>): Promise<Response> {
+    return fetchFn(`${config.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${config.apiKey}` },
+      body: JSON.stringify({
+        model: config.model,
+        messages: [{ role: 'system', content: request.system }, ...request.messages],
+        max_tokens: request.maxTokens,
+        temperature: request.json ? 0.2 : 0.7,
+        ...extra,
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  }
+
   async function postOnce(request: ChatRequest): Promise<string> {
     let response: Response;
     try {
-      response = await fetchFn(`${config.baseUrl}/chat/completions`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${config.apiKey}` },
-        body: JSON.stringify({
-          model: config.model,
-          messages: [{ role: 'system', content: request.system }, ...request.messages],
-          max_tokens: request.maxTokens,
-          temperature: request.json ? 0.2 : 0.7,
-          ...(request.json ? { response_format: { type: 'json_object' } } : {}),
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
+      response = await callApi(request, request.json ? { response_format: { type: 'json_object' } } : {});
     } catch {
       throw new TransientError('network');
     }
@@ -194,8 +199,43 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
     return repaired.data;
   }
 
+  async function* liveStream(opts: CompleteTextOptions): AsyncGenerator<string> {
+    if (tokensUsed >= tokenBudget) {
+      throw new LlmError('llm_unavailable', "Le budget d'IA de cette instance est épuisé.");
+    }
+    const maxTokens = clampMaxTokens(opts.maxTokens);
+    const request: ChatRequest = { system: opts.system, messages: opts.messages, maxTokens, json: false };
+    const response = await callApi(request, { stream: true });
+    if (!response.ok || !response.body) {
+      throw streamFailure();
+    }
+    tokensUsed += maxTokens;
+    yield* readEventStream(response.body);
+  }
+
   return {
     mode: 'live',
+    async *streamText(opts) {
+      let started = false;
+      try {
+        for await (const chunk of liveStream(opts)) {
+          started = true;
+          yield chunk;
+        }
+      } catch (error) {
+        if (started) {
+          audit(opts.feature, 'error');
+          throw toLlmError(error);
+        }
+        audit(opts.feature, 'fallback');
+        yield* chunkText(mockText(opts));
+        return;
+      }
+      audit(opts.feature, started ? 'live' : 'fallback');
+      if (!started) {
+        yield* chunkText(mockText(opts));
+      }
+    },
     async completeText(opts) {
       try {
         return await liveText(opts);

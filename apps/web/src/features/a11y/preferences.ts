@@ -20,11 +20,15 @@ export const MAX_TEXT_SCALE = TEXT_SCALES[TEXT_SCALES.length - 1];
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 /** Préférence système « réduire les animations » (faux hors navigateur). */
-export function systemPrefersReducedMotion(win: Pick<Window, 'matchMedia'> | undefined = globalThis.window): boolean {
+export function systemPrefersReducedMotion(
+  win: Pick<Window, 'matchMedia'> | undefined = globalThis.window,
+): boolean {
   return typeof win?.matchMedia === 'function' && win.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
-export function defaultA11yPreferences(reducedMotion = systemPrefersReducedMotion()): A11yPreferences {
+export function defaultA11yPreferences(
+  reducedMotion = systemPrefersReducedMotion(),
+): A11yPreferences {
   return {
     textScale: 1,
     highContrast: false,
@@ -54,7 +58,10 @@ export function stepTextScale(current: number, direction: 1 | -1): number {
 }
 
 /** Pose les attributs lus par `design/tokens.css` et `design/global.css`. */
-export function applyA11yPreferences(preferences: A11yPreferences, root: HTMLElement = document.documentElement): void {
+export function applyA11yPreferences(
+  preferences: A11yPreferences,
+  root: HTMLElement = document.documentElement,
+): void {
   root.style.setProperty('--text-scale', String(clampTextScale(preferences.textScale)));
   root.dataset.contrast = preferences.highContrast ? 'high' : 'normal';
   root.dataset.easyReading = String(preferences.easyReading);

@@ -12,6 +12,7 @@ export interface SandboxConfig {
   surface: string;
   reducedMotion: boolean;
   dismissible: boolean;
+  sound: boolean;
 }
 
 export const PACKAGE_NAME = '@k-lopards/litha-coffee-loader';
@@ -34,6 +35,7 @@ export const DEFAULT_SANDBOX: Readonly<SandboxConfig> = {
   surface: LITHA_THEME.surface,
   reducedMotion: false,
   dismissible: true,
+  sound: false,
 };
 
 type ThemeKey = 'primary' | 'coffee' | 'surface';
@@ -56,6 +58,7 @@ export function toLoaderOptions(config: SandboxConfig): CoffeeLoaderOptions {
   return {
     drink: config.drink,
     dismissible: config.dismissible,
+    sound: config.sound,
     messages: {
       title: config.title.trim() || DEFAULT_SANDBOX.title,
       ...(message === '' ? {} : { steps: [message] }),
@@ -81,6 +84,9 @@ export function buildSnippet(config: SandboxConfig): string {
   }
   if (config.reducedMotion) {
     options.push("  reducedMotion: 'always',");
+  }
+  if (config.sound) {
+    options.push('  sound: true,');
   }
   const title = config.title.trim();
   if (title !== '' && title !== DEFAULT_SANDBOX.title) {

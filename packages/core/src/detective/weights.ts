@@ -42,12 +42,21 @@ export const WEIGHTS = {
   irregularTyping: -0.4,
   uniformLengths: 0.6,
   constantRigor: 0.4,
+  lipogramPerfect: 0.4,
+  lipogramSlip: -0.3,
+  refusedError: 0.6,
+  playedError: -0.3,
+  restatesQuestion: 0.5,
+  sameMold: 0.5,
+  contradiction: 0.8,
 } as const;
 
 /** Les indices de frappe comptent moins quand le visiteur déclare une aide technique. */
 export const ASSISTIVE_FACTOR = 0.3;
 /** Une seule réponse ne peut pas peser plus que ça dans un sens ou dans l'autre. */
 export const TURN_CAP = 2.5;
+/** Rendements décroissants : la k-ième répétition d'un même indice ne compte que DECAY^k (indices corrélés). */
+export const REPEAT_DECAY = 0.6;
 /** Tempérance du modèle naïf : les indices ne sont pas vraiment indépendants. */
 export const TEMPERATURE = 0.85;
 

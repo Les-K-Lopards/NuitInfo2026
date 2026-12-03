@@ -12,7 +12,11 @@ interface ButtonStyle {
   icon?: ReactNode;
 }
 
-export function buttonClassName(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', extra?: string): string {
+export function buttonClassName(
+  variant: ButtonVariant = 'primary',
+  size: ButtonSize = 'md',
+  extra?: string,
+): string {
   return [styles.button, styles[variant], styles[size], extra].filter(Boolean).join(' ');
 }
 
@@ -27,7 +31,15 @@ function Icon({ icon }: Readonly<{ icon: ReactNode }>) {
 export type ButtonProps = Readonly<ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyle>;
 
 /** Bouton d'action. `type="button"` par défaut pour ne jamais soumettre un formulaire par accident. */
-export function Button({ variant, size, icon, className, type = 'button', children, ...rest }: ButtonProps) {
+export function Button({
+  variant,
+  size,
+  icon,
+  className,
+  type = 'button',
+  children,
+  ...rest
+}: ButtonProps) {
   return (
     <button type={type} className={buttonClassName(variant, size, className)} {...rest}>
       {icon === undefined ? null : <Icon icon={icon} />}

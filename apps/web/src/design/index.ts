@@ -6,6 +6,7 @@ export { Dialog } from './Dialog';
 export type { DialogProps } from './Dialog';
 export { PageHeading } from './PageHeading';
 export type { PageHeadingProps } from './PageHeading';
+export { ExternalLink } from './ExternalLink';
 export { LiveRegion } from './LiveRegion';
 export type { LiveRegionProps } from './LiveRegion';
 export { MAIN_CONTENT_ID, SkipLink } from './SkipLink';
