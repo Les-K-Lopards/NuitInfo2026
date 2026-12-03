@@ -1,0 +1,59 @@
+{
+  "name": "@k-lopards/litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Modale de chargement accessible : une machine à café Litha Espresso remplit un verre au rythme de votre progression réelle. Zéro dépendance, Web Component inclus.",
+  "keywords": [
+    "loader",
+    "loading",
+    "progress",
+    "coffee",
+    "espresso",
+    "litha",
+    "web-component",
+    "dialog",
+    "accessibility",
+    "a11y"
+  ],
+  "license": "MIT",
+  "author": "Les K-Lopards",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Les-K-Lopards/NuitInfo2026.git",
+    "directory": "packages/litha-coffee-loader"
+  },
+  "homepage": "https://github.com/Les-K-Lopards/NuitInfo2026/tree/main/packages/litha-coffee-loader#readme",
+  "type": "module",
+  "main": "./dist/litha-coffee-loader.umd.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/litha-coffee-loader.umd.cjs",
+  "jsdelivr": "./dist/litha-coffee-loader.umd.cjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/litha-coffee-loader.umd.cjs"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/auto.js",
+    "./dist/litha-coffee-loader.umd.cjs"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --mode umd && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:unit": "vitest run --root ../.. --coverage.enabled --coverage.include=packages/litha-coffee-loader/src/** packages/litha-coffee-loader",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

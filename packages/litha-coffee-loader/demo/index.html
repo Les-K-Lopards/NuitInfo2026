@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Démo — Litha Coffee Loader</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: system-ui, sans-serif; background: #fef6ec; color: #000a0a; }
+      main { max-width: 40rem; margin: 0 auto; }
+      h1 { color: #165c2e; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      button { min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 2px solid #165c2e; border-radius: 999px; background: #165c2e; color: #fef6ec; font: inherit; font-weight: 600; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #000a0a; outline-offset: 3px; }
+      label { display: block; margin-top: 1.5rem; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Litha Coffee Loader</h1>
+      <p>Démo autonome (aucun serveur nécessaire). Lancez d'abord <code>npm run build</code>.</p>
+      <div class="actions">
+        <button type="button" id="determinate">Progression réelle</button>
+        <button type="button" id="indeterminate">Mode indéterminé (4 s)</button>
+        <button type="button" id="element">Web Component (cappuccino)</button>
+      </div>
+      <label><input type="checkbox" id="reduced" /> Forcer le mouvement réduit</label>
+      <litha-coffee-loader id="cafe" heading="Votre cappuccino arrive" drink="cappuccino" dismissible></litha-coffee-loader>
+    </main>
+    <script src="../dist/litha-coffee-loader.umd.cjs"></script>
+    <script>
+      const { CoffeeLoader } = window.LithaCoffeeLoader;
+      const reduced = document.getElementById('reduced');
+      const motion = () => (reduced.checked ? 'always' : 'auto');
+
+      document.getElementById('determinate').addEventListener('click', () => {
+        const loader = new CoffeeLoader({ dismissible: true, reducedMotion: motion() }).open();
+        let value = 0;
+        const timer = setInterval(() => {
+          value += 5;
+          loader.setProgress(value);
+          if (value >= 100 || !loader.isOpen) {
+            clearInterval(timer);
+            loader.complete().then(() => loader.destroy());
+          }
+        }, 200);
+      });
+
+      document.getElementById('indeterminate').addEventListener('click', () => {
+        const loader = new CoffeeLoader({
+          drink: 'latte',
+          reducedMotion: motion(),
+          messages: { title: 'La croupière réfléchit', steps: ['Elle mélange les cartes…', 'Elle bluffe peut-être…'] },
+        }).open();
+        setTimeout(() => loader.complete().then(() => loader.destroy()), 4000);
+      });
+
+      document.getElementById('element').addEventListener('click', () => {
+        const cafe = document.getElementById('cafe');
+        cafe.setAttribute('reduced-motion', reduced.checked ? 'always' : 'never');
+        cafe.progress = 0;
+        cafe.open();
+        let value = 0;
+        const timer = setInterval(() => {
+          value += 10;
+          cafe.progress = value;
+          if (value >= 100) {
+            clearInterval(timer);
+            cafe.complete();
+          }
+        }, 300);
+      });
+    </script>
+  </body>
+</html>
