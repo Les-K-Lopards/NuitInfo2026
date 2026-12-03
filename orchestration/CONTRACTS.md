@@ -64,7 +64,7 @@ export function searchExhibits(exhibits: readonly Exhibit[], q: { text?: string;
 export function buildTimeline(exhibits: readonly Exhibit[]): { year: number; era: Era; exhibitIds: string[] }[];
 
 // packages/core/src/detective/
-export interface TypingSignals { msToFirstKey: number; msTotal: number; keystrokes: number; backspaces: number; pastes: number; pastedChars: number; tabSwitches: number; assistiveTech: boolean }
+export interface TypingSignals { msToFirstKey: number; msTotal: number; keystrokes: number; backspaces: number; pastes: number; pastedChars: number; tabSwitches: number; assistiveTech: boolean; pauseCv?: number /* coefficient de variation des pauses entre frappes */ }
 export interface Evidence { id: string; weight: number /* log-odds, + = IA */; reason: string; quote?: string }
 export interface Verdict { label: 'humain' | 'ia' | 'indecis'; probabilityAi: number; reasons: string[]; limits: string[] }
 ```
