@@ -1,10 +1,10 @@
-import type { Evidence, ExtendedTypingSignals } from './contract';
+import type { Evidence, TypingSignals } from './contract';
 import { round1 } from './text';
 import { applyRules, toEvidence, type Rule } from './evidence';
 import { ASSISTIVE_FACTOR, WEIGHTS } from './weights';
 
 export interface TypingContext {
-  signals: ExtendedTypingSignals;
+  signals: TypingSignals;
   length: number;
   typedChars: number;
   activeMs: number;
@@ -81,7 +81,7 @@ export const TYPING_RULES: readonly Rule<TypingContext>[] = [
 ];
 
 /** Indices comportementaux d'une réponse ; atténués si une aide technique est déclarée. */
-export function extractTypingEvidence(signals: ExtendedTypingSignals, answer: string, turn: number): Evidence[] {
+export function extractTypingEvidence(signals: TypingSignals, answer: string, turn: number): Evidence[] {
   const length = answer.trim().length;
   const ctx: TypingContext = {
     signals,

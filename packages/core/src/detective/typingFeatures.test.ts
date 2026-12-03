@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import type { ExtendedTypingSignals } from './contract';
+import type { TypingSignals } from './contract';
 import { makeSignals } from './fixtures';
 import { extractTypingEvidence } from './typingFeatures';
 
 const ANSWER_40 = 'x'.repeat(40);
 const ANSWER_100 = 'y'.repeat(100);
 
-function weightsOf(overrides: Partial<ExtendedTypingSignals>, answer = ANSWER_40): Record<string, number> {
+function weightsOf(overrides: Partial<TypingSignals>, answer = ANSWER_40): Record<string, number> {
   return Object.fromEntries(extractTypingEvidence(makeSignals(overrides), answer, 2).map((e) => [e.id.split(':')[0], e.weight]));
 }
 
 describe('extractTypingEvidence', () => {
-  it.each<[string, Partial<ExtendedTypingSignals>, string, string, number]>([
+  it.each<[string, Partial<TypingSignals>, string, string, number]>([
     ['aucune frappe', { keystrokes: 0 }, ANSWER_40, 'no-typing', 2],
     ['collage majoritaire', { pastes: 1, pastedChars: 40, keystrokes: 1 }, ANSWER_40, 'paste', 1.8],
     ['collage partiel', { pastes: 2, pastedChars: 12 }, ANSWER_40, 'paste', 0.8],

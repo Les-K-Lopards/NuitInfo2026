@@ -16,13 +16,19 @@ export function shouldConclude(answers: number, probabilityAi: number): boolean 
   return probabilityAi >= EARLY_CERTAINTY || probabilityAi <= 1 - EARLY_CERTAINTY;
 }
 
+/** Indices du moteur seul (texte, frappe, ensemble) sur les 8 premières réponses. */
+export function heuristicEvidence(allTurns: readonly DetectiveTurn[]): Evidence[] {
+  const turns = allTurns.slice(0, MAX_TURNS);
+  return [...turns.flatMap((turn, i) => analyzeTurn(turn, i + 1)), ...sessionEvidence(turns)];
+}
+
 /**
  * Évaluation sans état de tout l'interrogatoire (utilisée telle quelle par `/api/detective/turn`) :
- * seules les 8 premières réponses comptent.
+ * seules les 8 premières réponses comptent. `extra` = indices venus d'ailleurs (juge LLM), déjà plafonnés.
  */
-export function assess(allTurns: readonly DetectiveTurn[]): Assessment {
+export function assess(allTurns: readonly DetectiveTurn[], extra: readonly Evidence[] = []): Assessment {
   const turns = allTurns.slice(0, MAX_TURNS);
-  const evidence = [...turns.flatMap((turn, i) => analyzeTurn(turn, i + 1)), ...sessionEvidence(turns)];
+  const evidence = [...heuristicEvidence(turns), ...extra];
   const probabilityAi = probabilityFromEvidence(evidence);
   const done = shouldConclude(turns.length, probabilityAi);
   if (!done) return { evidence, probabilityAi, done };

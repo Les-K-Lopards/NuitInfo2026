@@ -1,7 +1,7 @@
-import type { DetectiveTurn, ExtendedTypingSignals } from './contract';
+import type { DetectiveTurn, TypingSignals } from './contract';
 
 /** Signaux neutres : frappe humaine ordinaire, sans collage ni changement d'onglet. */
-export function makeSignals(overrides: Partial<ExtendedTypingSignals> = {}): ExtendedTypingSignals {
+export function makeSignals(overrides: Partial<TypingSignals> = {}): TypingSignals {
   return {
     msToFirstKey: 2000,
     msTotal: 12000,
@@ -16,13 +16,13 @@ export function makeSignals(overrides: Partial<ExtendedTypingSignals> = {}): Ext
 }
 
 /** Frappe humaine plausible pour une réponse : ~4 caractères par seconde, quelques corrections. */
-export function humanSignals(answer: string): ExtendedTypingSignals {
+export function humanSignals(answer: string): TypingSignals {
   const n = answer.length;
   return makeSignals({ msToFirstKey: 2500, msTotal: 2500 + n * 250, keystrokes: Math.ceil(n * 1.1), backspaces: Math.max(2, Math.ceil(n * 0.05)) });
 }
 
 /** Réponse générée ailleurs et collée d'un bloc, après un passage par un autre onglet. */
-export function pastedSignals(answer: string): ExtendedTypingSignals {
+export function pastedSignals(answer: string): TypingSignals {
   return makeSignals({ msToFirstKey: 4000, msTotal: 9000, keystrokes: 2, pastes: 1, pastedChars: answer.length, tabSwitches: 1 });
 }
 
@@ -48,6 +48,6 @@ export const AI_ANSWERS = [
   "J'espère que cela répond à votre question. Par ailleurs, je reste disponible pour approfondir chacun de ces points.",
 ] as const;
 
-export function turnsFrom(answers: readonly string[], signalsFor: (answer: string) => ExtendedTypingSignals): DetectiveTurn[] {
+export function turnsFrom(answers: readonly string[], signalsFor: (answer: string) => TypingSignals): DetectiveTurn[] {
   return answers.map((answer, i) => ({ question: `Question ${i + 1} ?`, answer, signals: signalsFor(answer) }));
 }

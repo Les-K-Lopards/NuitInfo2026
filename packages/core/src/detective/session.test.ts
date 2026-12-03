@@ -74,6 +74,13 @@ describe('machine à états de l’interrogatoire', () => {
     expect(result.evidence.every((e) => Number(e.id.split(':')[1]) <= 8)).toBe(true);
   });
 
+  it('intègre des indices externes (juge) dans le calcul', () => {
+    const turns = [neutral(1)];
+    const extra = [{ id: 'juge-1:1', weight: 2, reason: 'avis' }];
+    expect(assess(turns, extra).evidence).toContainEqual(extra[0]);
+    expect(assess(turns, extra).probabilityAi).toBeGreaterThan(assess(turns).probabilityAi);
+  });
+
   it('signale une IA pilotée sans clavier (outil MCP) et l’aide technique', () => {
     const silent = AI_ANSWERS.map((answer) => ({ question: 'Q ?', answer, signals: makeSignals({ keystrokes: 0, msTotal: 0, msToFirstKey: 0, assistiveTech: true }) }));
     const result = assess(silent);
