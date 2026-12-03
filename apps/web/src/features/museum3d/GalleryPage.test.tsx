@@ -5,6 +5,11 @@ import { exhibits } from '@mnemosyne/content';
 import { Component } from './GalleryPage';
 import { mountGallery } from './gallery';
 
+const loader = vi.hoisted(() => ({
+  open: vi.fn(), setProgress: vi.fn(), complete: vi.fn(() => Promise.resolve()), close: vi.fn(),
+}));
+vi.mock('../cafe/useCoffeeLoader', () => ({ useCoffeeLoader: () => loader }));
+
 vi.mock('./gallery', () => ({ mountGallery: vi.fn() }));
 
 it('affiche le cartel, déplace la caméra et libère la scène', async () => {
@@ -21,11 +26,15 @@ it('affiche le cartel, déplace la caméra et libère la scène', async () => {
     </MemoryRouter>,
   );
   fireEvent.click(await screen.findByRole('button', { name: exhibit.title }));
+  expect(loader.open).toHaveBeenCalled();
+  expect(loader.setProgress).toHaveBeenCalledWith(60);
+  expect(loader.complete).toHaveBeenCalled();
   expect(controller.focus).toHaveBeenCalledWith(exhibit.id);
   expect(screen.getByRole('heading', { name: exhibit.title })).toBeVisible();
   fireEvent.keyDown(screen.getByLabelText('Galeries du musée'), { key: 'w' });
   expect(controller.move).toHaveBeenCalledWith('w');
   page.unmount();
+  expect(loader.close).toHaveBeenCalled();
   expect(controller.dispose).toHaveBeenCalledOnce();
 });
 

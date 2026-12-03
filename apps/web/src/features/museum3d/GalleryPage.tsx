@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { useCoffeeLoader } from '../cafe/useCoffeeLoader';
+import { ExhibitCard } from '../museum/ExhibitCard';
 import { exhibits, getExhibit } from '@mnemosyne/content';
 import { useCasinoStore } from '../casino/store';
 import type { mountGallery } from './gallery';
@@ -16,13 +17,13 @@ export function Component() {
   const tour = useCasinoStore((state) => state.tourIds);
   const stops = guidedStops(tour, ids);
   const active = stops.indexOf(current);
-  const [progress, setProgress] = useState<number>();
-  const [ready, setReady] = useState(false);
+  const loader = useCoffeeLoader({ context: 'museum3d', dismissible: true });
 
   useEffect(() => {
     const element = canvas.current;
     if (!element || unavailable) return;
     let cancelled = false;
+    loader.open();
     function failed() {
       if (!cancelled) setUnavailable(true);
     }
@@ -32,9 +33,9 @@ export function Component() {
         gallery.current = mount(element, {
           onReady(loaded) {
             setIds(loaded);
-            setReady(true);
+            void loader.complete().catch(failed);
           },
-          onProgress: setProgress,
+          onProgress: loader.setProgress,
           onSelect: select,
           onError: failed,
         });
@@ -42,10 +43,11 @@ export function Component() {
       .catch(failed);
     return () => {
       cancelled = true;
+      loader.close();
       gallery.current?.dispose();
       gallery.current = undefined;
     };
-  }, [unavailable]);
+  }, [loader, unavailable]);
 
   function visit(id: string) {
     gallery.current?.focus(id);
@@ -60,7 +62,6 @@ export function Component() {
         </p>
       ) : (
         <>
-          {!ready && <progress aria-label="Chargement des galeries" max={100} value={progress} />}
           <p id="gallery-instructions">
             Dans la scène, déplacez-vous avec les flèches, ZQSD ou WASD. Utilisez Tab pour choisir
             une œuvre puis Entrée pour lire son cartel.
@@ -105,15 +106,7 @@ export function Component() {
                 </li>
               ))}
           </ul>
-          <div aria-live="polite">
-            {card && (
-              <article>
-                <h2>{card.title}</h2>
-                <p>{card.summary}</p>
-                <Link to={`/oeuvres/${card.id}`}>Lire le cartel</Link>
-              </article>
-            )}
-          </div>
+          {card && <ExhibitCard key={card.id} exhibit={card} headingLevel={2} />}
         </>
       )}
     </section>
