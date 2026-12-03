@@ -4,12 +4,14 @@ import { ExhibitCard } from '../museum/ExhibitCard';
 import { exhibits, getExhibit } from '@mnemosyne/content';
 import { useCasinoStore } from '../casino/store';
 import type { mountGallery } from './gallery';
+import { MuseumMap } from './MuseumMap';
 import { guidedStops } from './navigation';
 import styles from './gallery.module.css';
 
 export function Component() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const gallery = useRef<ReturnType<typeof mountGallery> | undefined>(undefined);
+  const [position, setPosition] = useState({ x: 0, z: 8 });
   const [unavailable, setUnavailable] = useState(false);
   const [ids, setIds] = useState<string[]>([]);
   const [current, select] = useState('');
@@ -37,6 +39,7 @@ export function Component() {
           },
           onProgress: loader.setProgress,
           onSelect: select,
+          onPosition: setPosition,
           onError: failed,
         });
       })
@@ -82,6 +85,7 @@ export function Component() {
                 event.preventDefault();
             }}
           />
+          <MuseumMap position={position} />
           {stops.length > 0 && (
             <button
               type="button"

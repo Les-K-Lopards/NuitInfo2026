@@ -12,11 +12,12 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { moveVisitor } from './navigation';
+import { moveVisitor, type Position } from './navigation';
 
 interface GalleryEvents {
   onReady(ids: string[]): void;
   onProgress(percent: number): void;
+  onPosition(position: Position): void;
   onSelect(id: string): void;
   onError(): void;
 }
@@ -55,11 +56,16 @@ export function mountGallery(canvas: HTMLCanvasElement, events: GalleryEvents) {
     draw();
   }
 
+  function reportPosition() {
+    events.onPosition({ x: camera.position.x, z: camera.position.z });
+  }
+
   function focus(id: string) {
     const point = anchors.get(id);
     if (!point) return;
     camera.position.set(point.x, 1.65, point.z + 1.75);
     camera.lookAt(point);
+    reportPosition();
     draw();
   }
 
@@ -105,6 +111,7 @@ export function mountGallery(canvas: HTMLCanvasElement, events: GalleryEvents) {
         if (object.name === 'spawn') object.getWorldPosition(camera.position);
       });
       resize();
+      reportPosition();
       events.onReady([...anchors.keys()]);
     },
     (event) => {
@@ -119,6 +126,7 @@ export function mountGallery(canvas: HTMLCanvasElement, events: GalleryEvents) {
       const next = moveVisitor(camera.position, key);
       if (!next) return false;
       camera.position.set(next.x, 1.65, next.z);
+      reportPosition();
       draw();
       return true;
     },
