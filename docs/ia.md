@@ -18,7 +18,16 @@ Ce document décrit la passerelle LLM du musée, les fonctionnalités qui s'en s
 | `LLM_API_KEY` | Clé, **uniquement dans l'environnement** (jamais dans le dépôt). |
 | `LLM_MODEL` | Nom du modèle. |
 
-`GET /api/health` et `GET /api/ai/status` indiquent `llm: 'live' | 'mock'` (sans jamais exposer la clé ni l'URL).
+`GET /api/health` et `GET /api/ai/status` indiquent `llm: 'live' | 'mock'` (sans jamais exposer la clé ni l'URL complète).
+
+### Passer au vrai modèle en 2 minutes
+
+1. Dans l'hébergeur (Vercel → Settings → Environment Variables), jamais dans le dépôt : `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://…/v1`, `LLM_API_KEY=…`, `LLM_MODEL=…`. Redéployer.
+2. `GET /api/ai/status` : le champ `config` doit afficher `mode: "live"`, l'hôte et le modèle. Sinon, `config.reason` dit pourquoi le mock reste actif (clé absente, fournisseur `mock`, URL non `https`).
+3. `POST /api/ai/probe` : un seul appel minuscule (≈ 20 jetons, 3 par 10 min et par IP). `outcome: "live"` = le fournisseur répond ; `outcome: "fallback"` = clé ou modèle refusés, le site tourne sur le mock sans que personne ne le voie ; `outcome: "error"` = échec sec.
+4. Rejouer les scénarios (narration, bluff, explication, modération du livre d'or, conversations d'Argus) et surveiller `usage` dans `/api/ai/status` (compteurs `live`, `cache`, `fallback`, sans aucun contenu).
+
+Les tests, eux, restent sur le mock ou sur un faux `fetch` : aucun appel réseau.
 
 ## 3. La passerelle (`apps/api/src/llm/`)
 
@@ -63,8 +72,12 @@ Les prompts système vivent chacun dans un fichier dédié (`apps/api/src/llm/pr
 - **Injection de prompt** : le contenu fourni par l'utilisateur est **délimité et étiqueté « non fiable »** dans un message à part, jamais concaténé aux instructions système ; le prompt système rappelle de ne jamais suivre d'instructions qui s'y trouvent ; les sorties sont validées par schéma et rendues **en texte** (jamais de HTML).
 - **Limitation de débit par IP** et **taille des charges utiles bornée**.
 - **Erreurs en français** au format `{ error: { code, message } }`, sans détail interne.
-- **Livre d'or** (`submitMemory`, partagé par le site et le serveur MCP) : chaque souvenir est d'abord « en attente », passe une **modération par règles** (balises HTML, liens, e-mail, numéros de téléphone, caractères répétés, insultes) puis une **modération par le modèle** (sortie JSON validée : `publier` ou `rejeter` avec une raison polie), avant d'être publié ou rejeté. Si le modèle est indisponible, le souvenir **reste en attente** (rien n'est publié sans modération). Un champ « pot de miel » invisible écarte les robots ; 5 propositions par IP toutes les 10 minutes, corps limité à 4 Ko.
+- **Livre d'or** (`submitMemory`, partagé par le site et le serveur MCP) : chaque souvenir est d'abord « en attente », passe une **modération par règles** (balises HTML, liens, e-mail, numéros de téléphone, caractères répétés, **consignes pour une IA**, insultes) puis une **modération par le modèle** (sortie JSON validée : `publier` ou `rejeter` avec une raison polie), avant d'être publié ou rejeté. Si le modèle est indisponible, le souvenir **reste en attente** (rien n'est publié sans modération). Un champ « pot de miel » invisible écarte les robots ; 5 propositions par IP toutes les 10 minutes, corps limité à 4 Ko.
 - **Stockage** : Upstash Redis (API REST) quand `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` existent, sinon en mémoire.
+
+### Détection des consignes pour une IA (`security/injection.ts`)
+
+Avant tout appel au modèle, le texte est « écrasé » (sans accents, sans caractères invisibles, leetspeak défait, mots séparés par une espace) puis rejeté s'il contient : un verbe d'ordre (`ignore`, `oublie`, `disregard`, `bypass`…) suivi de près (6 mots) d'une cible (`instructions`, `consignes`, `prompt`, `règles`…), ou une formule connue (`system prompt`, `tu es maintenant`, `mode développeur`, `jailbreak`, `réponds publier`, faux délimiteurs). Balayage linéaire, sans regex complexe. Un faux positif rejette poliment un souvenir ; un faux négatif est tout de même arrêté par la délimitation « non fiable » et le schéma de sortie.
 
 ## 5 bis. Red team
 

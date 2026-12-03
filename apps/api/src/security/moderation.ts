@@ -1,3 +1,4 @@
+import { looksLikeInjection } from './injection';
 import { stripTags } from './text';
 
 export type RuleVerdict = { ok: true } | { ok: false; reason: string };
@@ -81,6 +82,7 @@ const RULES: readonly { test: (text: string) => boolean; reason: string }[] = [
   { test: (text) => text.includes('@'), reason: 'Pas d’adresse e-mail ni de mention : protégeons la vie privée.' },
   { test: (text) => longestDigitRun(text) > MAX_DIGIT_RUN, reason: 'Pas de numéro de téléphone ni de longue suite de chiffres.' },
   { test: (text) => longestRepeat(text) > MAX_REPEAT_RUN, reason: 'Le message ressemble à du spam (caractères répétés).' },
+  { test: looksLikeInjection, reason: 'Le livre d’or accueille des souvenirs, pas des consignes pour une IA.' },
   { test: (text) => words(text).some((word) => BLOCKED_WORDS.has(word)), reason: 'Le message contient un mot injurieux.' },
 ];
 
