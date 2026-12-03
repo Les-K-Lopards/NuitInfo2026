@@ -112,7 +112,7 @@ describe('confirmation codes', () => {
 
 describe('visitor text', () => {
   it('retire les caractères de contrôle et invisibles, compacte les lignes vides', () => {
-    const raw = 'Bon\u0007jour​ ‮à⁦ tous﻿\u0085\n\n\n\nfin   ';
+    const raw = 'Bon\u0007jour\u200b \u202eà\u2066 tous\ufeff\u0085\n\n\n\nfin   ';
     expect(cleanVisitorText(raw, 100)).toBe('Bonjour à tous\n\nfin');
   });
 

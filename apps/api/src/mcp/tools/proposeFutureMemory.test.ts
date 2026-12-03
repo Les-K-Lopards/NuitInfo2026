@@ -46,7 +46,7 @@ describe('propose_future_memory — authentification et garde-fous', () => {
   it.each([
     ['un lien', { text: 'Rendez-vous sur https://arnaque.example pour la suite.' }],
     ['une adresse www', { pseudo: 'www.spam' }],
-    ['un texte vide une fois nettoyé', { text: '​'.repeat(12) }],
+    ['un texte vide une fois nettoyé', { text: '\u200b'.repeat(12) }],
     ['une année hors du musée', { year: 2100 }],
     ['un texte trop long', { text: 'x'.repeat(601) }],
     ['un pseudo avec des balises', { pseudo: '<script>' }],
