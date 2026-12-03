@@ -1,0 +1,233 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: var(--space-5);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-2);
+  background: var(--color-bg);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-display), serif;
+}
+
+.intro,
+.notice,
+.hint,
+.gaugeMood {
+  margin: 0;
+}
+
+.notice,
+.hint,
+.gaugeMood {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.primary,
+.secondary,
+.quit {
+  min-width: var(--target-min-size);
+  min-height: var(--target-min-size);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.primary {
+  justify-self: start;
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.primary[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.secondary,
+.quit {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.quit {
+  border-color: var(--color-danger);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.quit:focus-visible,
+.textarea:focus-visible,
+.check input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.gauge {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.gaugeHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.meter {
+  width: 100%;
+  height: var(--space-4);
+}
+
+.log {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.argus,
+.visitor {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 90%;
+}
+
+.visitor {
+  justify-self: end;
+  text-align: end;
+}
+
+.speaker {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.bubble {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visitor .bubble {
+  border: var(--border-width) solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: var(--font-weight-bold);
+}
+
+.textarea {
+  width: 100%;
+  min-height: calc(var(--target-min-size) * 2);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.check input {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.check .hint {
+  flex-basis: 100%;
+}
+
+.verdict,
+.quitPanel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.verdict h2,
+.verdict h3,
+.verdict p,
+.quitPanel p {
+  margin: 0;
+}
+
+.verdict[data-label='ia'] {
+  border-color: var(--color-danger);
+}
+
+.verdict[data-label='humain'] {
+  border-color: var(--color-success);
+}
+
+.verdictLabel {
+  color: var(--color-accent);
+}
+
+.vip {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

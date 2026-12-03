@@ -9,3 +9,5 @@ export * from './session';
 export * from './textFeatures';
 export * from './typingFeatures';
 export * from './weights';
+export * from './report';
+export * from './typingRecorder';
