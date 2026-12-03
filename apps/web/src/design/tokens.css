@@ -1,0 +1,153 @@
+/*
+ * Design tokens de Mnémosyne : palette « nuit et or » (écho à l'affiche 2026).
+ * Chaque couple texte/fond listé dans contrast-pairs.ts est vérifié WCAG AA par un test.
+ * Thèmes : nuit (défaut) et contraste élevé (data-contrast="high" sur <html>).
+ * Réglages a11y posés sur <html> par useA11yStore : --text-scale, data-easy-reading, data-motion.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Fonds */
+  --color-bg: #0b1026;
+  --color-surface: #141b3a;
+  --color-surface-raised: #1e2650;
+  --color-overlay: rgb(5 8 20 / 80%);
+
+  /* Textes */
+  --color-text: #f5efe0;
+  --color-text-muted: #c4bfd6;
+  --color-text-on-accent: #0b1026;
+
+  /* Accents */
+  --color-accent: #e9b949;
+  --color-accent-hover: #f3cd6e;
+  --color-link: #f3cd6e;
+  --color-focus: #ffd866;
+  --color-border: #7c86c2;
+  --color-border-subtle: #2c3566;
+
+  /* Ères : archive (réel, sourcé) et futur (fiction assumée) — toujours doublé d'un libellé texte */
+  --color-archive: #8fcbff;
+  --color-future: #d4b8ff;
+
+  /* États */
+  --color-success: #7fdc9a;
+  --color-danger: #ff9a8f;
+  --color-warning: #ffd866;
+
+  /* Typographie */
+  --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-display: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', georgia, serif;
+  --font-mono: ui-monospace, 'Cascadia Code', menlo, monospace;
+  --text-scale: 1;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-body: 1.6;
+  --letter-spacing-body: normal;
+  --word-spacing-body: normal;
+  --paragraph-spacing: 1em;
+  --measure: 70ch;
+
+  /* Espacements (échelle de 4 px, exprimée en rem pour suivre le zoom) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Formes */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 45%);
+  --shadow-glow: 0 0 0 1px var(--color-accent), 0 0 24px rgb(233 185 73 / 25%);
+
+  /* Mise en page */
+  --layout-max-width: 72rem;
+  --layout-gutter: clamp(1rem, 4vw, 2rem);
+  --header-height: 4rem;
+  --target-min-size: 2.75rem;
+
+  /* Mouvement (neutralisé plus bas sous mouvement réduit) */
+  --duration-fast: 120ms;
+  --duration-medium: 240ms;
+  --duration-slow: 480ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+
+  /* Superpositions */
+  --z-header: 10;
+  --z-dialog: 100;
+  --z-toast: 200;
+  --z-skip-link: 1000;
+}
+
+/* Thème contraste élevé : noir pur, blanc, jaune et cyan, bordures épaisses */
+:root[data-contrast='high'] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-raised: #0d0d0d;
+  --color-overlay: rgb(0 0 0 / 92%);
+  --color-text: #ffffff;
+  --color-text-muted: #ffffff;
+  --color-text-on-accent: #000000;
+  --color-accent: #ffff00;
+  --color-accent-hover: #ffffff;
+  --color-link: #ffff00;
+  --color-focus: #00ffff;
+  --color-border: #ffffff;
+  --color-border-subtle: #ffffff;
+  --color-archive: #00ffff;
+  --color-future: #ff80ff;
+  --color-success: #66ff66;
+  --color-danger: #ff8080;
+  --color-warning: #ffff00;
+  --border-width: 2px;
+  --focus-ring-width: 4px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-glow: 0 0 0 2px var(--color-accent);
+}
+
+/* Lecture facilitée : espacements WCAG 1.4.12 et plus */
+:root[data-easy-reading='true'] {
+  --line-height-body: 1.9;
+  --letter-spacing-body: 0.12em;
+  --word-spacing-body: 0.16em;
+  --paragraph-spacing: 2em;
+  --measure: 60ch;
+}
+
+/* Mouvement réduit : choix explicite du visiteur… */
+:root[data-motion='reduce'] {
+  --duration-fast: 0ms;
+  --duration-medium: 0ms;
+  --duration-slow: 0ms;
+}
+
+/* …ou préférence système, tant que le visiteur n'a pas demandé les animations */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
+  }
+}
