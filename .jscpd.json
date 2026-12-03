@@ -1,0 +1,10 @@
+{
+  "threshold": 3,
+  "minTokens": 50,
+  "path": ["apps", "packages"],
+  "format": ["typescript", "tsx", "javascript", "css"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
+  "reporters": ["console"],
+  "absolute": false,
+  "gitignore": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@mnemosyne/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./shared": "./src/shared/index.ts",
+    "./museum": "./src/museum/index.ts",
+    "./casino": "./src/casino/index.ts",
+    "./detective": "./src/detective/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

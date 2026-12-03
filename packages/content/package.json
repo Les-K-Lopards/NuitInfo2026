@@ -1,0 +1,15 @@
+{
+  "name": "@mnemosyne/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./data/*": "./data/*"
+  },
+  "dependencies": {
+    "@mnemosyne/core": "*",
+    "zod": "^4.6.7"
+  }
+}

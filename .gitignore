@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+coverage-artifacts/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+.scannerwork/
+*.blend
+*.blend1
+*.blend*
+.DS_Store
+*.log
+report/
+AGENTS.md

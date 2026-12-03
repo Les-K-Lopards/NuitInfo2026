@@ -1,0 +1,32 @@
+[
+  {
+    "id": "iphone-2007",
+    "title": "Le smartphone tactile grand public",
+    "year": 2007,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "En 2007, un téléphone à écran tactile multipoint met Internet dans la poche du grand public.",
+    "story": "Le 9 janvier 2007, Apple présente l'iPhone, un téléphone sans clavier physique dont l'écran tactile multipoint se pilote au doigt. L'appareil réunit téléphone, baladeur et navigateur web. L'année suivante, l'ouverture d'une boutique d'applications à des développeurs tiers change la manière de créer et de distribuer des logiciels. En quelques années, les smartphones tactiles deviennent l'ordinateur principal de milliards de personnes : cartes, messagerie, photo, paiement et services publics passent par l'écran que l'on garde dans la poche.",
+    "easyRead": "En 2007, un nouveau téléphone arrive. Il n'a pas de touches. On le touche avec le doigt. On peut aller sur Internet partout.",
+    "impact": "Internet devient mobile et personnel, ce qui transforme les usages numériques du monde entier.",
+    "people": ["Apple"],
+    "tags": ["numerique", "mobile", "internet"],
+    "sources": [{ "label": "Apple Newsroom, 9 janvier 2007", "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" }],
+    "image": { "alt": "Silhouette stylisée d'un téléphone à écran tactile", "motif": "telephone" }
+  },
+  {
+    "id": "jardins-lunaires-2041",
+    "title": "Les jardins lunaires partagés",
+    "year": 2041,
+    "era": "future",
+    "roomId": "espace",
+    "summary": "Fiction : en 2041, des serres coopératives sur la Lune nourrissent les équipes scientifiques et servent de laboratoire pour l'agriculture sur Terre.",
+    "story": "Fiction assumée. En 2041, plusieurs agences spatiales et des écoles d'agronomie ouvrent ensemble des serres sous la surface lunaire. Les plantes poussent sous une lumière réglée au plus juste, dans un sol reconstitué à partir de régolithe et de déchets organiques recyclés. Chaque récolte est documentée en données ouvertes : les techniques d'économie d'eau mises au point là-haut servent aussitôt aux fermes des régions sèches sur Terre. Les jardins deviennent un symbole : on n'y part pas pour fuir la planète, mais pour apprendre à mieux en prendre soin.",
+    "easyRead": "Ceci est une histoire inventée. En 2041, des gens font pousser des plantes sur la Lune. Ils apprennent à utiliser moins d'eau. Cela aide les fermes sur la Terre.",
+    "impact": "Imaginer une exploration spatiale au service de la Terre et des savoirs partagés.",
+    "people": [],
+    "tags": ["espace", "agriculture", "eau"],
+    "sources": [],
+    "image": { "alt": "Serre en dôme posée sur un sol lunaire, la Terre à l'horizon", "motif": "serre-lunaire" }
+  }
+]

@@ -1,0 +1,4 @@
+[
+  { "id": "bluff-ordinateur-quantique-2010", "title": "L'ordinateur quantique de poche", "year": 2010, "claim": "En 2010, un ordinateur quantique tenait dans une poche de veste.", "debunk": "Faux : en 2010, les prototypes quantiques occupaient des laboratoires entiers et devaient être refroidis près du zéro absolu." },
+  { "id": "bluff-smartphone-2007", "title": "Le téléphone sans touches", "year": 2007, "claim": "En 2007, un téléphone grand public se pilotait entièrement au doigt sur un écran tactile.", "debunk": "Vrai : c'est l'iPhone, présenté le 9 janvier 2007.", "relatedExhibitId": "iphone-2007" }
+]

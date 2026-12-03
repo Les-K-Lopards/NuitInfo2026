@@ -1,0 +1,8 @@
+[
+  { "id": "sante-vivant", "title": "Santé et vivant", "subtitle": "Soigner, comprendre, protéger", "description": "Des vaccins à ARN aux jumeaux numériques du corps.", "accent": "#0b7a5c", "icon": "coeur" },
+  { "id": "climat-energie", "title": "Climat et énergie", "subtitle": "Habiter une planète vivable", "description": "Des accords de Paris aux réseaux d'énergie partagée.", "accent": "#1d5fa8", "icon": "soleil" },
+  { "id": "espace", "title": "Espace", "subtitle": "Regarder plus loin", "description": "Des fusées réutilisables aux bases lunaires.", "accent": "#4b3a9c", "icon": "fusee" },
+  { "id": "numerique-ia", "title": "Numérique et IA", "subtitle": "Calculer, relier, créer", "description": "Du smartphone aux assistants qui expliquent leurs choix.", "accent": "#8a3b8f", "icon": "puce" },
+  { "id": "societe-inclusion", "title": "Société et inclusion", "subtitle": "Vivre ensemble", "description": "Accessibilité, savoirs ouverts et participation citoyenne.", "accent": "#a14a12", "icon": "mains" },
+  { "id": "cabinet-curiosites", "title": "Cabinet de curiosités", "subtitle": "Hasards heureux et inventions étonnantes", "description": "Les découvertes nées d'un accident ou d'une idée folle.", "accent": "#6b5b00", "icon": "loupe" }
+]
