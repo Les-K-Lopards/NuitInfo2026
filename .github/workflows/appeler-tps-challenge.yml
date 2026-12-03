@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Les K-Lopards"
+      identity-hash: "362d35e6b8a492b7ce7727a58e6c82dca9f57c5bd681e5cbf83e250034f95bc6"
+      sonar-org: "les-k-lopards"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
