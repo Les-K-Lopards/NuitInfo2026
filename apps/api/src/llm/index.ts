@@ -1,5 +1,5 @@
 export { createLlm, resolveLlmConfig } from './client';
-export { createMockLlm, hasMock, registerMock, unregisterMock } from './mock';
+export { createMockLlm, hasMock, readPayload, registerMock, unregisterMock } from './mock';
 export { pickBySeed, stableSeed } from './hash';
 export { clampMaxTokens, MAX_TOKENS_CAP } from './openai';
 export {

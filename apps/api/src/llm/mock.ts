@@ -1,3 +1,4 @@
+import type { ZodType } from 'zod';
 import { pickBySeed, stableSeed } from './hash';
 import {
   LlmError,
@@ -28,6 +29,17 @@ const GENERIC_TEXTS = [
   'Mnémosyne répond depuis sa mémoire locale. Prenez le temps de regarder les cartels : ils racontent comment des femmes et des hommes ont changé le cours des choses.',
   "Mnémosyne consulte ses registres hors ligne. Ce souvenir fait partie de l'histoire que nous essayons de préserver avant qu'elle ne s'efface.",
 ] as const;
+
+/** Last user message read as JSON and validated: lets a mock rebuild its answer from the facts it was given. */
+export function readPayload<T>(request: MockRequest, schema: ZodType<T>): T | undefined {
+  const content = request.messages.findLast((message) => message.role === 'user')?.content ?? '';
+  try {
+    const parsed = schema.safeParse(JSON.parse(content));
+    return parsed.success ? parsed.data : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export function buildMockRequest(opts: CompleteTextOptions, kind: MockRequest['kind']): MockRequest {
   const seed = stableSeed(
