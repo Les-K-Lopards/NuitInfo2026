@@ -1,5 +1,5 @@
 {
-  "name": "@k-lopards/litha-coffee-loader",
+  "name": "litha-coffee-machine-loader",
   "version": "1.0.0",
   "description": "Modale de chargement accessible : une machine à café Litha Espresso remplit un verre au rythme de votre progression réelle. Zéro dépendance, Web Component inclus.",
   "keywords": [

@@ -12,7 +12,7 @@ Livrable du défi Litha (≤ 60 s). Format conseillé : 1920 × 1080, 30 i/s, so
 | 0:22–0:30 | Dans le bac à sable : changer la boisson (cappuccino avec mousse, puis latte), une couleur, le titre. Le code à copier se met à jour à droite. | « Boissons, couleurs, textes : tout se règle, et le code se met à jour en direct. » |
 | 0:30–0:38 | Clavier seul : Tab jusqu'à « Lancer la démo », Entrée, focus sur « Annuler », Échap ferme, le focus revient sur le bouton. Cocher « Aperçu mouvement réduit » : le verre se remplit par paliers, sans animation. | « Accessible : focus piégé puis rendu, Échap, lecteur d'écran, et mouvement réduit respecté. » |
 | 0:38–0:46 | Le musée : ouvrir la visite 3D, le loader montre le vrai téléchargement des salles ; puis une question à Argus ou à Fortuna, avec le loader thématisé. | « Dans le musée, il sert à toutes les vraies attentes : la 3D, les réponses de l'IA. » |
-| 0:46–0:55 | Terminal : `npm install @k-lopards/litha-coffee-loader`, puis l'éditeur avec 4 lignes : `new CoffeeLoader()`, `open()`, `setProgress(42)`, `complete()`. Encart : « 0 dépendance · 7 ko gzip · Web Component · React · Vue ». | « Un paquet npm autonome, sans framework, sept kilo-octets. Quatre lignes suffisent. » |
+| 0:46–0:55 | Terminal : `npm install litha-coffee-machine-loader`, puis l'éditeur avec 4 lignes : `new CoffeeLoader()`, `open()`, `setProgress(42)`, `complete()`. Encart : « 0 dépendance · 7 ko gzip · Web Component · React · Vue ». | « Un paquet npm autonome, sans framework, sept kilo-octets. Quatre lignes suffisent. » |
 | 0:55–1:00 | Retour sur la machine qui sert le dernier café ; texte final : lien npm et adresse de la démo, logo des K-Lopards. | « Litha Coffee Loader, par les K-Lopards. Bonne pause ! » |
 
 ## Prises de vue à préparer

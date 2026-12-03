@@ -28,7 +28,7 @@ describe('buildSnippet', () => {
   it('produit un code minimal pour la configuration de base', () => {
     expect(buildSnippet(config({ dismissible: false }))).toBe(
       [
-        "import { CoffeeLoader } from '@k-lopards/litha-coffee-loader';",
+        "import { CoffeeLoader } from 'litha-coffee-machine-loader';",
         '',
         'const loader = new CoffeeLoader();',
         'loader.open();',

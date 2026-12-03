@@ -1,4 +1,8 @@
-# ☕ @k-lopards/litha-coffee-loader
+# ☕ litha-coffee-machine-loader
+
+[![npm](https://img.shields.io/npm/v/litha-coffee-machine-loader)](https://www.npmjs.com/package/litha-coffee-machine-loader)
+
+Paquet npm : <https://www.npmjs.com/package/litha-coffee-machine-loader> · CDN : <https://unpkg.com/litha-coffee-machine-loader>
 
 Une modale de chargement **accessible** où une **machine à café Litha Espresso** fait couler un café et **remplit un verre au rythme de votre progression réelle**.
 
@@ -7,7 +11,7 @@ Une modale de chargement **accessible** où une **machine à café Litha Espress
 - Modale **`<dialog>` native** : focus piégé, arrière-plan inerte, focus restauré, Échap si vous l'autorisez.
 - **Accessible** (WCAG 2.2 AA) : `role="progressbar"`, annonces polies et espacées, **`prefers-reduced-motion`** respecté, son **coupé par défaut**.
 - **Responsive**, thème par **propriétés CSS personnalisées**, messages personnalisables, 4 boissons.
-- Builds **ESM + UMD + `.d.ts`**, **7,2 ko gzip** tout compris (UMD), mesuré au build.
+- Builds **ESM + UMD + `.d.ts`**, **7,4 ko gzip** tout compris (UMD), mesuré au build.
 - Wrappers officiels **React** (`/react`) et **Vue 3** (`/vue`), en points d'entrée séparés.
 
 Créé par l'équipe **Les K-Lopards** pour la Nuit de l'Info 2026 (défi Litha « Coffee Loading »). Démo en ligne : page **Café Litha** du musée Mnémosyne (`/cafe-litha`).
@@ -15,20 +19,20 @@ Créé par l'équipe **Les K-Lopards** pour la Nuit de l'Info 2026 (défi Litha 
 ## Installation
 
 ```bash
-npm install @k-lopards/litha-coffee-loader
+npm install litha-coffee-machine-loader
 ```
 
 Ou directement dans une page, sans outil de build :
 
 ```html
-<script src="https://unpkg.com/@k-lopards/litha-coffee-loader"></script>
+<script src="https://unpkg.com/litha-coffee-machine-loader"></script>
 <!-- expose window.LithaCoffeeLoader et déclare <litha-coffee-loader> -->
 ```
 
 ## Démarrage rapide
 
 ```js
-import { CoffeeLoader } from '@k-lopards/litha-coffee-loader';
+import { CoffeeLoader } from 'litha-coffee-machine-loader';
 
 const loader = new CoffeeLoader({ messages: { title: 'Chargement du musée' } });
 loader.open();             // ouvre la modale (mode indéterminé)
@@ -39,7 +43,7 @@ await loader.complete();   // « Votre café est prêt ! », puis fermeture
 ### Progression réelle d'un téléchargement
 
 ```js
-import { CoffeeLoader, trackFetchProgress } from '@k-lopards/litha-coffee-loader';
+import { CoffeeLoader, trackFetchProgress } from 'litha-coffee-machine-loader';
 
 const loader = new CoffeeLoader({ messages: { title: 'Téléchargement de la salle 3D' } }).open();
 const response = trackFetchProgress(await fetch('/models/musee.glb'), loader);
@@ -53,7 +57,7 @@ Sans en-tête `Content-Length`, le loader reste en mode indéterminé jusqu'à l
 
 ```html
 <script type="module">
-  import '@k-lopards/litha-coffee-loader/auto'; // déclare <litha-coffee-loader>
+  import 'litha-coffee-machine-loader/auto'; // déclare <litha-coffee-loader>
 </script>
 
 <litha-coffee-loader id="cafe" heading="Préparation de votre visite" drink="cappuccino" dismissible></litha-coffee-loader>
@@ -67,7 +71,7 @@ Sans en-tête `Content-Length`, le loader reste en mode indéterminé jusqu'à l
 </script>
 ```
 
-Avec `import { defineCoffeeLoaderElement } from '@k-lopards/litha-coffee-loader'`, vous choisissez quand (et sous quel nom) déclarer l'élément : `defineCoffeeLoaderElement('mon-cafe')`.
+Avec `import { defineCoffeeLoaderElement } from 'litha-coffee-machine-loader'`, vous choisissez quand (et sous quel nom) déclarer l'élément : `defineCoffeeLoaderElement('mon-cafe')`.
 
 ## API
 
@@ -190,7 +194,7 @@ En mode déterminé, les étapes se répartissent sur 0 → 100 % ; en mode ind�
 ### React (wrapper officiel)
 
 ```tsx
-import { useCoffeeLoader } from '@k-lopards/litha-coffee-loader/react';
+import { useCoffeeLoader } from 'litha-coffee-machine-loader/react';
 
 export function LoadButton() {
   const loader = useCoffeeLoader({ drink: 'latte', messages: { title: 'Chargement' } });
@@ -209,7 +213,7 @@ export function LoadButton() {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useCoffeeLoader } from '@k-lopards/litha-coffee-loader/vue';
+import { useCoffeeLoader } from 'litha-coffee-machine-loader/vue';
 
 const drink = ref<'espresso' | 'cappuccino'>('espresso');
 const loader = useCoffeeLoader(() => ({ drink: drink.value })); // objet, ref ou getter
@@ -231,7 +235,7 @@ Mêmes contrôles qu'en React ; la modale est détruite avec le composant. Le We
 
 ```ts
 import { Component, OnDestroy } from '@angular/core';
-import { CoffeeLoader } from '@k-lopards/litha-coffee-loader';
+import { CoffeeLoader } from 'litha-coffee-machine-loader';
 
 @Component({ selector: 'app-load', template: `<button type="button" (click)="load()">Charger</button>` })
 export class LoadComponent implements OnDestroy {
@@ -253,7 +257,7 @@ export class LoadComponent implements OnDestroy {
 ### `<script>` sans build
 
 ```html
-<script src="https://unpkg.com/@k-lopards/litha-coffee-loader"></script>
+<script src="https://unpkg.com/litha-coffee-machine-loader"></script>
 <script>
   const loader = new LithaCoffeeLoader.CoffeeLoader({ dismissible: true });
   loader.open();
@@ -288,10 +292,10 @@ Démo autonome : `packages/litha-coffee-loader/demo/index.html` (après `build`)
 
 ### Publier une version
 
-Une seule fois : `npm login`, puis créer l'organisation npm gratuite `k-lopards` (npmjs.com → *Add organization*). Ensuite, depuis la racine du dépôt :
+Le paquet est publié sous le nom `litha-coffee-machine-loader`, sans scope : n'importe quel compte npm avec 2FA peut le publier. Dans le dépôt, le musée l'importe sous son nom interne de workspace, `@k-lopards/litha-coffee-loader`, grâce aux alias de Vite, Vitest et TypeScript. Après un `npm login`, depuis la racine du dépôt :
 
 ```bash
-npm publish -w packages/litha-coffee-loader --access public
+npm publish -w packages/litha-coffee-loader --access public --otp=<code à 6 chiffres>
 ```
 
 `prepublishOnly` reconstruit `dist/` (ESM, UMD, `.d.ts`) ; seuls `dist/`, `README.md`, `LICENSE` et `package.json` sont publiés (`files`). Vérification sans rien publier : ajoutez `--dry-run`. Pour une nouvelle version : `npm version patch -w packages/litha-coffee-loader` avant de publier.

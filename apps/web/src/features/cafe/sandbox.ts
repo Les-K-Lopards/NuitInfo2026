@@ -15,7 +15,7 @@ export interface SandboxConfig {
   sound: boolean;
 }
 
-export const PACKAGE_NAME = '@k-lopards/litha-coffee-loader';
+export const PACKAGE_NAME = 'litha-coffee-machine-loader';
 
 export const DRINK_LABELS: Readonly<Record<CoffeeDrink, string>> = {
   espresso: 'Espresso',

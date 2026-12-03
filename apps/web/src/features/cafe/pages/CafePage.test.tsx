@@ -30,7 +30,7 @@ describe('CafePage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Café Litha' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Le paquet sur npm' })).toHaveAttribute(
       'href',
-      'https://www.npmjs.com/package/@k-lopards/litha-coffee-loader',
+      'https://www.npmjs.com/package/litha-coffee-machine-loader',
     );
     const preview = document.querySelector('[aria-hidden="true"] [data-litha-coffee-loader]');
     expect(preview?.shadowRoot?.querySelector('dialog')?.hasAttribute('data-inline')).toBe(true);
