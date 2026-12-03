@@ -1,3 +1,65 @@
 [
-  { "id": "permanente", "title": "Collection permanente", "kind": "permanent", "description": "Les œuvres phares du musée, de 2006 à 2046.", "exhibitIds": ["iphone-2007", "jardins-lunaires-2041"] }
+  {
+    "id": "permanente",
+    "title": "2006–2046 : Quarante ans d'audace collective",
+    "kind": "permanent",
+    "description": "Le fil rouge permanent de Mnémosyne : comment des chercheurs, des bénévoles, des ingénieurs et des inventeurs transforment les défis mondiaux en réussites partagées.",
+    "exhibitIds": [
+      "nvda-lecteur-ecran-2006",
+      "iphone-2007",
+      "openstreetmap-humanitaire-2010",
+      "crispr-cas9-2012",
+      "rosetta-philae-2014",
+      "accord-paris-climat-2015",
+      "alphafold-proteines-2021",
+      "vaccin-paludisme-r21-2023",
+      "traducteur-langues-rares-2032",
+      "jardins-lunaires-2041",
+      "archivage-adn-bibliotheque-2044"
+    ]
+  },
+  {
+    "id": "ephemere-souvenirs-fragiles-2046",
+    "title": "Exposition éphémère : Avant que 2046 ne s'efface",
+    "kind": "temporary",
+    "description": "Les souvenirs rapportés de notre saut temporel en 2046 sont encore fragiles. Explorez ces prototypes optimistes du quotidien futur et stabilisez-les avant qu'ils ne se brouillent.",
+    "exhibitIds": [
+      "lunettes-sous-titres-signes-2031",
+      "traducteur-langues-rares-2032",
+      "batterie-sable-quartier-2033",
+      "patch-diagnostic-biodegradable-2034",
+      "assemblee-citoyenne-climat-2038",
+      "voiles-cargo-vent-ia-2039",
+      "observatoire-face-cachee-lune-2043"
+    ]
+  },
+  {
+    "id": "insolite-lepine-2046",
+    "title": "Concours Lépine 2046",
+    "kind": "curiosity",
+    "description": "Collection insolite dédiée aux inventeurs du dimanche, aux bricoleurs de génie et aux lauréats imaginés de l'édition 2046 du célèbre concours d'inventions utiles et sobres.",
+    "exhibitIds": [
+      "parapluie-collecteur-rosee-2046",
+      "velo-composteur-quartier-2046",
+      "patch-diagnostic-biodegradable-2034",
+      "batterie-sable-quartier-2033",
+      "lunettes-sous-titres-signes-2031",
+      "horloge-vegetale-chlorotemps-2046",
+      "boite-a-sons-memoire-2045"
+    ]
+  },
+  {
+    "id": "insolite-savants-espiegles",
+    "title": "Savants espiègles & inventions de poche",
+    "kind": "curiosity",
+    "description": "Du ruban adhésif pour isoler un matériau Nobel, du papier plié pour voir les cellules, des bulles de savon pour polliniser : la preuve que l'ingéniosité adore la simplicité.",
+    "exhibitIds": [
+      "graphene-ruban-adhesif-2010",
+      "foldscope-microscope-papier-2014",
+      "bulles-pollen-2020",
+      "raspberry-pi-2012",
+      "cellules-perovskite-2009",
+      "eleve-ton-blob-iss-2021"
+    ]
+  }
 ]

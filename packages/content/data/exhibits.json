@@ -1,18 +1,732 @@
 [
   {
-    "id": "iphone-2007",
-    "title": "Le smartphone tactile grand public",
-    "year": 2007,
+    "id": "crispr-cas9-2012",
+    "title": "CRISPR-Cas9, les ciseaux du vivant",
+    "year": 2012,
     "era": "archive",
-    "roomId": "numerique-ia",
-    "summary": "En 2007, un téléphone à écran tactile multipoint met Internet dans la poche du grand public.",
-    "story": "Le 9 janvier 2007, Apple présente l'iPhone, un téléphone sans clavier physique dont l'écran tactile multipoint se pilote au doigt. L'appareil réunit téléphone, baladeur et navigateur web. L'année suivante, l'ouverture d'une boutique d'applications à des développeurs tiers change la manière de créer et de distribuer des logiciels. En quelques années, les smartphones tactiles deviennent l'ordinateur principal de milliards de personnes : cartes, messagerie, photo, paiement et services publics passent par l'écran que l'on garde dans la poche.",
-    "easyRead": "En 2007, un nouveau téléphone arrive. Il n'a pas de touches. On le touche avec le doigt. On peut aller sur Internet partout.",
-    "impact": "Internet devient mobile et personnel, ce qui transforme les usages numériques du monde entier.",
-    "people": ["Apple"],
-    "tags": ["numerique", "mobile", "internet"],
-    "sources": [{ "label": "Apple Newsroom, 9 janvier 2007", "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" }],
-    "image": { "alt": "Silhouette stylisée d'un téléphone à écran tactile", "motif": "telephone" }
+    "roomId": "sante-vivant",
+    "summary": "En étudiant comment des bactéries se défendent contre les virus, des chercheuses découvrent en 2012 un outil d'une précision inédite pour lire, corriger et réparer l'ADN.",
+    "story": "Au départ, personne ne cherchait à révolutionner la médecine humaine. En s'intéressant à la modeste bactérie Streptococcus pyogenes, Emmanuelle Charpentier repère un petit fragment d'ARN méconnu, le tracrARN, pièce maîtresse d'un système immunitaire microbien ancestral appelé CRISPR-Cas9. Lorsqu'une bactérie survit à une attaque virale, elle archive la signature de l'intrus dans son propre génome pour le reconnaître et le découper s'il revient.\n\nEn unissant leurs forces à partir de 2011, les équipes d'Emmanuelle Charpentier et de Jennifer Doudna démontrent en 2012 que ce mécanisme naturel peut être simplifié et guidé à volonté vers n'importe quelle séquence d'ADN. Ce qui n'était qu'une curiosité de microbiologie fondamentale devient alors un outil universel de biologie, ouvrant la voie à de nouvelles thérapies contre des maladies génétiques graves et à une compréhension bien plus fine du vivant.",
+    "easyRead": "Des scientifiques ont observé une toute petite bactérie. Elle possède une défense naturelle contre les virus. Avec cette découverte, les chercheuses ont créé des ciseaux très précis pour l'ADN. Cet outil aide aujourd'hui à mieux comprendre et soigner certaines maladies rares.",
+    "impact": "CRISPR-Cas9 a transformé la recherche biomédicale mondiale en permettant de cibler des gènes défectueux, tout en suscitant un indispensable débat éthique international sur l'usage responsable du génome.",
+    "people": ["Emmanuelle Charpentier", "Jennifer Doudna", "Martin Jínek", "Krzysztof Chyliński"],
+    "tags": ["genetique", "microbiologie", "therapie", "serendipite"],
+    "happyAccident": true,
+    "sources": [
+      {
+        "label": "Fondation Nobel — Prix Nobel de chimie 2020",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+      },
+      {
+        "label": "CNRS Le Journal — CRISPR-Cas9, une révolution biologique",
+        "url": "https://lejournal.cnrs.fr/articles/crispr-cas9-des-ciseaux-genetiques-pour-le-cerveau"
+      }
+    ],
+    "image": {
+      "alt": "Une double hélice d'ADN lumineuse traversée par un fin faisceau de ciseaux moléculaires vert émeraude.",
+      "motif": "helix-crispr"
+    },
+    "quiz": {
+      "question": "D'où provient à l'origine le mécanisme moléculaire CRISPR-Cas9 ?",
+      "choices": [
+        "D'une enzyme extraite des feuilles d'eucalyptus",
+        "D'un algorithme conçu pour trier les protéines sanguines",
+        "D'un système de défense naturel des bactéries contre les virus",
+        "D'un cristal minéral découvert dans les grands fonds marins"
+      ],
+      "answerIndex": 2,
+      "explanation": "CRISPR-Cas9 est inspiré d'un système immunitaire bactérien permettant de mémoriser l'ADN des virus pour les neutraliser."
+    }
+  },
+  {
+    "id": "vaccins-arnm-2020",
+    "title": "Les vaccins à ARN messager",
+    "year": 2020,
+    "era": "archive",
+    "roomId": "sante-vivant",
+    "summary": "Fruit de décennies de recherche obstinée, les vaccins à ARN messager livrent en 2020 une notice biologique temporaire à nos cellules pour apprendre à neutraliser un virus inconnu.",
+    "story": "Pendant longtemps, l'ARN messager semblait trop fragile et trop inflammatoire pour devenir un médicament fiable. Dès les années 1990, la biochimiste Katalin Karikó s'accroche pourtant à cette piste, souvent à contre-courant des financements académiques. Avec l'immunologiste Drew Weissman, elle découvre en 2005 qu'en modifiant chimiquement un composant de l'ARN, le nucléoside uridine, on évite une réaction inflammatoire excessive tout en décuplant la production de protéines utiles.\n\nEnveloppée dans de minuscules bulles lipidiques, cette technologie mûrit patiemment dans les laboratoires pendant quinze ans. Lorsque la pandémie de Covid-19 éclate en 2020, des équipes internationales s'appuient sur ces bases solides pour concevoir en un temps record des vaccins sûrs et efficaces. La molécule joue le rôle d'un simple message éphémère : elle apprend au système immunitaire à reconnaître l'ennemi, puis disparaît naturellement.",
+    "easyRead": "L'ARN messager est comme une courte lettre donnée à nos cellules. Cette lettre leur explique comment fabriquer une protection contre un virus. Ensuite, la lettre est vite effacée par le corps. Des chercheuses et chercheurs ont travaillé pendant trente ans pour réussir cette invention.",
+    "impact": "Cette percée a sauvé des millions de vies face à la pandémie et accélère désormais les recherches contre plusieurs cancers et maladies infectieuses négligées.",
+    "people": ["Katalin Karikó", "Drew Weissman", "Équipes internationales de recherche vaccinale"],
+    "tags": ["immunologie", "vaccin", "arn-messager", "prevention"],
+    "sources": [
+      {
+        "label": "Fondation Nobel — Prix Nobel de physiologie ou médecine 2023",
+        "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/"
+      },
+      {
+        "label": "Inserm — Vaccins à ARNm : comment ça fonctionne ?",
+        "url": "https://www.inserm.fr/c-est-quoi/c-est-quoi-un-vaccin-a-arnm/"
+      }
+    ],
+    "image": {
+      "alt": "Un ruban d'ARN messager en spirale protégé par une sphère lipidique translucide aux reflets verts et dorés.",
+      "motif": "helix-arnm"
+    },
+    "quiz": {
+      "question": "Quel obstacle majeur Katalin Karikó et Drew Weissman ont-ils levé en 2005 ?",
+      "choices": [
+        "La réaction inflammatoire excessive déclenchée par l'ARN synthétique",
+        "L'incapacité des globules rouges à transporter l'oxygène",
+        "La nécessité de conserver tous les vaccins à température ambiante",
+        "L'absence de paroi cellulaire chez les virus respiratoires"
+      ],
+      "answerIndex": 0,
+      "explanation": "Leur modification des nucléosides a permis d'éviter l'inflammation indésirable et d'augmenter fortement la réponse vaccinale utile."
+    }
+  },
+  {
+    "id": "vaccin-paludisme-r21-2023",
+    "title": "Le vaccin R21 contre le paludisme",
+    "year": 2023,
+    "era": "archive",
+    "roomId": "sante-vivant",
+    "summary": "En octobre 2023, l'Organisation mondiale de la santé recommande le vaccin R21/Matrix-M, offrant une protection accessible et fabricable à grande échelle pour les enfants exposés au paludisme.",
+    "story": "Le paludisme, transmis par les piqûres de moustiques, reste l'une des maladies infectieuses les plus meurtrières chez les jeunes enfants, notamment en Afrique subsaharienne. Le parasite responsable, Plasmodium falciparum, possède un cycle complexe qui a déjoué la recherche vaccinale pendant près d'un siècle. Après un premier jalon ouvert par le vaccin RTS,S, la demande mondiale dépassait largement les capacités de production.\n\nEn octobre 2023, l'Organisation mondiale de la santé recommande officiellement un second vaccin, R21/Matrix-M, fruit d'une collaboration entre l'Université d'Oxford, le Serum Institute of India et de nombreux instituts de recherche africains, au Burkina Faso, au Kenya, au Mali et en Tanzanie. Conçu pour être produit à bas coût et en très grande quantité, ce vaccin réduit nettement les cas chez les tout-petits lorsqu'il est combiné aux moustiquaires imprégnées et aux traitements saisonniers.",
+    "easyRead": "Le paludisme est une maladie grave transmise par des moustiques. En 2023, un nouveau vaccin appelé R21 a été approuvé pour protéger les enfants. Il est facile à fabriquer en grande quantité et coûte peu cher. Grâce à lui, beaucoup plus d'enfants peuvent grandir en bonne santé.",
+    "impact": "L'arrivée d'un vaccin abordable et disponible à grande échelle comble un immense manque d'accès à la prévention dans les régions les plus touchées par le paludisme.",
+    "people": [
+      "Université d'Oxford",
+      "Serum Institute of India",
+      "Centres de recherche clinique du Burkina Faso, du Kenya, du Mali et de Tanzanie",
+      "Organisation mondiale de la santé"
+    ],
+    "tags": ["paludisme", "sante-publique", "cooperation", "enfance"],
+    "sources": [
+      {
+        "label": "OMS — Recommandation officielle du vaccin R21/Matrix-M (2 octobre 2023)",
+        "url": "https://www.who.int/news/item/02-10-2023-who-recommends-r21-matrix-m-vaccine-for-malaria-prevention-in-updated-advice-on-immunization"
+      }
+    ],
+    "image": {
+      "alt": "Une hélice protectrice entrelacée d'un bouclier végétal stylisé évoquant l'immunité et les zones tropicales.",
+      "motif": "helix-paludisme"
+    },
+    "quiz": {
+      "question": "Quel atout décisif le vaccin R21/Matrix-M apporte-t-il en complément du premier vaccin antipaludique ?",
+      "choices": [
+        "Une administration uniquement par diffusion dans l'eau potable",
+        "La disparition immédiate de tous les moustiques sur la planète",
+        "Une efficacité réservée uniquement aux adultes voyageurs",
+        "Une production à grand volume et à faible coût pour répondre aux besoins"
+      ],
+      "answerIndex": 3,
+      "explanation": "Grâce au partenariat industriel et clinique, R21/Matrix-M peut être fabriqué à des centaines de millions de doses par an à un coût accessible."
+    }
+  },
+  {
+    "id": "patch-diagnostic-biodegradable-2034",
+    "title": "Le patch diagnostic en cellulose",
+    "year": 2034,
+    "era": "future",
+    "roomId": "sante-vivant",
+    "summary": "Souvenir du futur (2034) : un timbre végétal compostable lit en trois minutes des signaux biologiques dans la sueur, sans piqûre, avec un affichage couleur et tactile accessible à toutes et tous.",
+    "story": "Dans ce souvenir du futur imaginé pour 2034, les longues files d'attente pour un bilan de dépistage simple appartiennent au passé. Mis au point par le Collectif BioPapier de Lyon et testé main dans la main avec le Réseau des Pharmacies Rurales, ce patch de la taille d'un timbre-poste est tissé à partir de nanocellulose issue de fibres de lin locales et d'encres enzymatiques végétales.\n\nPosé trois minutes sur l'avant-bras, il analyse sans douleur quelques gouttelettes de sueur pour repérer des marqueurs précoces d'infection, de carence ou de fatigue métabolique. Pour ne laisser personne de côté, le résultat n'exige ni smartphone ni réseau : une pastille change de couleur avec un contraste élevé tandis qu'un léger relief en braille se forme sous le doigt. Une fois lu, le patch se dépose au compost de jardin, où il nourrit la terre en moins de dix jours sans laisser le moindre déchet électronique.",
+    "easyRead": "Ce souvenir vient du futur, en 2034. On pose un petit carré de papier végétal sur le bras. Il lit la sueur sans faire mal et sans piqûre. En trois minutes, une couleur et un petit relief montrent le résultat. Ensuite, on jette le papier au compost.",
+    "impact": "Dans ce futur optimiste, le dépistage précoce devient doux, universellement lisible et libéré du plastique à usage unique comme des déchets électroniques.",
+    "people": ["Collectif BioPapier de Lyon", "Réseau des Pharmacies Rurales"],
+    "tags": ["prevention", "accessibilite", "ecoconception", "diagnostic"],
+    "sources": [],
+    "image": {
+      "alt": "Une fibre en spirale tissée dans un petit patch végétal aux motifs tactiles en relief et couleurs contrastées.",
+      "motif": "helix-patch"
+    },
+    "quiz": {
+      "question": "Comment ce patch fictif de 2034 garantit-il l'accessibilité de son résultat sans appareil numérique ?",
+      "choices": [
+        "Par l'envoi obligatoire d'un SMS chiffré vers un hôpital central",
+        "Par une double lecture combinant couleur très contrastée et relief tactile",
+        "Par une petite pile au lithium jetable intégrée au papier",
+        "Par une analyse effectuée uniquement sous microscope électronique"
+      ],
+      "answerIndex": 1,
+      "explanation": "Le timbre affiche un signal visuel contrasté doublé d'un relief tactile compréhensible sans téléphone ni connexion."
+    }
+  },
+  {
+    "id": "corail-symbiotique-thermo-2041",
+    "title": "Le biofilm probiotique des récifs",
+    "year": 2041,
+    "era": "future",
+    "roomId": "sante-vivant",
+    "summary": "Souvenir du futur (2041) : lors d'un inventaire citoyen des lagons, des plongeurs repèrent par hasard un voile bactérien naturel qui aide les jeunes coraux à supporter les pics de chaleur.",
+    "story": "Dans cette chronique optimiste de 2041, les Plongeurs Sentinelles du Pacifique mènent un suivi participatif de routine dans un lagon éprouvé par des étés de plus en plus chauds. En nettoyant leurs ardoises d'observation immergées près d'une passe battue par les courants, ils remarquent une colonie corallienne restée éclatante alors que ses voisines blanchissent. Les prélèvements confiés au Consortium Corail Vivant révèlent l'origine de ce hasard heureux : un fin biofilm de bactéries marines symbiotiques s'était fixé par inadvertance sur les supports en argile poreuse.\n\nSans modifier le génome des coraux, ce consortium microbien naturel produit des molécules antioxydantes qui apaisent le stress thermique des algues partenaires du récif. Grâce à des pépinières flottantes gérées avec les communautés côtières, ces probiotiques locaux sont doucement réensemencés avant l'été, offrant aux récifs un répit vital le temps que les océans refroidissent.",
+    "easyRead": "Ce souvenir raconte un espoir de 2041. Des plongeurs bénévoles observent un lagon très chaud. Par hasard, ils voient des coraux en bonne santé. Une fine couche de bonnes bactéries les protège. Des scientifiques aident d'autres jeunes coraux à recevoir cette protection naturelle.",
+    "impact": "Cette histoire du futur illustre la force de la science participative et montre que protéger les écosystèmes marins passe aussi par la santé de leurs invisibles alliés microbiens.",
+    "people": ["Consortium Corail Vivant", "Plongeurs Sentinelles du Pacifique"],
+    "tags": ["ocean", "symbiose", "serendipite", "biodiversite"],
+    "happyAccident": true,
+    "sources": [],
+    "image": {
+      "alt": "Une double hélice organique s'épanouissant en branches de corail turquoise entourées de fines bulles probiotiques.",
+      "motif": "helix-corail"
+    },
+    "quiz": {
+      "question": "Comment le biofilm découvert par hasard en 2041 aide-t-il les récifs coralliens ?",
+      "choices": [
+        "Il recouvre le récif d'une coque de ciment étanche à l'eau de mer",
+        "Il transforme les coraux en plantes terrestres capables de pousser sur le sable",
+        "Ses bactéries symbiotiques limitent le stress thermique des algues du corail",
+        "Il bloque totalement la lumière du soleil à la surface du lagon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Dans cette fiction optimiste, les bactéries bénéfiques produisent des antioxydants qui aident la symbiose corail-algue à résister aux vagues de chaleur."
+    }
+  },
+  {
+    "id": "cellules-souches-ips-2006",
+    "title": "Les cellules souches reprogrammées (iPS)",
+    "year": 2006,
+    "era": "archive",
+    "roomId": "sante-vivant",
+    "summary": "En 2006, Shinya Yamanaka prouve qu'une cellule adulte peut redevenir pluripotente grâce à quatre gènes. Cette découverte ouvre la médecine régénérative sans recourir aux embryons.",
+    "story": "Longtemps, les biologistes pensaient qu'une cellule spécialisée, comme une cellule de peau, ne pouvait jamais retrouver sa polyvalence originelle. En août 2006, au Japon, Shinya Yamanaka et Kazutoshi Takahashi bouleversent ce dogme. En introduisant seulement quatre facteurs génétiques dans des cellules adultes de souris, ils les reprogramment en cellules souches pluripotentes induites, capables de produire n'importe quel tissu du corps. Dès 2007, la méthode réussit sur des cellules humaines. Cette avancée lève un obstacle éthique majeur, car elle évite d'utiliser des embryons, et permet de créer des modèles cellulaires fidèles pour étudier des maladies rares ou tester des traitements personnalisés. En 2012, le prix Nobel de physiologie ou médecine récompense Shinya Yamanaka et John Gurdon pour cette révolution biologique.",
+    "easyRead": "En 2006, le chercheur Shinya Yamanaka fait une grande découverte au Japon. Il réussit à transformer une cellule adulte ordinaire en cellule souche. Ces nouvelles cellules s'appellent des cellules pluripotentes induites. Elles peuvent ensuite devenir des cellules du cœur, de la peau ou du cerveau. Avant cela, il fallait utiliser des embryons humains pour obtenir ces cellules. Grâce à cette méthode, cela n'est plus nécessaire. En 2007, l'équipe répète l'exploit avec des cellules humaines. Aujourd'hui, les médecins s'en servent pour mieux comprendre de nombreuses maladies. Ils testent aussi de nouveaux médicaments plus sûrs. En 2012, Shinya Yamanaka reçoit le prix Nobel de médecine avec John Gurdon.",
+    "impact": "Cette reprogrammation cellulaire ouvre la voie à la médecine régénérative personnalisée et au dépistage thérapeutique sur mesure, tout en résolvant les principaux enjeux éthiques liés aux cellules embryonnaires.",
+    "people": ["Shinya Yamanaka", "Kazutoshi Takahashi", "John Gurdon"],
+    "tags": ["genetique", "biologie", "nobel", "ethique"],
+    "sources": [
+      {
+        "label": "Fondation Nobel — Prix de médecine 2012",
+        "url": "https://www.nobelprize.org/prizes/medicine/2012/summary/"
+      },
+      {
+        "label": "Inserm — Dossier sur les cellules souches iPS",
+        "url": "https://www.inserm.fr/dossier/cellules-souches-pluripotentes-induites-ips/"
+      }
+    ],
+    "image": {
+      "alt": "Illustration stylisée d'une cellule adulte reprogrammée retrouvant sa capacité à former différents tissus.",
+      "motif": "helix-ips"
+    },
+    "quiz": {
+      "question": "Quelle avancée majeure les cellules pluripotentes induites (iPS) ont-elles permise dès 2006-2007 ?",
+      "choices": [
+        "Cloner des organes entiers directement par impression 3D",
+        "Remplacer entièrement les vaccins par des thérapies géniques",
+        "Supprimer le besoin de division cellulaire chez les mammifères",
+        "Reprogrammer des cellules adultes en cellules souches sans embryon"
+      ],
+      "answerIndex": 3,
+      "explanation": "En introduisant quatre facteurs génétiques, Yamanaka a montré qu'une cellule adulte peut retrouver un état pluripotent sans utiliser d'embryons."
+    }
+  },
+  {
+    "id": "afrique-sans-polio-sauvage-2020",
+    "title": "L'Afrique libérée du poliovirus sauvage",
+    "year": 2020,
+    "era": "archive",
+    "roomId": "sante-vivant",
+    "summary": "En août 2020, l'Organisation mondiale de la santé et la Commission régionale africaine certifient l'éradication du poliovirus sauvage sur le continent africain après des décennies de vaccination.",
+    "story": "Le 25 août 2020 marque une victoire historique pour la santé mondiale : la Commission régionale africaine indépendante de certification (ARCC) déclare la région Afrique de l'Organisation mondiale de la santé exempte de poliovirus sauvage. Au milieu des années 1990, la poliomyélite paralysait encore environ 75 000 enfants chaque année sur le continent. Pour inverser ce destin, des millions d'agents de santé locaux, de bénévoles et de soignants ont parcouru villes, déserts et zones enclavées afin d'administrer des milliards de doses de vaccin oral. Après quatre années consécutives sans aucun nouveau cas détecté — le dernier ayant été enregistré au Nigeria en 2016 —, les experts valident un système de surveillance épidémiologique rigoureux. Ce succès démontre qu'une mobilisation communautaire durable peut vaincre une maladie dévastatrice.",
+    "easyRead": "La poliomyélite est une maladie grave qui peut paralyser les enfants. Pendant longtemps, elle a touché des milliers de familles en Afrique. Des millions d'agents de santé locaux ont vacciné les enfants partout. Ils ont voyagé à pied, en bateau ou à moto jusqu'aux villages isolés. Grâce à leur courage, le virus sauvage a reculé année après année. En 2016, le dernier cas a été signalé au Nigeria. Quatre ans plus tard, aucun nouveau malade n'a été trouvé. En août 2020, l'Organisation mondiale de la santé annonce une grande nouvelle. Le poliovirus sauvage a disparu de toute la région africaine. Ce succès protège aujourd'hui des centaines de millions d'enfants.",
+    "impact": "Cette certification protège des générations d'enfants contre la paralysie irréversible et prouve l'efficacité de la coopération sanitaire internationale portée par les communautés locales.",
+    "people": [
+      "Commission régionale africaine indépendante de certification",
+      "Organisation mondiale de la santé",
+      "Agents de santé communautaires"
+    ],
+    "tags": ["sante-publique", "vaccination", "afrique", "prevention"],
+    "sources": [
+      {
+        "label": "OMS Afrique — L'Afrique certifiée exempte de poliovirus sauvage (25 août 2020)",
+        "url": "https://www.afro.who.int/news/africa-eradicates-wild-poliovirus"
+      }
+    ],
+    "image": {
+      "alt": "Illustration symbolique de gouttes de vaccin entourant une carte stylisée du continent africain protégé.",
+      "motif": "helix-polio"
+    },
+    "quiz": {
+      "question": "En quelle année le dernier cas de poliovirus sauvage a-t-il été détecté en Afrique avant la certification de 2020 ?",
+      "choices": [
+        "En 2016, au Nigeria, quatre ans avant la certification",
+        "En 2006, au début des campagnes régionales",
+        "En 2012, lors de la création de la commission",
+        "En 2019, quelques mois avant l'annonce officielle"
+      ],
+      "answerIndex": 0,
+      "explanation": "Le dernier cas de poliovirus sauvage dans la région Afrique a été enregistré en 2016 au Nigeria, permettant la certification quatre ans plus tard."
+    }
+  },
+  {
+    "id": "prothese-myoelectrique-libre-2036",
+    "title": "Prothèse myoélectrique libre et évolutive",
+    "year": 2036,
+    "era": "future",
+    "roomId": "sante-vivant",
+    "summary": "Souvenir du futur : en 2036, l'Atelier Solidaire MainLibre diffuse une prothèse de main myoélectrique en biopolymère, imprimable et clipsable, qui grandit avec les enfants sans rachat coûteux.",
+    "story": "Dans ce souvenir du futur issu d'une fiction optimiste de 2036, l'Atelier Solidaire MainLibre transforme l'appareillage pédiatrique grâce à une prothèse de main myoélectrique entièrement sous plans libres. Jusqu'alors, les familles devaient remplacer chaque année des dispositifs médicaux onéreux à mesure que l'enfant grandissait. Conçue avec des matériaux biosourcés résistants et légers, cette nouvelle génération repose sur des modules clipsables et réparables dans n'importe quel atelier de proximité. Quand la main ou l'avant-bras s'allonge, seule la coque concernée est réimprimée en biopolymère compostable en fin de vie, tandis que les capteurs musculaires de surface et les micromoteurs restent réutilisés. Légère, personnalisable et peu énergivore, la prothèse rend l'autonomie gestuelle accessible à toutes et tous, partout dans le monde.",
+    "easyRead": "Ceci est une histoire optimiste imaginée pour l'année 2036. Les enfants qui grandissent doivent souvent changer de prothèse de main. Avant, ces appareils coûtaient très cher à remplacer chaque année. L'Atelier Solidaire MainLibre invente alors une prothèse en pièces détachées. Elle capte les petits mouvements des muscles du bras pour fermer les doigts. Ses pièces se clipsent facilement et se réparent dans un atelier local. Quand l'enfant grandit, on réimprime seulement la partie trop petite. On utilise un plastique végétal solide, léger et facile à recycler. Les capteurs et les moteurs sont gardés pendant de nombreuses années. Les plans sont gratuits et ouverts pour aider tous les enfants.",
+    "impact": "En combinant conception modulaire, matériaux durables et partage libre des plans, ce souvenir du futur illustre une technologie médicale sobre, réparable et accessible aux plus jeunes.",
+    "people": ["Atelier Solidaire MainLibre", "Réseau des FabLabs de Santé Ouverte"],
+    "tags": ["accessibilite", "sobriete", "materiel-libre", "futur"],
+    "sources": [],
+    "image": {
+      "alt": "Illustration d'une prothèse de main modulaire aux pièces clipsables en biopolymère reliées par des capteurs doux.",
+      "motif": "helix-prothese"
+    },
+    "quiz": {
+      "question": "Comment la prothèse fictive de 2036 évite-t-elle aux familles de racheter un appareil complet quand l'enfant grandit ?",
+      "choices": [
+        "La prothèse s'étire chimiquement grâce à une batterie nucléaire miniature",
+        "Seules les coques clipsables sont réimprimées tandis que l'électronique est réutilisée",
+        "Les enfants attendent l'âge adulte avant de recevoir des capteurs musculaires",
+        "Un abonnement payant remplace automatiquement tout le bras chaque mois"
+      ],
+      "answerIndex": 1,
+      "explanation": "Grâce à son architecture modulaire sous plans libres, seules les pièces de structure usées ou trop petites sont réimprimées en biopolymère."
+    }
+  },
+  {
+    "id": "cellules-perovskite-2009",
+    "title": "Les cellules solaires à pérovskite",
+    "year": 2009,
+    "era": "archive",
+    "roomId": "climat-energie",
+    "summary": "Découverte inattendue d'un cristal photovoltaïque prometteur, la pérovskite a vu son rendement passer de 3,8 % en 2009 à plus de 26 %, ouvrant une nouvelle ère solaire.",
+    "story": "En 2009, au Japon, l'équipe de Tsutomu Miyasaka teste un cristal hybride de structure pérovskite comme simple colorant dans une cellule solaire liquide. Le rendement atteint alors à peine 3,8 %, et le composant se dissout rapidement : peu de chercheurs misent sur ce matériau fragile. Mais en 2012, indépendamment, les équipes de Nam-Gyu Park et d'Henry Snaith remplacent le liquide par un transporteur de charges solide. Contre toute attente, la pérovskite transporte les charges électriques avec une efficacité stupéfiante. Ce hasard de laboratoire déclenche une course scientifique mondiale. En quelques années, les rendements bondissent au-delà de 26 % en cellule simple et dépassent 33 % en tandem avec le silicium, ouvrant la voie à des panneaux plus fins, souples et peu énergivores.",
+    "easyRead": "En 2009, des chercheurs testent un nouveau cristal pour capter la lumière du soleil. Au début, il produit très peu d'électricité et dure peu de temps. Trois ans plus tard, d'autres scientifiques changent un ingrédient liquide par un solide. Surprise : le cristal fonctionne très bien ! Aujourd'hui, ces cellules solaires produisent beaucoup d'énergie propre avec des panneaux plus légers.",
+    "impact": "En démocratisant des capteurs solaires très efficaces, légers et potentiellement peu coûteux à produire, les pérovskites accélèrent la transition vers une électricité renouvelable accessible partout.",
+    "people": [
+      "Tsutomu Miyasaka",
+      "Henry Snaith",
+      "Nam-Gyu Park",
+      "Collectif international de recherche photovoltaïque"
+    ],
+    "tags": ["solaire", "perovskite", "photovoltaique", "serendipite", "energie-propre"],
+    "happyAccident": true,
+    "sources": [
+      {
+        "label": "Nature — Perovskite solar cells review (2019)",
+        "url": "https://www.nature.com/articles/s41586-019-1036-3"
+      },
+      {
+        "label": "Wikipédia — Cellule photovoltaïque à pérovskite",
+        "url": "https://fr.wikipedia.org/wiki/Cellule_photovolta%C3%AFque_%C3%A0_p%C3%A9rovskite"
+      }
+    ],
+    "image": {
+      "alt": "Ondes lumineuses dorées et émeraude traversant une trame cristalline géométrique évoquant un capteur solaire à pérovskite.",
+      "motif": "wave-perovskite"
+    },
+    "quiz": {
+      "question": "Quel rendement approximatif affichaient les premières cellules solaires à pérovskite testées en 2009 ?",
+      "choices": ["18,5 %", "26,0 %", "45,2 %", "3,8 %"],
+      "answerIndex": 3,
+      "explanation": "En 2009, l'équipe de Tsutomu Miyasaka n'obtenait qu'un rendement de 3,8 %, avant que les progrès à l'état solide ne propulsent cette technologie au-delà de 26 %."
+    }
+  },
+  {
+    "id": "accord-paris-climat-2015",
+    "title": "L'Accord de Paris sur le climat",
+    "year": 2015,
+    "era": "archive",
+    "roomId": "climat-energie",
+    "summary": "Adopté lors de la COP21 en décembre 2015, l'Accord de Paris unit 196 parties autour d'un objectif commun : contenir le réchauffement climatique bien en dessous de 2 °C.",
+    "story": "Le 12 décembre 2015, au Bourget, après des années de négociations climatiques souvent bloquées, le marteau vert de la COP21 retentit sous les applaudissements. Pour la première fois de l'histoire, 196 parties — 195 États et l'Union européenne — adoptent un traité universel juridiquement contraignant sur le climat. L'accord fixe un cap clair : maintenir la hausse des températures mondiales bien en dessous de 2 °C par rapport à l'ère préindustrielle et poursuivre les efforts pour la limiter à 1,5 °C. Plutôt que d'imposer des quotas rigides venus d'en haut, le texte instaure des contributions nationales révisées tous les cinq ans à la hausse, accompagnées d'un engagement de solidarité financière envers les pays les plus vulnérables. Il devient la boussole mondiale de la décarbonation.",
+    "easyRead": "En décembre 2015, presque tous les pays du monde se réunissent près de Paris. Ils signent un grand traité pour protéger le climat. Chaque pays promet de réduire ses gaz à effet de serre. Tous les cinq ans, chacun doit faire encore mieux. Les pays riches aident aussi les pays plus fragiles à s'adapter.",
+    "impact": "L'Accord de Paris a ancré la neutralité carbone au cœur des politiques publiques, de l'industrie et du droit international, transformant l'urgence climatique en cadre d'action partagé.",
+    "people": [
+      "Convention-cadre des Nations unies sur les changements climatiques (CCNUCC)",
+      "195 États signataires et l'Union européenne",
+      "Laurent Fabius",
+      "Christiana Figueres"
+    ],
+    "tags": ["climat", "cop21", "diplomatie", "decarbonation", "solidarite"],
+    "sources": [
+      {
+        "label": "UNFCCC — The Paris Agreement",
+        "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+      },
+      {
+        "label": "Nations unies — L'Accord de Paris",
+        "url": "https://www.un.org/fr/climatechange/paris-agreement"
+      }
+    ],
+    "image": {
+      "alt": "Vagues concentriques entrelacées autour d'un globe apaisé, symbolisant la coopération climatique internationale de la COP21.",
+      "motif": "wave-climat"
+    },
+    "quiz": {
+      "question": "À quelle fréquence les États signataires de l'Accord de Paris doivent-ils soumettre des plans climatiques actualisés et plus ambitieux ?",
+      "choices": ["Tous les 2 ans", "Tous les 5 ans", "Tous les 10 ans", "Une seule fois en 2030"],
+      "answerIndex": 1,
+      "explanation": "L'Accord de Paris repose sur un cycle de révision quinquennal (tous les 5 ans) destiné à rehausser progressivement l'ambition des contributions nationales."
+    }
+  },
+  {
+    "id": "ignition-fusion-nif-2022",
+    "title": "Premier gain énergétique net par fusion au NIF",
+    "year": 2022,
+    "era": "archive",
+    "roomId": "climat-energie",
+    "summary": "Le 5 décembre 2022, les 192 lasers du National Ignition Facility ont déclenché une réaction de fusion produisant plus d'énergie que celle reçue par la cible.",
+    "story": "À l'aube du 5 décembre 2022, en Californie, les 192 faisceaux laser géants du National Ignition Facility convergent pendant quelques milliardièmes de seconde vers une capsule de deutérium et de tritium grande comme un grain de poivre. La température y dépasse celle du cœur du Soleil. Pour la première fois dans l'histoire scientifique, une expérience de fusion nucléaire contrôlée libère plus d'énergie que les lasers n'en ont déposé sur la cible : 3,15 mégajoules produits pour 2,05 mégajoules injectés. Certes, l'installation complète consomme encore beaucoup plus d'électricité pour alimenter les lasers, mais ce franchissement du seuil d'ignition prouve en laboratoire un principe poursuivi depuis les années 1950 : allumer une étoile miniature maîtrisée sur Terre.",
+    "easyRead": "Le 5 décembre 2022, des scientifiques réussissent un exploit aux États-Unis. Ils visent une minuscule bille d'hydrogène avec 192 lasers très puissants. Pour la première fois, la réaction crée plus d'énergie que les lasers n'en ont envoyé. C'est une étape historique pour la recherche sur l'énergie des étoiles.",
+    "impact": "En démontrant la faisabilité physique du gain énergétique par fusion contrôlée, cette percée ouvre la voie à des recherches de long terme vers une source d'énergie abondante et sans déchets radioactifs de haute activité à vie longue.",
+    "people": [
+      "National Ignition Facility (NIF)",
+      "Lawrence Livermore National Laboratory",
+      "Équipes de fusion par confinement inertiel"
+    ],
+    "tags": ["fusion", "ignition", "lasers", "physique", "energie"],
+    "sources": [
+      {
+        "label": "LLNL — National Ignition Facility achieves fusion ignition",
+        "url": "https://www.llnl.gov/news/national-ignition-facility-achieves-fusion-ignition"
+      },
+      {
+        "label": "U.S. Department of Energy — Fusion Ignition Announcement",
+        "url": "https://www.energy.gov/articles/doe-national-laboratory-makes-history-achieving-fusion-ignition"
+      }
+    ],
+    "image": {
+      "alt": "Ondes convergentes incandescentes vers un cœur lumineux, évoquant les faisceaux laser d'une réaction de fusion contrôlée.",
+      "motif": "wave-fusion"
+    },
+    "quiz": {
+      "question": "Quelle quantité d'énergie la réaction de fusion du 5 décembre 2022 a-t-elle produite par rapport aux 2,05 mégajoules délivrés par les lasers ?",
+      "choices": ["3,15 mégajoules", "1,50 mégajoule", "2,05 mégajoules", "12,40 mégajoules"],
+      "answerIndex": 0,
+      "explanation": "L'expérience a libéré 3,15 mégajoules d'énergie de fusion pour 2,05 mégajoules fournis à la cible, marquant le premier gain net démontré en laboratoire."
+    }
+  },
+  {
+    "id": "batterie-sable-quartier-2033",
+    "title": "Les batteries thermiques au sable de quartier",
+    "year": 2033,
+    "era": "future",
+    "roomId": "climat-energie",
+    "summary": "Souvenir du futur (fiction optimiste) : en 2033, des coopératives d'habitants stockent six mois de chaleur solaire estivale dans du sable recyclé pour chauffer écoles et logements l'hiver.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), les quartiers européens inaugurent en 2033 des silos thermiques collectifs remplis de sable issu du réemploi minéral local. Pendant tout l'été, l'électricité solaire et éolienne excédentaire — autrefois perdue faute de réseau — chauffe ce sable ordinaire jusqu'à 550 °C à l'aide de simples résistances. Isolé par des parois de terre crue et de chanvre, le silo conserve sa chaleur pendant plus de six mois avec une perte infime. Quand arrive l'hiver, un échangeur d'air et d'eau restitue doucement cette chaleur estivale aux réseaux de chauffage des écoles, crèches et logements voisins. Gérés par la Coopérative Thermosable Europe, ces greniers à soleil transforment la sobriété matérielle en confort partagé, sans aucune batterie chimique ni métal rare.",
+    "easyRead": "Ceci est un souvenir du futur imaginé pour 2033. Dans les quartiers, les habitants partagent de grands réservoirs remplis de sable recyclé. L'été, l'électricité du soleil chauffe très fort ce sable. Le réservoir garde la chaleur pendant six mois. L'hiver, cette chaleur douce chauffe les écoles et les maisons sans pollution.",
+    "impact": "En stockant l'énergie renouvelable sous forme de chaleur dans un matériau abondant et sans métaux critiques, les silos thermiques de quartier suppriment le gaspillage saisonnier et renforcent l'autonomie énergétique locale.",
+    "people": ["Coopérative Thermosable Europe", "Ateliers municipaux de réemploi minéral"],
+    "tags": ["futur", "stockage-thermique", "cooperative", "sobriete", "economie-circulaire"],
+    "sources": [],
+    "image": {
+      "alt": "Strates de sable chaud ondulant sous des courbes solaires ambrées, illustrant un silo thermique coopératif de quartier.",
+      "motif": "wave-thermosable"
+    },
+    "quiz": {
+      "question": "Dans ce souvenir du futur de 2033, pourquoi les coopératives utilisent-elles du sable recyclé plutôt que des batteries chimiques ?",
+      "choices": [
+        "Parce que le sable produit directement de l'électricité à froid",
+        "Pour éviter l'usage de métaux rares tout en stockant la chaleur estivale pendant six mois",
+        "Pour remplacer complètement l'isolation des logements",
+        "Uniquement pour décorer les places publiques"
+      ],
+      "answerIndex": 1,
+      "explanation": "Le sable issu du réemploi stocke l'énergie sous forme de chaleur à haute température pendant des mois, sans recourir à des métaux critiques."
+    }
+  },
+  {
+    "id": "voiles-cargo-vent-ia-2039",
+    "title": "Les cargos à voiles rigides guidées par les vents",
+    "year": 2039,
+    "era": "future",
+    "roomId": "climat-energie",
+    "summary": "Souvenir du futur (fiction optimiste) : en 2039, des cargos équipés de voiles rigides pliables et d'un routage météo ouvert réduisent de 75 % les émissions du fret transocéanique.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), les ports maritimes accueillent en 2039 une nouvelle silhouette familière : de grands cargos dotés de voiles rigides articulées capables de se replier en quelques minutes sous les portiques de chargement. Pilotés grâce à un système de routage météorologique ouvert conçu par l'Atelier Maritime des Alizés et la Coopérative des Ports Sobres, ces navires lisent les courants marins et les vents d'altitude en temps réel pour glisser le long des couloirs aériens les plus porteurs. Aux abords des côtes, une motorisation électrique alimentée par hydrogène vert prend le relais en silence. En réduisant de 75 % les émissions du fret maritime transocéanique, ces géants véliques réconcilient le commerce mondial avec le souffle gratuit des océans.",
+    "easyRead": "Ceci est un souvenir du futur imaginé pour 2039. De grands bateaux de transport utilisent à nouveau de hautes voiles pliables pour avancer avec le vent. Un programme météo ouvert choisit les meilleures routes sur l'océan. Grâce au vent et aux moteurs électriques près des ports, ces bateaux polluent quatre fois moins qu'avant.",
+    "impact": "En rendant au vent son rôle de moteur principal des océans grâce au routage libre, la navigation vélique moderne décarbone l'une des chaînes logistiques les plus polluantes de la planète.",
+    "people": ["Atelier Maritime des Alizés", "Coopérative des Ports Sobres"],
+    "tags": ["futur", "transport-maritime", "voiles-rigides", "routage-ouvert", "sobriete"],
+    "sources": [],
+    "image": {
+      "alt": "Vagues océaniques bleues et vertes surmontées de profils de voiles rigides courbées captant les alizés.",
+      "motif": "wave-voiles"
+    },
+    "quiz": {
+      "question": "Dans ce souvenir du futur de 2039, de combien les cargos à voiles rigides et routage météo ouvert réduisent-ils les émissions du fret transocéanique ?",
+      "choices": ["De 15 %", "De 35 %", "De 100 % sans escale", "De 75 %"],
+      "answerIndex": 3,
+      "explanation": "L'alliance des voiles rigides pliables, du routage météo ouvert sur les alizés et de la manœuvre portuaire électrique réduit les émissions de 75 %."
+    }
+  },
+  {
+    "id": "bascule-solaire-moins-cher-2020",
+    "title": "2020 : le solaire devient l'électricité la moins chère de l'histoire",
+    "year": 2020,
+    "era": "archive",
+    "roomId": "climat-energie",
+    "summary": "Entre 2010 et 2020, le coût de l'électricité solaire photovoltaïque chute d'environ 85 %. En octobre 2020, l'Agence internationale de l'énergie consacre une bascule historique : le soleil produit désormais l'électricité la moins chère jamais enregistrée.",
+    "story": "Longtemps considérée comme une technologie de niche réservée aux satellites ou aux sites isolés, l'énergie solaire photovoltaïque a connu une métamorphose spectaculaire en une décennie. Selon l'Agence internationale pour les énergies renouvelables (IRENA), le coût mondial de l'électricité solaire a chuté d'environ 85 % entre 2010 et 2020, grâce aux progrès de l'ingénierie des cellules en silicium, aux économies d'échelle industrielles et à des politiques de soutien publiques. En octobre 2020, dans son rapport annuel World Energy Outlook, l'Agence internationale de l'énergie (AIE) acte un tournant historique : dans la plupart des pays, les meilleures centrales solaires produisent désormais l'électricité la moins chère de l'histoire. Pour la première fois, décarboner le réseau électrique rime aussi avec avantage économique immédiat, ouvrant une voie accessible vers la sortie des énergies fossiles.",
+    "easyRead": "Autrefois, fabriquer de l'électricité avec le soleil coûtait très cher. Entre 2010 et 2020, les chercheurs et les usines ont beaucoup amélioré les panneaux solaires. Le prix de cette électricité a baissé d'environ 85 pour cent en dix ans. En 2020, les experts mondiaux de l'énergie font un constat clair. Dans beaucoup de pays, le soleil devient l'électricité la moins chère de l'histoire. C'est une très bonne nouvelle pour la planète et pour nos factures. Produire une énergie propre coûte désormais moins cher que brûler du charbon ou du gaz.",
+    "impact": "Cette chute des coûts a brisé le principal obstacle économique à la transition énergétique. Elle permet à des milliards de personnes d'accéder à une électricité propre, locale et plus abordable que les énergies fossiles.",
+    "people": [
+      "Agence internationale de l'énergie (AIE)",
+      "Agence internationale pour les énergies renouvelables (IRENA)",
+      "Communautés scientifiques et industrielles du photovoltaïque"
+    ],
+    "tags": ["solaire", "photovoltaique", "energie", "climat", "transition"],
+    "sources": [
+      {
+        "label": "AIE — World Energy Outlook 2020",
+        "url": "https://www.iea.org/reports/world-energy-outlook-2020"
+      },
+      {
+        "label": "IRENA — Renewable Power Generation Costs in 2020",
+        "url": "https://www.irena.org/publications/2021/Jun/Renewable-Power-Costs-in-2020"
+      }
+    ],
+    "image": {
+      "alt": "Des ondes dorées rayonnent au-dessus d'un alignement de panneaux solaires orientés vers un ciel clair.",
+      "motif": "wave-solaire"
+    },
+    "quiz": {
+      "question": "D'environ combien le coût de l'électricité solaire photovoltaïque a-t-il baissé entre 2010 et 2020 selon l'IRENA ?",
+      "choices": ["Environ 25 %", "Environ 40 %", "Environ 85 %", "Environ 10 %"],
+      "answerIndex": 2,
+      "explanation": "Selon le rapport de l'IRENA, le coût moyen mondial de l'électricité solaire photovoltaïque a chuté d'environ 85 % entre 2010 et 2020."
+    }
+  },
+  {
+    "id": "traite-haute-mer-bbnj-2023",
+    "title": "Le traité de la haute mer : un bouclier juridique pour les deux tiers des océans",
+    "year": 2023,
+    "era": "archive",
+    "roomId": "climat-energie",
+    "summary": "Le 19 juin 2023, les États membres de l'ONU adoptent le traité BBNJ pour protéger la biodiversité marine en haute mer. Cet accord historique encadre enfin près des deux tiers des océans, restés jusque-là sans protection juridique globale.",
+    "story": "Au-delà des zones côtières nationales s'étend la haute mer : près des deux tiers de la surface des océans, soit presque la moitié de notre planète. Longtemps, cet immense espace commun est resté vulnérable à la surpêche, à la pollution et aux projets d'exploitation minière faute de règles internationales contraignantes. Après près de vingt ans de négociations patientes portées par des scientifiques, des ONG et des diplomates du monde entier, les États membres des Nations unies adoptent par consensus, le 19 juin 2023, l'accord sur la biodiversité marine au-delà des juridictions nationales, dit traité BBNJ. Ce texte crée le cadre juridique nécessaire pour établir de vastes aires marines protégées en haute mer, imposer des études d'impact environnemental et partager équitablement les découvertes issues des ressources génétiques marines.",
+    "easyRead": "Loin des côtes, une immense partie des océans n'appartient à aucun pays. On appelle cet espace la haute mer. Elle couvre presque les deux tiers de tous les océans de la Terre. Longtemps, aucune loi mondiale ne protégeait la vie marine de cette zone. Le 19 juin 2023, les pays réunis aux Nations unies ont adopté un grand accord. Ce texte permet de créer des réserves protégées au milieu des océans. Il oblige aussi à vérifier l'impact des activités humaines sur la nature marine. C'est une victoire précieuse pour les baleines, les coraux profonds et le climat.",
+    "impact": "En dotant la haute mer d'une gouvernance collective, cet accord aide à préserver 30 % des océans et renforce la capacité de l'océan mondial à réguler le climat.",
+    "people": [
+      "Organisation des Nations unies (ONU)",
+      "Délégations gouvernementales et présidence de la conférence BBNJ",
+      "High Seas Alliance et chercheuses et chercheurs en biologie marine"
+    ],
+    "tags": ["ocean", "biodiversite", "haute-mer", "climat", "traite"],
+    "sources": [
+      {
+        "label": "Nations unies — Accord BBNJ sur la haute mer (français)",
+        "url": "https://www.un.org/bbnjagreement/fr"
+      },
+      {
+        "label": "United Nations — BBNJ Agreement (English)",
+        "url": "https://www.un.org/bbnjagreement/en"
+      }
+    ],
+    "image": {
+      "alt": "Des vagues bleu profond entrelacées forment un bouclier fluide autour de silhouettes de poissons et de coraux.",
+      "motif": "wave-ocean"
+    },
+    "quiz": {
+      "question": "Quelle proportion de la surface des océans la haute mer représente-t-elle environ ?",
+      "choices": ["Un dixième", "Un quart", "La totalité", "Près des deux tiers"],
+      "answerIndex": 3,
+      "explanation": "La haute mer, située au-delà des zones économiques exclusives nationales, couvre près des deux tiers des océans de la planète."
+    }
+  },
+  {
+    "id": "beton-vivant-cicatrisant-2037",
+    "title": "Le béton vivant cicatrisant : quand les ponts et les écoles se réparent sous la pluie",
+    "year": 2037,
+    "era": "future",
+    "roomId": "climat-energie",
+    "summary": "Souvenir du futur (fiction optimiste) : en 2037, le Collectif Pierre Vive généralise un mortier bas-carbone contenant des spores bactériennes inoffensives. Au contact de la pluie, elles fabriquent du calcaire pour refermer les microfissures et doubler la vie des bâtiments.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), les chantiers de démolition bruyants ont laissé place à des bâtiments qui prennent soin d'eux-mêmes. En 2037, le Collectif Pierre Vive déploie à grande échelle un mortier bas-carbone dans lequel dorment des milliards de spores bactériennes totalement inoffensives pour l'humain et les sols. Tant que l'ouvrage reste intact, ces micro-organismes demeurent en sommeil. Mais dès qu'une microfissure apparaît et laisse filtrer quelques gouttes d'eau de pluie, les bactéries se réveillent, consomment les nutriments minéraux intégrés à la pâte et sécrètent lentement du calcaire pur. En quelques semaines, la fissure se referme de l'intérieur avant que l'acier du bâti ne rouille. Grâce à ce soin discret, ponts de village et écoles de quartier doublent leur durée de vie sans être abattus ni reconstruits.",
+    "easyRead": "Cette histoire imagine l'avenir avec espoir. En 2037, un groupe appelé Collectif Pierre Vive invente un nouveau mortier écologique. Ce matériau contient des bactéries toutes petites et sans danger. Quand tout va bien, ces bactéries dorment dans les murs. Un jour, une petite fissure apparaît sur un pont ou une école. L'eau de pluie entre dans la fissure et réveille les bactéries. Elles fabriquent alors de la pierre calcaire pour reboucher le trou. Le mur se répare tout seul avec l'aide de la pluie. Les bâtiments durent deux fois plus longtemps sans avoir besoin de démolir.",
+    "impact": "En évitant de démolir et de rebâtir prématurément les infrastructures publiques, ce matériau inspiré du vivant réduit fortement les émissions de carbone du secteur de la construction.",
+    "people": ["Collectif Pierre Vive", "Atelier coopératif des matériaux bio-inspirés"],
+    "tags": ["beton-vivant", "biomateriau", "sobriete", "futur", "climat"],
+    "sources": [],
+    "image": {
+      "alt": "Des ondes minérales vert et sable dessinent une fissure qui se referme sous des gouttes de pluie stylisées.",
+      "motif": "wave-beton"
+    },
+    "quiz": {
+      "question": "Quel élément déclenche la cicatrisation du mortier du Collectif Pierre Vive dans ce souvenir du futur ?",
+      "choices": [
+        "L'eau de pluie qui s'infiltre dans une microfissure",
+        "Un passage quotidien de lasers thermiques",
+        "Une peinture synthétique appliquée chaque été",
+        "Les vibrations du trafic routier"
+      ],
+      "answerIndex": 0,
+      "explanation": "Au contact de l'eau de pluie qui pénètre dans une microfissure, les spores bactériennes inoffensives s'activent et produisent du calcaire pour refermer la brèche."
+    }
+  },
+  {
+    "id": "rosetta-philae-2014",
+    "title": "Rosetta et Philae : premier posé sur une comète",
+    "year": 2014,
+    "era": "archive",
+    "roomId": "espace",
+    "summary": "Après dix ans de voyage dans le Système solaire, la sonde Rosetta largue le petit robot Philae sur la comète 67P en novembre 2014 : une première historique pour percer les secrets de nos origines.",
+    "story": "Lancée en mars 2004 par une fusée Ariane 5, la sonde européenne Rosetta parcourt plus de six milliards de kilomètres à travers le Système solaire, profitant de l'assistance gravitationnelle de la Terre et de Mars pour gagner en vitesse. Après une longue période d'hibernation, elle se réveille en 2014 et rejoint la comète 67P/Tchourioumov-Guérassimenko. Le 12 novembre 2014, son petit atterrisseur Philae se détache et réussit le tout premier posé contrôlé sur le noyau d'une comète. Malgré des rebonds imprévus à la surface accidentée de l'astre, ses instruments transmettent des données précieuses avant que ses batteries ne s'épuisent. Conçue par l'ESA avec le CNES et le DLR, cette odyssée révèle la richesse en molécules organiques complexes de ces glaces primitives, témoins de la naissance de notre système planétaire.",
+    "easyRead": "En 2004, une fusée envoie la sonde Rosetta dans l'espace. Elle voyage pendant dix ans pour suivre une comète de glace et de poussière. En novembre 2014, Rosetta dépose le petit robot Philae sur cette comète. C'est une première historique. Le robot rebondit avant de s'arrêter, puis envoie des données précieuses sur le Système solaire.",
+    "impact": "Cette prouesse technique européenne a démontré qu'il est possible de suivre et d'explorer un petit corps céleste en mouvement, tout en éclairant l'origine de l'eau et des briques du vivant sur Terre.",
+    "people": [
+      "Agence spatiale européenne (ESA)",
+      "Centre national d'études spatiales (CNES)",
+      "Centre aérospatial allemand (DLR)",
+      "Jean-Pierre Bibring"
+    ],
+    "tags": ["comete", "exploration", "esa", "systeme-solaire"],
+    "sources": [
+      {
+        "label": "ESA — Mission Rosetta",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
+      },
+      {
+        "label": "CNES — Projet Rosetta",
+        "url": "https://cnes.fr/fr/projets/rosetta"
+      }
+    ],
+    "image": {
+      "alt": "Illustration stylisée d'une sonde spatiale en orbite autour d'une comète glacée laissant une traînée lumineuse.",
+      "motif": "orbit-comete"
+    },
+    "quiz": {
+      "question": "Combien d'années la sonde Rosetta a-t-elle voyagé avant d'atteindre la comète 67P en 2014 ?",
+      "choices": ["10 ans", "2 ans", "5 ans", "20 ans"],
+      "answerIndex": 0,
+      "explanation": "Lancée en mars 2004, Rosetta a effectué un périple de dix ans autour du Soleil avant de rejoindre la comète 67P en 2014."
+    }
+  },
+  {
+    "id": "ondes-gravitationnelles-ligo-2015",
+    "title": "Première détection des ondes gravitationnelles",
+    "year": 2015,
+    "era": "archive",
+    "roomId": "espace",
+    "summary": "Le 14 septembre 2015, les interféromètres LIGO captent pour la première fois les infimes vibrations de l'espace-temps issues de la fusion de deux trous noirs, confirmant la prédiction d'Einstein.",
+    "story": "Un siècle après qu'Albert Einstein eut prédit leur existence dans sa théorie de la relativité générale, les ondes gravitationnelles sortent enfin du domaine théorique. Le 14 septembre 2015, les deux détecteurs géants de l'observatoire américain LIGO enregistrent une minuscule oscillation longue de quelques dixièmes de seconde. Le signal provient de la collision cataclysmique de deux trous noirs situés à plus d'un milliard d'années-lumière. Pour capter une déformation de l'espace-temps mille fois plus petite qu'un noyau d'atome, les détecteurs de LIGO (dont les bras laser mesurent quatre kilomètres), analysés conjointement avec l'observatoire européen Virgo, ont été isolés de la moindre secousse terrestre. Annoncée en février 2016 et saluée par le prix Nobel de physique en 2017, cette prouesse ouvre une toute nouvelle fenêtre d'écoute sur l'Univers invisible.",
+    "easyRead": "Il y a cent ans, Albert Einstein a eu une idée étonnante. Il pense que l'espace peut vibrer comme l'eau d'un lac. On appelle cela des ondes gravitationnelles. Ces vibrations sont minuscules et très difficiles à mesurer. Le 14 septembre 2015, les appareils de LIGO captent enfin ce signal. Il vient de deux trous noirs très lointains. Désormais, la science peut écouter l'Univers.",
+    "impact": "L'astronomie gravitationnelle permet désormais d'observer des phénomènes qui n'émettent aucune lumière, transformant notre compréhension des trous noirs et des étoiles à neutrons.",
+    "people": [
+      "LIGO Scientific Collaboration",
+      "Collaboration Virgo",
+      "Rainer Weiss",
+      "Barry C. Barish",
+      "Kip S. Thorne"
+    ],
+    "tags": ["physique", "astrophysique", "relativite", "nobel"],
+    "sources": [
+      {
+        "label": "LIGO Caltech — Annonce de la première détection (2016)",
+        "url": "https://www.ligo.caltech.edu/news/ligo20160211"
+      },
+      {
+        "label": "Prix Nobel de physique 2017",
+        "url": "https://www.nobelprize.org/prizes/physics/2017/summary/"
+      }
+    ],
+    "image": {
+      "alt": "Ondes concentriques se propageant dans la trame cosmique autour de deux astres en fusion.",
+      "motif": "orbit-ondes"
+    },
+    "quiz": {
+      "question": "Quel événement cosmique a produit les premières ondes gravitationnelles détectées par LIGO en 2015 ?",
+      "choices": [
+        "L'explosion d'une comète",
+        "Une éruption solaire",
+        "La fusion de deux trous noirs",
+        "La naissance de la Lune"
+      ],
+      "answerIndex": 2,
+      "explanation": "Le signal GW150914 capté le 14 septembre 2015 provenait de la collision et de la fusion de deux trous noirs situés à environ 1,3 milliard d'années-lumière."
+    }
+  },
+  {
+    "id": "telescope-james-webb-2022",
+    "title": "Premières images profondes du télescope James Webb",
+    "year": 2022,
+    "era": "archive",
+    "roomId": "espace",
+    "summary": "Posté à 1,5 million de kilomètres de la Terre, le télescope spatial James Webb dévoile en juillet 2022 ses premières images infrarouges d'une précision inédite sur les galaxies les plus anciennes.",
+    "story": "Déployer dans le vide spatial un miroir doré de six mètres et demi protégé par un pare-soleil grand comme un terrain de tennis semblait un pari fou. Lancé à Noël 2021 par une fusée Ariane 5, le télescope spatial James Webb (JWST), fruit d'une coopération entre la NASA, l'ESA et l'Agence spatiale canadienne, réussit pourtant chacune de ses trois cents manœuvres critiques avant d'atteindre le point de Lagrange L2. En juillet 2022, ses premières images en couleur révèlent des milliers de galaxies formées quelques centaines de millions d'années seulement après le Big Bang, ainsi que la composition chimique d'atmosphères d'exoplanètes lointaines. En observant l'Univers dans l'infrarouge, Webb traverse les nuages de poussière stellaire qui masquaient autrefois les berceaux d'étoiles.",
+    "easyRead": "En décembre 2021, une fusée envoie le télescope James Webb dans l'espace. Il possède un grand miroir doré en forme de nid d'abeille. En juillet 2022, il transmet ses premières photos très lointaines. Ces images montrent des galaxies nées au début de l'Univers. Elles aident aussi à étudier des planètes situées loin du Soleil.",
+    "impact": "Le télescope James Webb renouvelle notre vision de la formation des premières galaxies et affine la recherche de conditions propices à la vie sur d'autres mondes.",
+    "people": [
+      "NASA",
+      "Agence spatiale européenne (ESA)",
+      "Agence spatiale canadienne (ASC)",
+      "John C. Mather"
+    ],
+    "tags": ["telescope", "infrarouge", "galaxies", "exoplanetes"],
+    "sources": [
+      {
+        "label": "NASA — Mission James Webb",
+        "url": "https://science.nasa.gov/mission/webb/"
+      },
+      {
+        "label": "ESA — Télescope spatial Webb",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb"
+      }
+    ],
+    "image": {
+      "alt": "Miroir hexagonal doré du télescope spatial James Webb reflétant des étoiles et galaxies lointaines.",
+      "motif": "orbit-jwst"
+    },
+    "quiz": {
+      "question": "Dans quelle gamme de lumière le télescope spatial James Webb observe-t-il principalement l'Univers ?",
+      "choices": ["Les rayons X", "Les rayons gamma", "Les ondes radio longues", "L'infrarouge"],
+      "answerIndex": 3,
+      "explanation": "Le télescope James Webb observe principalement dans l'infrarouge, ce qui lui permet de voir à travers les nuages de poussière et de capter la lumière très décalée des premières galaxies."
+    }
+  },
+  {
+    "id": "nettoyeur-orbital-filet-2035",
+    "title": "L'essaim balayeur des débris orbitaux",
+    "year": 2035,
+    "era": "future",
+    "roomId": "espace",
+    "summary": "Souvenir du futur (2035) : un essaim coopératif de micro-satellites filets nettoie pacifiquement l'orbite basse des débris spatiaux pour sauvegarder les satellites météo et climatiques.",
+    "story": "Dans ce souvenir du futur, fruit d'une fiction optimiste sur la gestion des biens communs spatiaux, l'année 2035 marque un tournant décisif au-dessus de nos têtes. Face à l'encombrement croissant de l'orbite basse, le Consortium Orbite Propre déploie une flotte coordonnée de micro-satellites « balayeurs » entièrement alimentés à l'énergie solaire. Guidés par une intelligence collective sobre et transparente, ces petits engins se rapprochent en douceur des étages de fusées abandonnés et des fragments métalliques errants. Grâce à des filets électrostatiques souples et sans propulsion pyrotechnique, ils capturent les débris sans créer de nouveaux éclats et les guident vers une rentrée atmosphérique maîtrisée. Leur priorité : sécuriser les couloirs utilisés par les satellites d'observation climatique et d'alerte météorologique.",
+    "easyRead": "Ceci est une histoire optimiste imaginée pour l'année 2035. Autour de la Terre, beaucoup de vieux morceaux de fusées tournent dans le vide. Ces déchets risquent d'abîmer les satellites qui observent la météo et le climat. Pour éviter cela, de petits robots volants travaillent ensemble en silence. Ils attrapent doucement les déchets avec de grands filets souples pour garder le ciel propre et sûr.",
+    "impact": "En préservant l'accès durable à l'orbite terrestre, cette coopération internationale protège les outils indispensables au suivi du climat et à la prévention des catastrophes naturelles.",
+    "people": ["Consortium Orbite Propre", "Coopérative des Mécaniciens Célestes"],
+    "tags": ["futur", "debris-spatiaux", "cooperation", "climat"],
+    "sources": [],
+    "image": {
+      "alt": "Essaim de petits satellites reliés par un filet lumineux capturant un débris métallique au-dessus d'une Terre bleue.",
+      "motif": "orbit-debris"
+    },
+    "quiz": {
+      "question": "Quelle mission prioritaire remplit l'essaim de micro-satellites balayeurs imaginé pour 2035 ?",
+      "choices": [
+        "Extraire des minerais sur Mars",
+        "Protéger les satellites météo et climatiques en capturant les débris",
+        "Installer des panneaux publicitaires en orbite",
+        "Dévier la trajectoire de la Lune"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dans cette fiction optimiste, l'essaim nettoie pacifiquement l'orbite basse pour sécuriser les satellites dédiés à l'observation du climat et de la météo."
+    }
+  },
+  {
+    "id": "observatoire-face-cachee-lune-2043",
+    "title": "L'observatoire origami de la face cachée lunaire",
+    "year": 2043,
+    "era": "future",
+    "roomId": "espace",
+    "summary": "Souvenir du futur (2043) : un radiotélescope en origami déployé sur la face cachée de la Lune révèle par hasard, lors de son étalonnage, un vaste réseau souterrain de glace lunaire intacte.",
+    "story": "Dans ce souvenir du futur, fiction optimiste située en 2043, l'Alliance Astronomique Sélène installe le premier grand radiotélescope communautaire au fond d'un cratère de la face cachée de la Lune, à l'abri du vacarme radio de la Terre. Conçue tel un immense origami métallique ultraléger, son antenne se déploie automatiquement sous la faible gravité lunaire pour écouter les tout premiers murmures de l'Univers. Mais c'est un hasard heureux qui marque l'inauguration : pendant les tests d'étalonnage à très basse fréquence, les chercheuses et chercheurs détectent un écho souterrain imprévu sous le régolithe. En analysant cette résonance anormale, l'équipe découvre un réseau étendu d'anciens tunnels de lave préservant d'importantes réserves de glace d'eau pure, protégées des radiations depuis des milliards d'années.",
+    "easyRead": "Ceci est une histoire optimiste imaginée pour 2043. Des scientifiques posent une grande antenne pliable comme un origami sur la Lune. Elle se trouve sur la face cachée, qu'on ne voit jamais depuis la Terre. Là-bas, aucun bruit radio ne gêne l'écoute des étoiles. Pendant les réglages, l'antenne capte un écho sous le sol. Ce hasard heureux révèle d'anciennes galeries remplies de glace intacte.",
+    "impact": "Cette découverte fortuite ouvre une piste durable pour la recherche scientifique sur la Lune tout en préservant l'histoire géologique ancienne du système Terre-Lune.",
+    "people": ["Alliance Astronomique Sélène", "Atelier Origami Spatial"],
+    "tags": ["futur", "lune", "serendipite", "radiotelescope"],
+    "happyAccident": true,
+    "sources": [],
+    "image": {
+      "alt": "Antenne géante pliée en origami posée dans un cratère lunaire, avec des ondes révélant une couche de glace bleutée sous la surface.",
+      "motif": "orbit-lune"
+    },
+    "quiz": {
+      "question": "Quel hasard heureux se produit lors de l'étalonnage du radiotélescope lunaire imaginé en 2043 ?",
+      "choices": [
+        "Il capte une émission de radio terrestre",
+        "Il dévie une météorite vers Jupiter",
+        "Un écho imprévu révèle un réseau souterrain de glace lunaire intacte",
+        "Il transforme la poussière lunaire en or"
+      ],
+      "answerIndex": 2,
+      "explanation": "Lors des réglages initiaux à basse fréquence, un écho souterrain inattendu met au jour des tunnels de lave abritant d'anciennes réserves de glace pure."
+    }
   },
   {
     "id": "jardins-lunaires-2041",
@@ -20,13 +734,1013 @@
     "year": 2041,
     "era": "future",
     "roomId": "espace",
-    "summary": "Fiction : en 2041, des serres coopératives sur la Lune nourrissent les équipes scientifiques et servent de laboratoire pour l'agriculture sur Terre.",
-    "story": "Fiction assumée. En 2041, plusieurs agences spatiales et des écoles d'agronomie ouvrent ensemble des serres sous la surface lunaire. Les plantes poussent sous une lumière réglée au plus juste, dans un sol reconstitué à partir de régolithe et de déchets organiques recyclés. Chaque récolte est documentée en données ouvertes : les techniques d'économie d'eau mises au point là-haut servent aussitôt aux fermes des régions sèches sur Terre. Les jardins deviennent un symbole : on n'y part pas pour fuir la planète, mais pour apprendre à mieux en prendre soin.",
-    "easyRead": "Ceci est une histoire inventée. En 2041, des gens font pousser des plantes sur la Lune. Ils apprennent à utiliser moins d'eau. Cela aide les fermes sur la Terre.",
-    "impact": "Imaginer une exploration spatiale au service de la Terre et des savoirs partagés.",
-    "people": [],
-    "tags": ["espace", "agriculture", "eau"],
+    "summary": "Souvenir du futur (2041) : des serres coopératives sous la surface lunaire nourrissent les équipes scientifiques et partagent en données ouvertes leurs techniques d'économie d'eau avec la Terre.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), l'année 2041 voit s'ouvrir les premières serres coopératives installées sous la surface lunaire par le Consortium des Serres Sélènes et un réseau mondial d'écoles d'agronomie. À l'abri des radiations cosmiques, légumes-feuilles, légumineuses et micro-algues poussent sous une lumière réglée au plus juste, dans un substrat vivant élaboré à partir de régolithe traité et de matière organique recyclée en circuit fermé. Chaque cycle de culture est publié en données ouvertes : les capteurs d'humidité, les systèmes de récupération de condensation et les variétés économes en eau mis au point là-haut bénéficient aussitôt aux fermes des régions arides sur Terre. Ces jardins incarnent une exploration spatiale solidaire : on n'y part pas pour fuir notre planète, mais pour mieux apprendre à la préserver.",
+    "easyRead": "Ceci est un souvenir du futur imaginé pour 2041. Des chercheurs et des écoles d'agriculture créent des serres sous le sol de la Lune. Les plantes poussent avec très peu d'eau recyclée. Toutes les recettes sont partagées gratuitement. Elles aident aussitôt les fermes des régions sèches sur la Terre.",
+    "impact": "Cette fiction optimiste relie l'exploration spatiale à la sobriété hydrique terrestre grâce au partage libre des savoirs agronomiques.",
+    "people": ["Consortium des Serres Sélènes", "Réseau Ouvert des Écoles d'Agronomie"],
+    "tags": ["futur", "lune", "agriculture", "eau", "science-ouverte"],
     "sources": [],
-    "image": { "alt": "Serre en dôme posée sur un sol lunaire, la Terre à l'horizon", "motif": "serre-lunaire" }
+    "image": {
+      "alt": "Serre en dôme lumineuse posée sur un sol lunaire en orbite, la Terre bleue veillant à l'horizon.",
+      "motif": "orbit-serre"
+    },
+    "quiz": {
+      "question": "Comment les jardins lunaires imaginés pour 2041 profitent-ils directement aux habitants de la Terre ?",
+      "choices": [
+        "En publiant en données ouvertes des techniques d'économie d'eau utiles aux régions arides",
+        "En exportant des tonnes de blé par fusée cargo",
+        "En remplaçant totalement les forêts tropicales terrestres",
+        "En vendant des billets touristiques exclusifs"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dans ce récit de 2041, chaque progrès sur le recyclage de l'eau et la culture en circuit fermé est partagé librement avec les fermes des zones sèches sur Terre."
+    }
+  },
+  {
+    "id": "premiere-image-trou-noir-2019",
+    "title": "Première image de l'ombre d'un trou noir",
+    "year": 2019,
+    "era": "archive",
+    "roomId": "espace",
+    "summary": "En avril 2019, un réseau mondial de huit radiotélescopes dévoile la toute première image directe d'un trou noir supermassif, au cœur de la galaxie M87, à 55 millions d'années-lumière de la Terre.",
+    "story": "Le 10 avril 2019, l'humanité découvre pour la première fois le visage d'un ogre cosmique longtemps jugé invisible. Situé au cœur de la galaxie Messier 87, à 55 millions d'années-lumière, ce trou noir supermassif pèse 6,5 milliards de fois la masse du Soleil. Pour capturer l'anneau de lumière orangée qui encercle son ombre, plus de deux cents scientifiques de la collaboration Event Horizon Telescope ont relié huit observatoires répartis sur quatre continents. Synchronisés par des horloges atomiques, ces radiotélescopes ont formé un instrument virtuel grand comme la planète Terre. Les pétaoctets de données enregistrés sur disques durs ont voyagé par avion jusqu'aux centres de calcul, puis des algorithmes complémentaires ont reconstitué l'image sans biais. Cet anneau asymétrique confirme avec éclat les prédictions de la relativité générale jusque dans les gravités les plus extrêmes.",
+    "easyRead": "En 2019, des scientifiques ont montré la première photo d'un trou noir. Un trou noir est un objet très lourd qui attire même la lumière. Celui-ci se trouve très loin, dans une autre galaxie. Pour le voir, huit grands télescopes ont travaillé ensemble. Ils étaient placés sur plusieurs continents autour de la Terre. En unissant leurs forces, ils ont formé un télescope géant. Sur l'image, on voit un rond noir entouré d'un anneau lumineux. Cette belle réussite prouve que la science avance grâce au partage.",
+    "impact": "Cette prouesse offre une preuve visuelle directe des trous noirs et valide la physique d'Einstein dans un environnement extrême. Elle illustre aussi la puissance de la coopération scientifique planétaire face aux défis les plus vertigineux.",
+    "people": [
+      "Collaboration Event Horizon Telescope",
+      "Katie Bouman",
+      "Heino Falcke",
+      "Sheperd Doeleman"
+    ],
+    "tags": ["astrophysique", "cooperation", "observation", "relativite"],
+    "sources": [
+      {
+        "label": "Event Horizon Telescope — Communiqué du 10 avril 2019",
+        "url": "https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole"
+      },
+      {
+        "label": "Observatoire européen austral (ESO) — Communiqué eso1907",
+        "url": "https://www.eso.org/public/france/news/eso1907/"
+      }
+    ],
+    "image": {
+      "alt": "Anneau lumineux asymétrique orangé et doré entourant l'ombre circulaire sombre du trou noir supermassif au centre de la galaxie M87.",
+      "motif": "orbit-eht"
+    },
+    "quiz": {
+      "question": "Comment les astronomes ont-ils réussi à photographier le trou noir de la galaxie M87 en 2019 ?",
+      "choices": [
+        "En envoyant une sonde spatiale aux abords de la galaxie M87",
+        "En reliant huit radiotélescopes sur Terre pour créer un télescope virtuel géant",
+        "En utilisant un miroir liquide installé sur la face cachée de la Lune",
+        "En captant les ondes gravitationnelles émises lors d'une éclipse solaire"
+      ],
+      "answerIndex": 1,
+      "explanation": "Grâce à l'interférométrie à très longue base, huit radiotélescopes répartis sur quatre continents ont agi comme un seul télescope virtuel de la taille de la Terre."
+    }
+  },
+  {
+    "id": "mission-dart-asteroide-2022",
+    "title": "Mission DART : dévier un astéroïde pour protéger la Terre",
+    "year": 2022,
+    "era": "archive",
+    "roomId": "espace",
+    "summary": "Le 26 septembre 2022, la sonde DART de la NASA percute volontairement la lune astéroïdale Dimorphos et modifie son orbite de 32 minutes, signant le premier test réussi de défense planétaire.",
+    "story": "À 11 millions de kilomètres de la Terre, un petit monde rocheux large de 160 mètres reçoit un visiteur inattendu. Le 26 septembre 2022, la sonde DART (Double Asteroid Redirection Test) de la NASA achève son voyage de dix mois en percutant de plein fouet Dimorphos à plus de 22 000 kilomètres par heure. Ce rocher inoffensif tourne autour d'un astéroïde plus grand nommé Didymos, formant un terrain d'essai idéal loin de tout danger pour notre planète. L'objectif est simple et audacieux : vérifier si un impact cinétique suffit à dévier un astéroïde menaçant. Pendant que le micro-satellite italien LICIACube photographie le panache de débris, les télescopes terrestres mesurent le verdict. L'orbite de Dimorphos a raccourci de 32 minutes, bien au-delà des espérances initiales. Pour la première fois dans l'histoire, l'humanité a déplacé un corps céleste de manière mesurable afin d'apprendre à protéger son foyer.",
+    "easyRead": "En septembre 2022, une sonde spatiale appelée DART a frappé un astéroïde. Le sigle DART désigne un test américain pour dévier un astéroïde. L'astéroïde visé s'appelle Dimorphos et ne menaçait pas la Terre. Le choc s'est produit très loin dans l'espace. La sonde a poussé le rocher en le percutant à grande vitesse. Ce choc a changé le trajet de l'astéroïde autour de son voisin. Son tour s'est raccourci de trente-deux minutes. C'est la première fois que l'humain déplace un objet céleste. Cette expérience aide à protéger notre planète contre de futurs dangers venus du ciel.",
+    "impact": "Ce succès transforme la défense planétaire d'un concept théorique en capacité concrète et mesurée. Il montre que la veille spatiale et la coopération internationale peuvent prévenir des catastrophes naturelles à l'échelle du globe.",
+    "people": [
+      "NASA",
+      "Johns Hopkins Applied Physics Laboratory",
+      "Agence spatiale italienne (ASI)",
+      "Nancy Chabot"
+    ],
+    "tags": ["defense-planetaire", "asteroide", "exploration", "cooperation"],
+    "sources": [
+      {
+        "label": "NASA — Page officielle de la mission DART",
+        "url": "https://science.nasa.gov/mission/dart/"
+      }
+    ],
+    "image": {
+      "alt": "Sonde spatiale équipée de deux longs panneaux solaires s'approchant de la surface rocailleuse de l'astéroïde Dimorphos avant l'impact cinétique.",
+      "motif": "orbit-dart"
+    },
+    "quiz": {
+      "question": "De combien de minutes l'impact de la sonde DART a-t-il raccourci la période orbitale de Dimorphos ?",
+      "choices": ["De 2 minutes", "De 12 minutes", "De 2 heures", "De 32 minutes"],
+      "answerIndex": 3,
+      "explanation": "Les observations menées après l'impact du 26 septembre 2022 ont confirmé que la période orbitale de Dimorphos autour de Didymos avait été réduite de 32 minutes."
+    }
+  },
+  {
+    "id": "voile-solaire-meteo-2040",
+    "title": "Les voiles solaires sentinelles de la météo spatiale",
+    "year": 2040,
+    "era": "future",
+    "roomId": "espace",
+    "summary": "Souvenir du futur : en 2040, le Consortium Hélios Ouvert déploie une flotte de sondes à voiles solaires sans carburant pour doubler le temps d'alerte avant chaque tempête solaire majeure.",
+    "story": "Dans ce souvenir du futur imaginé comme une fiction optimiste, le Consortium Hélios Ouvert inaugure en 2040 un bouclier d'information aussi discret qu'ingénieux. Plutôt que de brûler des réserves limitées de propergol pour maintenir des satellites face au Soleil, une flottille de douze micro-sondes déploie d'immenses voiles en polymère biosourcé recyclé, fines comme une toile d'araignée. Poussées par la seule pression des photons, elles planent bien en amont du point de Lagrange L1, à plus de trois millions de kilomètres de la Terre. Lorsqu'une éruption solaire libère un nuage de plasma, ces sentinelles captent ses paramètres magnétiques en temps réel et doublent le temps de préavis avec jusqu'à deux heures d'alerte avant son arrivée. Les réseaux électriques, les trains et les satellites médicaux basculent alors sereinement en mode protégé, évitant pannes géantes et pertes de données grâce à une sobriété orbitale exemplaire.",
+    "easyRead": "Ce texte raconte une histoire optimiste imaginée pour l'année 2040. Parfois, le Soleil envoie des tempêtes d'énergie vers la Terre. Ces tempêtes peuvent abîmer les réseaux électriques et les satellites. En 2040, des scientifiques créent une flotte de petites sondes spatiales. Ces sondes n'utilisent aucun carburant polluant pour avancer. Elles utilisent de grandes voiles très légères poussées par la lumière du Soleil. Placées loin devant la Terre, elles observent le vent solaire. Elles préviennent les humains jusqu'à deux heures avant l'arrivée d'une tempête. Ainsi, chacun peut protéger l'électricité et les appareils importants avec calme.",
+    "impact": "Cette fiction optimiste imagine une infrastructure spatiale sobre qui protège nos sociétés connectées sans gaspiller de carburant. Elle illustre comment l'observation ouverte et la prévention remplacent l'urgence subie par l'anticipation sereine.",
+    "people": [
+      "Consortium Hélios Ouvert",
+      "Atelier des Voiles Photoniques de Toulouse",
+      "Réseau Citoyen de Météo Spatiale"
+    ],
+    "tags": ["futur", "sobriete", "meteo-spatiale", "voile-solaire", "prevention"],
+    "sources": [],
+    "image": {
+      "alt": "Sonde spatiale légère munie d'une grande voile solaire réfléchissante en losange captant les rayons dorés du Soleil face à une éjection de plasma.",
+      "motif": "orbit-voile"
+    },
+    "quiz": {
+      "question": "Quelle source d'énergie propulse et maintient en position les sondes sentinelles imaginées pour 2040 ?",
+      "choices": [
+        "Des mini-réacteurs nucléaires alimentés par du lithium lunaire",
+        "Des fusées chimiques ravitaillées tous les mois depuis la Terre",
+        "La pression de la lumière du Soleil sur de grandes voiles ultralégères",
+        "Des câbles magnétiques tendus jusqu'à la station orbitale terrestre"
+      ],
+      "answerIndex": 2,
+      "explanation": "Dans cette fiction optimiste, les sentinelles du Consortium Hélios Ouvert n'embarquent aucun carburant : leurs voiles ultralégères exploitent la pression des photons solaires."
+    }
+  },
+  {
+    "id": "iphone-2007",
+    "title": "Le smartphone tactile grand public",
+    "year": 2007,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "En 2007, l'arrivée du smartphone à écran tactile multipoint met Internet, la cartographie et des millions d'applications accessibles dans la poche du grand public.",
+    "story": "Le 9 janvier 2007, Apple présente l'iPhone, un téléphone dépourvu de clavier physique dont l'écran tactile multipoint se pilote directement au doigt. L'appareil réunit en un seul boîtier téléphone, baladeur multimédia et véritable navigateur web mobile. L'année suivante, l'ouverture d'une boutique d'applications à des développeurs indépendants transforme durablement la manière de créer, partager et utiliser des logiciels au quotidien. Très vite rejoint par l'écosystème Android et d'autres constructeurs, le smartphone tactile devient le premier ordinateur personnel de milliards de personnes à travers le monde : orientation en temps réel, aide vocale et visuelle, messagerie instantanée, photo et accès aux services publics passent désormais par un écran de poche.",
+    "easyRead": "En 2007, un nouveau téléphone change nos habitudes. Il n'a pas de touches en plastique. On le commande avec le doigt sur un écran tactile. Il permet d'aller sur Internet presque partout. Des millions d'applications utiles naissent ensuite pour s'orienter, communiquer ou apprendre.",
+    "impact": "Internet devient mobile et personnel, bouleversant l'accès à l'information, aux services du quotidien et aux outils d'assistance numérique dans le monde entier.",
+    "people": ["Apple", "Développeurs de l’écosystème mobile"],
+    "tags": ["numerique", "mobile", "internet", "interface"],
+    "sources": [
+      {
+        "label": "Apple Newsroom — Présentation du 9 janvier 2007",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+      }
+    ],
+    "image": {
+      "alt": "Constellation lumineuse d'icônes flottant au-dessus d'un écran tactile multipoint stylisé.",
+      "motif": "constellation-mobile"
+    },
+    "quiz": {
+      "question": "Quelle rupture d'interface l'iPhone popularise-t-il auprès du grand public en 2007 ?",
+      "choices": [
+        "Un écran tactile multipoint piloté au doigt sans clavier physique",
+        "Un clavier mécanique pliable à deux volets",
+        "Une commande uniquement par carte perforée",
+        "Un projecteur holographique intégré au boîtier"
+      ],
+      "answerIndex": 0,
+      "explanation": "L'écran tactile capacitif multipoint a remplacé le clavier physique fixe par une interface logicielle adaptable à chaque usage."
+    }
+  },
+  {
+    "id": "raspberry-pi-2012",
+    "title": "Raspberry Pi, le nano-ordinateur pour apprendre",
+    "year": 2012,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "Lancé en 2012 au format d'une carte de crédit, le Raspberry Pi a démocratisé l'apprentissage du code et de l'électronique dans les écoles, les foyers et les fablabs du monde entier.",
+    "story": "Au début des années 2000, Eben Upton et ses collègues de l'université de Cambridge constatent que les étudiants maîtrisent de moins en moins le fonctionnement matériel des ordinateurs, devenus des boîtes noires coûteuses. Pour raviver l'esprit d'exploration des micro-ordinateurs des années 1980, la Fondation Raspberry Pi lance en février 2012 une carte mère complète vendue autour de 35 dollars. Dépourvue de boîtier, dotée de broches accessibles pour brancher capteurs et diodes, elle invite chacun à expérimenter sans crainte de casser un appareil hors de prix. En quelques années, l'initiative dépasse largement les salles de classe : des millions de jeunes, d'enseignants, d'artistes et de bénévoles dans les fablabs s'en servent pour créer des stations météo, des consoles rétro, des serveurs locaux ou des robots éducatifs, prouvant qu'une technologie sobre peut libérer la créativité.",
+    "easyRead": "En 2012, une équipe anglaise crée un tout petit ordinateur. Il a la taille d'une carte de crédit. Il coûte très peu cher. Son but est simple : aider les jeunes à apprendre la programmation. On peut y brancher des capteurs et des lumières. Grâce à lui, des millions de personnes inventent et partagent leurs projets dans le monde entier.",
+    "impact": "En rendant l'informatique tangible et abordable, le Raspberry Pi a redonné le pouvoir de comprendre, réparer et inventer avec le numérique plutôt que de le consommer passivement.",
+    "people": ["Eben Upton", "Fondation Raspberry Pi"],
+    "tags": ["education", "nano-ordinateur", "programmation", "fablab"],
+    "sources": [
+      {
+        "label": "Fondation Raspberry Pi — À propos",
+        "url": "https://www.raspberrypi.org/about/"
+      },
+      {
+        "label": "Wikipédia — Raspberry Pi",
+        "url": "https://fr.wikipedia.org/wiki/Raspberry_Pi"
+      }
+    ],
+    "image": {
+      "alt": "Constellation géométrique reliant les broches d'une carte électronique miniature autour d'un processeur lumineux.",
+      "motif": "constellation-pi"
+    },
+    "quiz": {
+      "question": "Quel était l'objectif premier de la Fondation Raspberry Pi lors du lancement de sa carte en 2012 ?",
+      "choices": [
+        "Remplacer les supercalculateurs des centres spatiaux",
+        "Vendre un smartphone modulaire sans écran",
+        "Rendre l'apprentissage de la programmation et de l'électronique accessible à bas coût",
+        "Créer un réseau privé réservé aux grandes entreprises"
+      ],
+      "answerIndex": 2,
+      "explanation": "Conçu pour relancer l'intérêt des jeunes pour l'informatique, le Raspberry Pi offrait dès 2012 un véritable ordinateur programmable autour de 35 dollars."
+    }
+  },
+  {
+    "id": "architecture-transformer-2017",
+    "title": "Architecture Transformer et mécanisme d'attention",
+    "year": 2017,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "Publié en 2017, l'article « Attention Is All You Need » a introduit l'architecture Transformer, capable de relier chaque mot d'un texte en parallèle pour révolutionner la traduction et l'IA.",
+    "story": "En juin 2017, huit chercheurs publient un article scientifique au titre malicieux : « Attention Is All You Need ». Jusqu'alors, les réseaux de neurones lisaient les phrases mot après mot, peinant à retenir le début d'un long paragraphe et ralentissant l'entraînement sur de grands corpus. L'équipe propose une rupture élégante : l'architecture Transformer. Grâce au mécanisme d'auto-attention, le modèle évalue simultanément les relations entre tous les mots d'une séquence, qu'ils soient voisins ou séparés par plusieurs lignes. Cette parallélisation massive démultiplie la qualité de la traduction automatique et pose les fondations des grands modèles de langage, mais aussi d'outils ouverts d'aide à la recherche scientifique, à l'accessibilité et au sous-titrage multilingue. Diffusée en accès libre sur arXiv, cette publication devient l'une des pierres angulaires de l'intelligence artificielle contemporaine.",
+    "easyRead": "En 2017, huit scientifiques publient une nouvelle idée pour aider les ordinateurs à comprendre les textes. Avant, les machines lisaient un mot après l'autre. Elles oubliaient parfois le début de la phrase. Avec le système Transformer, la machine regarde tous les mots en même temps et comprend leurs liens. Cette découverte a rendu les traductions automatiques bien plus justes.",
+    "impact": "Partagé ouvertement avec la communauté scientifique, le modèle Transformer a transformé le traitement du langage, la traduction et l'analyse de séquences biologiques.",
+    "people": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Łukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "tags": ["intelligence-artificielle", "langage", "transformer", "science-ouverte"],
+    "sources": [
+      {
+        "label": "arXiv — Attention Is All You Need (2017)",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
+    "image": {
+      "alt": "Réseau d'étoiles reliées par des arcs lumineux illustrant les liens d'attention entre les mots d'une phrase.",
+      "motif": "constellation-transformer"
+    },
+    "quiz": {
+      "question": "Quelle innovation centrale l'architecture Transformer de 2017 a-t-elle popularisée ?",
+      "choices": [
+        "Le traitement séquentiel sur bande magnétique",
+        "Le mécanisme d'auto-attention reliant tous les éléments en parallèle",
+        "La compression des images en noir et blanc",
+        "La suppression complète des jeux de données d'entraînement"
+      ],
+      "answerIndex": 1,
+      "explanation": "L'auto-attention permet au Transformer de calculer directement les dépendances entre tous les mots d'une séquence en parallèle, sans lecture strictement séquentielle."
+    }
+  },
+  {
+    "id": "alphafold-proteines-2021",
+    "title": "AlphaFold et la carte ouverte du vivant",
+    "year": 2021,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "Dévoilé avec une base publique en 2021, AlphaFold2 a résolu un défi cinquantenaire de biologie en ouvrant la forme 3D de plus de 200 millions de protéines dès 2022.",
+    "story": "Pendant cinquante ans, déterminer la forme tridimensionnelle d'une protéine à partir de sa séquence d'acides aminés demandait des mois ou des années d'expériences en laboratoire. En 2021, les chercheurs de DeepMind publient le code ouvert d'AlphaFold2 et s'associent à l'Institut européen de bioinformatique (EMBL-EBI) pour créer l'AlphaFold Protein Structure Database. En s'appuyant sur des architectures d'apprentissage profond inspirées des réseaux d'attention, la base dépasse dès 2022 les 200 millions de structures 3D prédites, couvrant presque tout le catalogue du vivant. Mise gratuitement à la disposition des biologistes, cette carte mondiale accélère la compréhension des maladies rares, la lutte contre la résistance aux antibiotiques et l'étude d'enzymes capables de dégrader certains plastiques. En 2024, le prix Nobel de chimie distingue Demis Hassabis et John Jumper pour AlphaFold, aux côtés de David Baker pour la conception de protéines.",
+    "easyRead": "Les protéines sont de minuscules briques essentielles dans notre corps. Pour comprendre comment elles fonctionnent, il faut connaître leur forme en trois dimensions. Avant, cela prenait des années en laboratoire. En 2021, une intelligence artificielle appelée AlphaFold a trouvé la forme de millions de protéines. Les résultats ont été mis en ligne gratuitement pour aider les chercheurs en médecine et en écologie.",
+    "impact": "En ouvrant librement les structures de millions de protéines, AlphaFold a offert aux scientifiques du monde entier un accélérateur inédit pour la santé publique et la recherche fondamentale.",
+    "people": ["Demis Hassabis", "John Jumper", "Google DeepMind", "EMBL-EBI"],
+    "tags": ["biologie", "proteines", "science-ouverte", "nobel"],
+    "sources": [
+      {
+        "label": "Prix Nobel de chimie 2024 — Résumé officiel",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+      },
+      {
+        "label": "AlphaFold Protein Structure Database (EMBL-EBI)",
+        "url": "https://alphafold.ebi.ac.uk/"
+      }
+    ],
+    "image": {
+      "alt": "Rubans célestes repliés en trois dimensions formant une protéine scintillante sur fond étoilé.",
+      "motif": "constellation-alphafold"
+    },
+    "quiz": {
+      "question": "Qu'a permis la collaboration entre DeepMind et l'EMBL-EBI avec l'AlphaFold Protein Structure Database ?",
+      "choices": [
+        "Brevetage privé de toutes les protéines humaines",
+        "Remplacement complet des hôpitaux par des logiciels",
+        "Fabrication directe de vaccins à domicile sur imprimante",
+        "Mise à disposition gratuite des prédictions 3D de plus de 200 millions de protéines"
+      ],
+      "answerIndex": 3,
+      "explanation": "La base ouverte hébergée par l'EMBL-EBI donne un accès libre et gratuit aux structures 3D prédites de plus de 200 millions de protéines pour la recherche mondiale."
+    }
+  },
+  {
+    "id": "traducteur-langues-rares-2032",
+    "title": "Babel Ouverte : préserver 400 langues vivantes",
+    "year": 2032,
+    "era": "future",
+    "roomId": "numerique-ia",
+    "summary": "Souvenir du futur (2032) : un modèle linguistique frugal et souverain, co-entraîné avec 400 communautés locutrices pour documenter et transmettre leurs langues sans capter leurs données.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), les grandes plateformes avaient longtemps négligé les langues parlées par quelques milliers de personnes, faute de rentabilité. En 2032, le Collectif Babel Ouverte et le Réseau des Maisons des Langues renversent cette logique avec un modèle linguistique minuscule, capable de tourner hors ligne sur une tablette scolaire alimentée au solaire. Conçu avec des architectures frugales à apprentissage fédéré, l'outil apprend à partir de contes, de chants et de conversations enregistrés sur place. Chaque village ou assemblée de locuteurs conserve la pleine propriété de ses enregistrements sur des serveurs locaux : aucune donnée brute ne quitte le territoire sans accord collectif. Plus de 400 langues menacées disposent désormais de dictionnaires vocaux bilingues et d'ateliers de transmission intergénérationnelle, faisant de l'IA une alliée attentive de la diversité culturelle.",
+    "easyRead": "Ceci est une histoire optimiste imaginée pour le futur. En 2032, un collectif crée un petit outil de traduction qui fonctionne sans Internet. Il aide à sauvegarder 400 langues rares dans le monde. Les habitants enregistrent leurs histoires et gardent le contrôle total de leurs voix. Les enfants peuvent ainsi apprendre et parler la langue de leurs grands-parents.",
+    "impact": "En prouvant qu'une intelligence artificielle sobre peut renforcer la souveraineté culturelle plutôt que d'uniformiser les récits, ce projet protège un patrimoine humain irremplaçable.",
+    "people": [
+      "Collectif Babel Ouverte",
+      "Réseau des Maisons des Langues",
+      "Coopérative LinguaCommune"
+    ],
+    "tags": ["langues-menacees", "ia-frugale", "souverainete-donnees", "communs-numeriques"],
+    "sources": [],
+    "image": {
+      "alt": "Spirale d'étoiles et d'ondes sonores reliant des syllabes lumineuses dans un ciel nocturne apaisé.",
+      "motif": "constellation-babel"
+    },
+    "quiz": {
+      "question": "Comment le Collectif Babel Ouverte protège-t-il les données des communautés locutrices dans ce souvenir de 2032 ?",
+      "choices": [
+        "En vendant les enregistrements à des régies publicitaires",
+        "En gardant les données sur des serveurs locaux grâce à l'apprentissage fédéré hors ligne",
+        "En supprimant les langues orales au profit d'une langue unique",
+        "En exigeant une connexion satellite payante permanente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Grâce à un modèle frugal et à l'apprentissage fédéré local, les communautés co-entraînent l'outil tout en conservant la maîtrise complète de leurs archives vocales."
+    }
+  },
+  {
+    "id": "archivage-adn-bibliotheque-2044",
+    "title": "Capsules d'ADN : la bibliothèque millénaire",
+    "year": 2044,
+    "era": "future",
+    "roomId": "numerique-ia",
+    "summary": "Souvenir du futur (2044) : une capsule de polymères biosourcés inspirés de l'ADN conserve l'ensemble du savoir libre mondial dans le volume d'une boîte à chaussures, sans électricité pendant mille ans.",
+    "story": "Dans ce souvenir du futur (fiction optimiste), les centres de données du début du siècle consommaient des océans d'électricité simplement pour maintenir nos archives accessibles et remplacer des disques vieillissants tous les cinq ans. En 2044, la Fondation Mémoire Vive 2044 et le Consortium BioArchive Europe inaugurent la première bibliothèque passive à haute densité. En traduisant les zéros et les uns en séquences de polymères biosourcés inspirés de l'ADN, puis en les encapsulant dans une silice minérale étanche, l'équipe parvient à condenser encyclopédies libres, logiciels publics, partitions et traités scientifiques dans le volume d'une boîte à chaussures. Posées dans des bibliothèques municipales à température ambiante, ces capsules ne requièrent ni climatisation ni courant électrique pour traverser un millénaire, tout en intégrant un décodeur optique libre pour être relues même après la disparition de nos formats actuels.",
+    "easyRead": "Ceci est une histoire optimiste imaginée pour le futur. En 2044, une fondation invente de petites capsules inspirées de l'ADN naturel. Une seule boîte grande comme une boîte à chaussures contient tout le savoir libre du monde. Elle n'a besoin ni d'électricité ni de climatisation. Elle peut garder nos livres, nos musiques et nos sciences en sécurité pendant mille ans.",
+    "impact": "En découplant la conservation de la mémoire collective de la dépense énergétique continue, l'archivage bio-inspiré offre à l'humanité une transmission durable et résiliente.",
+    "people": [
+      "Fondation Mémoire Vive 2044",
+      "Consortium BioArchive Europe",
+      "Atelier des Communs Durables"
+    ],
+    "tags": ["archivage-adn", "sobriete-energetique", "patrimoine-libre", "biopolymere"],
+    "sources": [],
+    "image": {
+      "alt": "Double hélice lumineuse en suspension dans une capsule translucide, tissée de points d'archives stellaires.",
+      "motif": "constellation-adn"
+    },
+    "quiz": {
+      "question": "Quel avantage majeur offrent les capsules de polymères inspirés de l'ADN imaginées pour 2044 ?",
+      "choices": [
+        "Elles nécessitent un refroidissement cryogénique permanent",
+        "Elles effacent automatiquement les textes tous les dix ans",
+        "Elles ne peuvent contenir que des images en basse résolution",
+        "Elles conservent une masse immense de savoir libre sans électricité pendant un millénaire"
+      ],
+      "answerIndex": 3,
+      "explanation": "L'encodage sur polymères bio-inspirés encapsulés permet un stockage passif extrêmement dense, sans consommation électrique pour la conservation à long terme."
+    }
+  },
+  {
+    "id": "wikidata-graphe-libre-2012",
+    "title": "Wikidata, la mémoire structurée du savoir libre",
+    "year": 2012,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "Lancée en octobre 2012, Wikidata rassemble des millions de faits sourcés dans un graphe libre et multilingue, partagé entre Wikipédia, les musées et la recherche ouverte.",
+    "story": "En octobre 2012, Wikimedia Allemagne et la Fondation Wikimedia ouvrent Wikidata, une base de connaissances libre conçue pour relier les savoirs humains par des données structurées. Jusqu'alors, chaque version linguistique de Wikipédia devait mettre à jour manuellement les mêmes chiffres, dates ou coordonnées géographiques. Wikidata change d'échelle en stockant chaque fait sous forme d'élément unique relié à des sources vérifiables et lisible par les humains comme par les machines. Rapidement, des bénévoles, des bibliothèques nationales, des musées et des laboratoires scientifiques y publient des millions d'informations en accès libre. Cette infrastructure citoyenne alimente aujourd'hui des centaines de projets encyclopédiques et facilite le travail de recherche ouverte dans toutes les langues.",
+    "easyRead": "En 2012, une nouvelle bibliothèque numérique gratuite voit le jour sur Internet. Elle s'appelle Wikidata. Des bénévoles y rangent des faits vérifiés, comme des dates ou des lieux. Les informations peuvent être traduites dans des centaines de langues. Ainsi, Wikipédia reste juste partout dans le monde. Les musées et les scientifiques peuvent aussi utiliser ces données librement. C'est un bien commun qui aide chacun à mieux comprendre le monde.",
+    "impact": "Wikidata a transformé le Web en offrant une mémoire collective ouverte, fiable et multilingue, réutilisable sans barrière financière par l'éducation, la culture et les outils numériques transparents.",
+    "people": [
+      "Wikimedia Deutschland",
+      "Fondation Wikimedia",
+      "Denny Vrandečić",
+      "Markus Krötzsch"
+    ],
+    "tags": ["communs-numeriques", "donnees-ouvertes", "science-ouverte", "savoir-libre"],
+    "sources": [
+      {
+        "label": "Wikidata : Introduction officielle",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Introduction"
+      },
+      {
+        "label": "Wikipédia — Wikidata",
+        "url": "https://fr.wikipedia.org/wiki/Wikidata"
+      }
+    ],
+    "image": {
+      "alt": "Constellation de nœuds lumineux reliés par des lignes fines représentant un graphe multilingue de connaissances ouvertes.",
+      "motif": "constellation-wikidata"
+    },
+    "quiz": {
+      "question": "Quel problème majeur Wikidata a-t-elle résolu pour Wikipédia dès 2012 ?",
+      "choices": [
+        "Partager et mettre à jour des faits sourcés dans toutes les langues",
+        "Remplacer tous les articles textuels par des vidéos",
+        "Limiter l'accès aux données aux universités payantes",
+        "Supprimer les références bibliographiques des encyclopédies"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wikidata centralise les données structurées et sourcées pour qu'elles soient réutilisées automatiquement dans toutes les éditions linguistiques de Wikipédia et par la recherche ouverte."
+    }
+  },
+  {
+    "id": "lets-encrypt-https-2015",
+    "title": "Let's Encrypt, le chiffrement pour tout le Web",
+    "year": 2015,
+    "era": "archive",
+    "roomId": "numerique-ia",
+    "summary": "Lancé en bêta publique fin 2015 par l'ISRG, Let's Encrypt a rendu les certificats HTTPS gratuits et automatisés, généralisant la sécurité des échanges sur le Web mondial.",
+    "story": "Avant 2015, sécuriser un site web avec le protocole HTTPS coûtait cher et demandait des démarches techniques longues. Beaucoup de petits sites, d'associations ou de blogs restaient donc vulnérables aux écoutes et aux modifications sur les réseaux publics. En décembre 2015, l'organisation à but non lucratif Internet Security Research Group lance la bêta publique de Let's Encrypt. Ce service propose des certificats de chiffrement entièrement gratuits, ouverts et renouvelés automatiquement par logiciel en quelques secondes. Soutenue par des acteurs comme l'Electronic Frontier Foundation et Mozilla, l'initiative transforme radicalement l'écosystème numérique. En quelques années, la grande majorité des pages consultées dans le monde passe au chiffrement par défaut, protégeant concrètement la vie privée de milliards d'internautes.",
+    "easyRead": "Autrefois, protéger un site web coûtait cher et prenait beaucoup de temps. En 2015, une organisation à but non lucratif crée Let's Encrypt. Ce service offre gratuitement des clés de sécurité numériques appelées certificats. Un programme les installe et les renouvelle tout seul. Grâce à cela, presque tous les sites deviennent chiffrés et plus sûrs. Le petit cadenas dans le navigateur protège les messages des visiteurs. Aujourd'hui, chacun navigue sur Internet avec beaucoup plus de confiance.",
+    "impact": "En faisant du chiffrement un bien public gratuit et automatisé, Let's Encrypt a élevé le niveau de sécurité et de confidentialité de l'ensemble du Web.",
+    "people": [
+      "Internet Security Research Group (ISRG)",
+      "Electronic Frontier Foundation",
+      "Mozilla",
+      "Josh Aas",
+      "Eric Rescorla"
+    ],
+    "tags": ["securite", "vie-privee", "communs-numeriques", "standards-ouverts"],
+    "sources": [
+      {
+        "label": "Let's Encrypt — À propos",
+        "url": "https://letsencrypt.org/about/"
+      },
+      {
+        "label": "EFF — Let's Encrypt Enters Public Beta (2015)",
+        "url": "https://www.eff.org/deeplinks/2015/12/lets-encrypt-enters-public-beta"
+      }
+    ],
+    "image": {
+      "alt": "Constellation géométrique dessinant un cadenas lumineux ouvert sur des lignes de connexion sécurisées.",
+      "motif": "constellation-https"
+    },
+    "quiz": {
+      "question": "Comment Let's Encrypt a-t-il permis la généralisation du chiffrement HTTPS à partir de 2015 ?",
+      "choices": [
+        "En vendant des abonnements obligatoires aux navigateurs",
+        "En délivrant des certificats gratuits et renouvelés automatiquement",
+        "En supprimant tous les mots de passe sur Internet",
+        "En réservant la sécurité aux grands sites commerciaux"
+      ],
+      "answerIndex": 1,
+      "explanation": "Grâce à des certificats gratuits, ouverts et gérés automatiquement, tout site web a pu activer le chiffrement HTTPS sans coût ni complexité."
+    }
+  },
+  {
+    "id": "ordinateur-modulaire-durable-2035",
+    "title": "Le standard des ordinateurs scolaires modulaires",
+    "year": 2035,
+    "era": "future",
+    "roomId": "numerique-ia",
+    "summary": "Souvenir du futur : en 2035, la Coopérative Silicium Durable déploie un standard européen d'ordinateurs scolaires sans colle ni vis propriétaire, réparables quinze ans dans des ateliers locaux.",
+    "story": "Dans ce souvenir du futur issu d'une fiction optimiste, l'Europe adopte en 2035 un standard matériel ouvert pour équiper ses écoles, bibliothèques et tiers-lieux. Porté par la Coopérative Silicium Durable, cet ordinateur modulaire rompt avec l'obsolescence programmée : aucun composant n'est soudé ni collé, et toutes les fixations utilisent un outillage universel. Chaque élève peut ouvrir le boîtier en classe pour remplacer une batterie fatiguée, changer une carte mémoire ou mettre à niveau le processeur sur une carte mère normalisée. Des ateliers de quartier réparent, nettoient et reconditionnent les pièces défectueuses plutôt que de jeter des machines entières. Conçus pour fonctionner au moins quinze ans avec des systèmes libres sobres en énergie, ces équipements divisent par quatre l'empreinte minière du numérique éducatif.",
+    "easyRead": "Imaginons le futur en 2035 dans nos écoles. Une coopérative fabrique des ordinateurs solides et faciles à réparer. Ces machines ne contiennent ni colle ni vis secrètes. Quand une pièce tombe en panne, on la change en quelques minutes. Des ateliers du quartier réparent aussi les pièces abîmées. Les élèves apprennent même à entretenir leur ordinateur en classe. Grâce à ce système, un ordinateur dure au moins quinze ans. Cela évite beaucoup de déchets et protège les ressources de la planète.",
+    "impact": "Cette vision montre qu'un numérique éducatif sobre, standardisé et réparable localement peut réduire fortement les déchets électroniques tout en transmettant l'autonomie technique.",
+    "people": ["Coopérative Silicium Durable", "Réseau Européen des Ateliers Répar'Écoles"],
+    "tags": ["sobriete", "materiel-libre", "reparabilite", "education", "futur"],
+    "sources": [],
+    "image": {
+      "alt": "Constellation de modules rectangulaires imbriqués comme les composants détachables d'un ordinateur portable ouvert.",
+      "motif": "constellation-modulaire"
+    },
+    "quiz": {
+      "question": "Quelle règle de conception caractérise l'ordinateur scolaire modulaire imaginé pour 2035 ?",
+      "choices": [
+        "Un boîtier scellé remplaçable tous les deux ans",
+        "L'usage exclusif de pièces jetables importées à la demande",
+        "La suppression complète des écrans dans les ateliers locaux",
+        "Aucune colle ni vis propriétaire, pour être réparable quinze ans"
+      ],
+      "answerIndex": 3,
+      "explanation": "En bannissant la colle, la soudure inutile et les vis propriétaires, chaque module reste remplaçable dans des ateliers locaux pendant au moins quinze ans."
+    }
+  },
+  {
+    "id": "nvda-lecteur-ecran-2006",
+    "title": "NVDA : la lecture d'écran libérée",
+    "year": 2006,
+    "era": "archive",
+    "roomId": "societe-inclusion",
+    "summary": "En 2006, Michael Curran et James Teh lancent NVDA, un lecteur d'écran gratuit et libre pour Windows, ouvrant l'accès à l'informatique à des millions de personnes aveugles ou malvoyantes.",
+    "story": "Au début des années 2000, lire un écran d'ordinateur sans voir exigeait des logiciels propriétaires hors de prix, souvent plus chers que l'ordinateur lui-même. En 2006, deux jeunes développeurs australiens aveugles, Michael Curran et James Teh, décident de changer cette injustice. Ils écrivent NVDA (NonVisual Desktop Access), un lecteur d'écran entièrement gratuit et publié sous licence libre. Le programme transforme les menus, les pages web et les documents en parole synthétique ou en affichage braille. Porté par l'organisation à but non lucratif NV Access et par une communauté mondiale de bénévoles, NVDA est traduit dans plus de cinquante langues. Il fonctionne même depuis une simple clé USB, permettant à une étudiante à Nairobi, un employé à Lyon ou un retraité à Lima d'utiliser n'importe quel poste Windows en autonomie.",
+    "easyRead": "En 2006, deux amis aveugles ont créé un logiciel gratuit appelé NVDA. Avant cela, les logiciels pour lire un écran coûtaient très cher. Beaucoup de personnes ne pouvaient pas les acheter. NVDA lit à voix haute ce qui est écrit sur l'ordinateur. Il fonctionne aussi avec un afficheur en braille. Aujourd'hui, des bénévoles du monde entier améliorent NVDA. Grâce à eux, des millions de personnes peuvent étudier, travailler et naviguer sur Internet librement.",
+    "impact": "NVDA a brisé la double barrière du handicap et du coût financier en faisant de l'accessibilité numérique un bien commun mondial. Il a inspiré des générations de développeurs à concevoir des interfaces pensées pour le clavier et la synthèse vocale.",
+    "people": ["Michael Curran", "James Teh", "NV Access"],
+    "tags": ["accessibilite", "logiciel-libre", "lecteur-ecran", "autonomie"],
+    "sources": [
+      {
+        "label": "NV Access — À propos de NVDA",
+        "url": "https://www.nvaccess.org/about-nv-access/"
+      },
+      {
+        "label": "Wikipédia — NonVisual Desktop Access",
+        "url": "https://fr.wikipedia.org/wiki/NonVisual_Desktop_Access"
+      }
+    ],
+    "image": {
+      "alt": "Une fleur numérique stylisée aux pétales faits d'ondes sonores et de points braille s'ouvrant autour d'un écran lumineux.",
+      "motif": "bloom-nvda"
+    },
+    "quiz": {
+      "question": "Quel obstacle majeur le lecteur d'écran NVDA a-t-il levé dès sa création en 2006 ?",
+      "choices": [
+        "L'absence totale de claviers adaptés à Windows",
+        "L'interdiction d'utiliser des clés USB à l'école",
+        "Le prix très élevé des lecteurs d'écran propriétaires",
+        "Le manque de connexion fibre optique dans les bureaux"
+      ],
+      "answerIndex": 2,
+      "explanation": "Avant NVDA, les lecteurs d'écran coûtaient souvent plus cher qu'un ordinateur. En étant gratuit et libre, NVDA a démocratisé l'accès au numérique."
+    }
+  },
+  {
+    "id": "openstreetmap-humanitaire-2010",
+    "title": "Cartographier l'urgence en 48 heures",
+    "year": 2010,
+    "era": "archive",
+    "roomId": "societe-inclusion",
+    "summary": "En janvier 2010, après le séisme d'Haïti, des centaines de bénévoles d'OpenStreetMap cartographient Port-au-Prince en 48 heures à partir d'images satellites pour guider les secours.",
+    "story": "Le 12 janvier 2010, un violent séisme frappe Haïti et détruit une grande partie de Port-au-Prince. Sur place, les équipes de secours manquent de cartes fiables : les rues sont coupées, les bâtiments effondrés et les camps de fortune apparaissent d'heure en heure. En moins de deux jours, des centaines de volontaires à travers le monde se connectent à la plateforme collaborative OpenStreetMap. À partir d'images satellites récemment libérées, ils tracent méticuleusement les routes praticables, les hôpitaux de campagne et les zones sinistrées. Cette carte libre, mise à jour en continu, est immédiatement adoptée par les ONG et les Nations unies sur leurs GPS de terrain. De cet élan de solidarité naît l'équipe humanitaire d'OpenStreetMap (HOT), qui prouve qu'une communauté citoyenne ouverte peut sauver des vies à distance.",
+    "easyRead": "En 2010, un grand tremblement de terre a détruit des villes en Haïti. Les sauveteurs avaient besoin de cartes à jour pour trouver les personnes blessées. Partout dans le monde, des volontaires ont regardé des photos prises depuis l'espace. En deux jours, ils ont dessiné les routes et les abris sur une carte gratuite appelée OpenStreetMap. Les secours ont utilisé cette carte sur le terrain. Depuis ce jour, des bénévoles aident ainsi après chaque grande catastrophe.",
+    "impact": "Cette mobilisation a fondé la cartographie humanitaire participative et montré la puissance vitale des données géographiques ouvertes. Elle permet aujourd'hui d'anticiper et de coordonner l'aide d'urgence dans des régions longtemps ignorées par les cartes commerciales.",
+    "people": ["Humanitarian OpenStreetMap Team (HOT)", "Communauté OpenStreetMap"],
+    "tags": ["cartographie", "humanitaire", "donnees-ouvertes", "solidarite"],
+    "sources": [
+      {
+        "label": "Humanitarian OpenStreetMap Team — Nos actions",
+        "url": "https://www.hotosm.org/what-we-do"
+      },
+      {
+        "label": "OpenStreetMap — À propos du projet",
+        "url": "https://www.openstreetmap.org/about"
+      }
+    ],
+    "image": {
+      "alt": "Des pétales formant une rosace cartographique où des lignes de rues lumineuses convergent vers des points d'entraide.",
+      "motif": "bloom-osm"
+    },
+    "quiz": {
+      "question": "Comment les volontaires d'OpenStreetMap ont-ils créé les cartes d'urgence d'Haïti en 2010 ?",
+      "choices": [
+        "En traçant routes et camps à distance grâce à des images satellites",
+        "En attendant six mois la publication d'un atlas papier officiel",
+        "En demandant aux habitants de dessiner leur quartier à la main",
+        "En réservant la carte aux seuls réseaux sociaux privés"
+      ],
+      "answerIndex": 0,
+      "explanation": "Grâce à des images satellites rendues publiques après le séisme, les bénévoles ont pu cartographier les axes et abris en 48 heures pour les secours."
+    }
+  },
+  {
+    "id": "atkinson-hyperlegible-2019",
+    "title": "Atkinson Hyperlegible : dessiner pour être lu",
+    "year": 2019,
+    "era": "archive",
+    "roomId": "societe-inclusion",
+    "summary": "Créée en 2019 par le Braille Institute, la police libre Atkinson Hyperlegible distingue chaque lettre avec précision pour faciliter la lecture des personnes malvoyantes — et habille ce musée.",
+    "story": "Dans la plupart des polices d'écriture modernes, la symétrie est reine : un « I » majuscule ressemble à un « l » minuscule ou au chiffre « 1 », tandis qu'un « B » et un « 8 » se confondent dès que la vue baisse. En 2019, le Braille Institute of America s'associe au studio Applied Design Works pour créer une typographie pensée d'abord pour les personnes malvoyantes. Baptisée en hommage au fondateur J. Robert Atkinson, la police Atkinson Hyperlegible exagère subtilement les traits distinctifs : empattements asymétriques, barre du zéro oblique, ouvertures larges sur le « c » et le « e ». Distribuée gratuitement sous licence ouverte, elle améliore le confort de lecture de toutes et tous, y compris dans les salles du musée Mnémosyne qui l'a adoptée pour chacun de ses cartels.",
+    "easyRead": "Beaucoup de polices d'écriture ont des lettres qui se ressemblent trop. Par exemple, le chiffre 1 et la lettre l sont parfois identiques. C'est difficile à lire quand on voit mal. En 2019, le Braille Institute a créé une nouvelle police appelée Atkinson Hyperlegible. Chaque lettre et chaque chiffre ont une forme bien différente. Cette écriture est gratuite pour tout le monde. Notre musée Mnémosyne l'utilise aussi pour que vous puissiez lire facilement.",
+    "impact": "Atkinson Hyperlegible a prouvé que le design typographique inclusif bénéficie à l'ensemble de la société sans sacrifier l'élégance. Elle est devenue une référence pour la signalétique publique, l'édition et les interfaces web accessibles.",
+    "people": ["Braille Institute of America", "Applied Design Works"],
+    "tags": ["typographie", "malvoyance", "design-inclusif", "lisibilite"],
+    "sources": [
+      {
+        "label": "Braille Institute — Atkinson Hyperlegible Font",
+        "url": "https://www.brailleinstitute.org/freefont/"
+      }
+    ],
+    "image": {
+      "alt": "Des lettres distinctes et généreuses éclosant en corolle typographique pour symboliser une lecture apaisée.",
+      "motif": "bloom-atkinson"
+    },
+    "quiz": {
+      "question": "Quelle est la particularité principale de la police Atkinson Hyperlegible ?",
+      "choices": [
+        "Elle écrit tous les mots uniquement en lettres capitales rouges",
+        "Elle remplace chaque voyelle par un symbole mathématique",
+        "Elle est réservée aux livres imprimés sur papier glacé",
+        "Elle accentue les différences entre lettres et chiffres proches pour éviter les confusions"
+      ],
+      "answerIndex": 3,
+      "explanation": "Conçue avec des spécialistes de la basse vision, elle donne à chaque caractère des repères visuels uniques afin d'éviter de confondre I, l et 1 ou O et 0."
+    }
+  },
+  {
+    "id": "lunettes-sous-titres-signes-2031",
+    "title": "Les lunettes ClairRegard à traduction signée",
+    "year": 2031,
+    "era": "future",
+    "roomId": "societe-inclusion",
+    "summary": "Souvenir du futur (2031) : des lunettes légères et libres affichent en temps réel des sous-titres discrets et traduisent les langues des signes locales hors ligne, pour une conversation fluide.",
+    "story": "Dans ce souvenir du futur issu d'une fiction optimiste, les conversations entre personnes sourdes, malentendantes et entendantes ne demandent plus d'écran interposé ni de connexion Internet. En 2031, la Coopérative ClairRegard publie les plans matériels et les modèles d'intelligence embarquée de lunettes pesant à peine trente-deux grammes. Grâce à une puce basse consommation logée dans la branche, l'appareil projette sur le verre des sous-titres doux, ajustables en contraste et en taille, tout en reconnaissant les nuances faciales et gestuelles de trente-huit langues des signes régionales. Aucune donnée vocale ou vidéo ne quitte la monture : tout est traité localement et effacé à l'instant même où la phrase s'achève. Adoptées dans les écoles, les hôpitaux et les cafés de quartier, ces lunettes transforment la réciprocité en réflexe quotidien.",
+    "easyRead": "Voici un souvenir du futur imaginé pour 2031. Des coopératives fabriquent des lunettes très légères pour mieux se comprendre. Quand quelqu'un parle, des mots clairs apparaissent doucement devant les yeux. Les lunettes reconnaissent aussi les langues des signes et aident chacun à répondre. Tout fonctionne sans Internet pour protéger la vie privée. Ces lunettes rendent les discussions simples entre personnes sourdes et personnes entendantes.",
+    "impact": "En rendant la communication bidirectionnelle immédiate et respectueuse de la vie privée, cet outil lève l'isolement dans les lieux publics comme au travail. Il valorise la richesse des langues des signes régionales plutôt que de les uniformiser.",
+    "people": ["Coopérative ClairRegard", "Atelier Signes Libres"],
+    "tags": ["langue-des-signes", "sous-titres", "materiel-libre", "vie-privee"],
+    "sources": [],
+    "image": {
+      "alt": "Une monture de lunettes stylisée entourée de pétales évoquant des mains signantes et des lignes de sous-titres lumineuses.",
+      "motif": "bloom-signes"
+    },
+    "quiz": {
+      "question": "Comment les lunettes fictives ClairRegard de 2031 protègent-elles l'intimité des conversations ?",
+      "choices": [
+        "Elles traitent la parole et les signes localement hors ligne sans rien enregistrer",
+        "Elles envoient tous les échanges vers un serveur public centralisé",
+        "Elles coupent automatiquement les sous-titres après cinq secondes",
+        "Elles obligent à parler uniquement dans une langue artificielle"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dans ce souvenir du futur, le traitement embarqué hors ligne garantit qu'aucune voix ni image n'est envoyée sur le réseau."
+    }
+  },
+  {
+    "id": "assemblee-citoyenne-climat-2038",
+    "title": "Le protocole Agora FALC des budgets partagés",
+    "year": 2038,
+    "era": "future",
+    "roomId": "societe-inclusion",
+    "summary": "Souvenir du futur (2038) : le Réseau des Communes Délibératives déploie un protocole ouvert multilingue et en FALC pour permettre à des habitants tirés au sort de décider des budgets climat locaux.",
+    "story": "Ce souvenir du futur relève d'une fiction optimiste ancrée dans la démocratie locale. En 2038, trop de décisions d'adaptation climatique restaient verrouillées par un jargon technique incompréhensible. Pour y remédier, le Réseau des Communes Délibératives lance le protocole libre Agora FALC. Chaque année, des habitantes et habitants tirés au sort reçoivent les dossiers budgétaires de leur ville traduits automatiquement dans les langues parlées du territoire, accompagnés d'une version en Facile À Lire et à Comprendre et d'indicateurs sonores ou tactiles. Lors des assemblées de quartier, des ateliers en format court et sans limite de temps permettent à chacun — étudiant, ouvrière, personne âgée ou citoyenne allophone — d'amender les projets d'îlots de fraîcheur, de transports gratuits ou d'isolation solidaire avant un vote commun.",
+    "easyRead": "Voici un souvenir du futur imaginé pour 2038. Des habitants tirés au sort se réunissent dans leur ville. Ensemble, ils décident des projets locaux pour le climat. Avant, les dossiers étaient trop compliqués à lire. Avec le protocole Agora, tout est écrit en mots simples et en plusieurs langues. Chacun prend le temps de comprendre et de donner son avis.",
+    "impact": "En plaçant la clarté linguistique et l'accessibilité cognitive au cœur de la délibération publique, ce protocole transforme l'adaptation écologique en projet partagé. Il redonne confiance dans les institutions locales et combat l'exclusion civique.",
+    "people": ["Réseau des Communes Délibératives", "Collectif Voix Claires"],
+    "tags": ["democratie", "falc", "adaptation-climat", "inclusion-civique"],
+    "sources": [],
+    "image": {
+      "alt": "Un cercle de silhouettes diverses formant une fleur ouverte autour d'une table de délibération lumineuse et accessible.",
+      "motif": "bloom-assemblee"
+    },
+    "quiz": {
+      "question": "Quel est le rôle central du protocole fictif Agora FALC imaginé pour 2038 ?",
+      "choices": [
+        "Remplacer les assemblées de quartier par un vote réservé aux experts financiers",
+        "Rendre les dossiers budgétaires compréhensibles et multilingues pour tous les habitants tirés au sort",
+        "Supprimer la traduction des documents municipaux pour économiser du papier",
+        "Limiter les débats citoyens à dix minutes chronométrées par projet"
+      ],
+      "answerIndex": 1,
+      "explanation": "Le protocole Agora FALC combine traduction multilingue, écriture en Facile À Lire et à Comprendre et temps d'échange inclusif afin que chaque personne puisse co-décider."
+    }
+  },
+  {
+    "id": "convention-onu-handicap-2006",
+    "title": "La Convention de l'ONU sur les droits des personnes handicapées",
+    "year": 2006,
+    "era": "archive",
+    "roomId": "societe-inclusion",
+    "summary": "Adoptée en 2006 à l'ONU sous la devise « Rien sur nous sans nous », cette convention reconnaît l'accessibilité, la dignité et l'autonomie des personnes handicapées comme des droits humains fondamentaux.",
+    "story": "Le 13 décembre 2006, l'Assemblée générale des Nations unies adopte à New York la Convention relative aux droits des personnes handicapées (CDPH). Pour la première fois, un traité international du XXIe siècle ne considère plus le handicap comme une simple question médicale ou de charité, mais comme un enjeu plein et entier de droits humains. Sa force vient de sa rédaction : des organisations de personnes handicapées du monde entier ont participé aux négociations, portées par une exigence claire, « Rien sur nous sans nous ». Le texte consacre l'accessibilité des lieux, des transports, de l'information et des services numériques comme condition d'une vie autonome. Entrée en vigueur en 2008, la convention a inspiré des réformes concrètes dans plus de 180 États et territoires, transformant peu à peu la manière dont nos sociétés conçoivent la ville, l'école et la citoyenneté.",
+    "easyRead": "En 2006, les Nations unies votent un grand texte international pour les droits humains. Ce texte protège les personnes en situation de handicap dans le monde entier. Des personnes handicapées ont aidé à écrire ces règles. Leur devise était simple : rien sur nous sans nous. Le texte dit que chacun a le droit de vivre de façon autonome. Les bus, les écoles et les sites Internet doivent être accessibles à tous. Aujourd'hui, la majorité des pays suivent ce texte important. Il aide la société à devenir plus juste pour tout le monde.",
+    "impact": "En plaçant la société face à ses obstacles plutôt que les individus face à leurs différences, ce traité a fait de l'accessibilité universelle une norme juridique mondiale.",
+    "people": ["Assemblée générale des Nations unies", "International Disability Alliance"],
+    "tags": ["droits-humains", "accessibilite", "onu", "inclusion"],
+    "sources": [
+      {
+        "label": "Nations unies — Convention relative aux droits des personnes handicapées",
+        "url": "https://social.desa.un.org/issues/disability/crpd/convention-on-the-rights-of-persons-with-disabilities-crpd"
+      },
+      {
+        "label": "Haut-Commissariat aux droits de l'homme — Convention CDPH",
+        "url": "https://www.ohchr.org/fr/instruments-mechanisms/instruments/convention-rights-persons-disabilities"
+      }
+    ],
+    "image": {
+      "alt": "Une foule diverse de personnes reliées par des rubans lumineux formant un cercle autour d'une rampe ouverte.",
+      "motif": "bloom-cdph"
+    },
+    "quiz": {
+      "question": "Quelle devise a guidé les organisations de personnes handicapées lors de la rédaction de la Convention de 2006 ?",
+      "choices": [
+        "Tous pour un, un pour tous",
+        "Accessibilité d'abord",
+        "Rien sur nous sans nous",
+        "L'union fait la force"
+      ],
+      "answerIndex": 2,
+      "explanation": "Les mouvements de personnes handicapées ont imposé le principe « Rien sur nous sans nous » afin de co-construire directement le traité."
+    }
+  },
+  {
+    "id": "be-my-eyes-entraide-2015",
+    "title": "Be My Eyes, prêter ses yeux le temps d'un appel",
+    "year": 2015,
+    "era": "archive",
+    "roomId": "societe-inclusion",
+    "summary": "Lancée en 2015 par Hans Jørgen Wiberg, l'application gratuite Be My Eyes relie en vidéo instantanée des personnes aveugles ou malvoyantes à des millions de volontaires dans plus de 180 langues.",
+    "story": "En janvier 2015, l'artisan danois malvoyant Hans Jørgen Wiberg lance Be My Eyes avec une idée d'une simplicité lumineuse : utiliser la caméra d'un smartphone pour créer un pont d'entraide immédiat. Lorsqu'une personne aveugle ou malvoyante souhaite vérifier une date de péremption, lire un thermostat ou retrouver un objet tombé au sol, elle appuie sur un bouton. Une courte liaison vidéo s'ouvre alors avec le premier volontaire disponible dans sa langue. L'appel dure souvent moins de deux minutes, sans inscription compliquée ni contrepartie financière. Dès les premières semaines, le nombre de bénévoles dépasse largement les attentes, révélant un immense désir de solidarité concrète à distance. Aujourd'hui présente dans plus de 180 langues, la plateforme prouve que le numérique peut tisser des gestes attentionnés et discrets au cœur du quotidien.",
+    "easyRead": "En 2015, Hans Jørgen Wiberg crée une application gratuite appelée Be My Eyes. Il est malvoyant et vient du Danemark. Son idée aide les personnes aveugles ou malvoyantes dans la vie de tous les jours. La personne filme un objet avec son téléphone. Un volontaire répond vite en appel vidéo. Il lit une étiquette ou décrit ce qui est devant la caméra. L'aide est gratuite et fonctionne dans plus de cent quatre-vingts langues. Des millions de personnes offrent quelques minutes de leur temps pour aider.",
+    "impact": "Ce service a transformé des millions de téléphones ordinaires en un réseau mondial d'entraide bienveillante, disponible à toute heure.",
+    "people": ["Hans Jørgen Wiberg", "Communauté des volontaires Be My Eyes"],
+    "tags": ["entraide", "accessibilite", "numerique", "solidarite"],
+    "sources": [
+      {
+        "label": "Be My Eyes — À propos",
+        "url": "https://www.bemyeyes.com/about"
+      },
+      {
+        "label": "Wikipedia — Be My Eyes",
+        "url": "https://en.wikipedia.org/wiki/Be_My_Eyes"
+      }
+    ],
+    "image": {
+      "alt": "Deux mains tenant des smartphones reliés par un halo chaleureux montrant un œil bienveillant et des fleurs.",
+      "motif": "bloom-entraide"
+    },
+    "quiz": {
+      "question": "Quel principe permet à l'application Be My Eyes d'aider une personne aveugle ou malvoyante au quotidien ?",
+      "choices": [
+        "Un appel vidéo instantané avec un volontaire voyant disponible",
+        "La livraison de courses à domicile par des coursiers",
+        "La traduction automatique de livres papier en braille",
+        "Un abonnement mensuel réservé aux professionnels de santé"
+      ],
+      "answerIndex": 0,
+      "explanation": "Be My Eyes met en relation en vidéo et en temps réel un utilisateur aveugle ou malvoyant avec un volontaire parlant sa langue."
+    }
+  },
+  {
+    "id": "parcours-fraicheur-accessible-2034",
+    "title": "Corridors de fraîcheur et cartographie sans marches",
+    "year": 2034,
+    "era": "future",
+    "roomId": "societe-inclusion",
+    "summary": "Souvenir du futur (2034) : une carte ouverte et une signalétique tactile guident chacun sur des itinéraires urbains sans marches, ombragés d'arbres et équipés de bancs et de fontaines publiques.",
+    "story": "Dans ce souvenir du futur issu d'une fiction optimiste de 2034, les grandes villes ont cessé de penser la mobilité et l'adaptation climatique séparément. Né de l'alliance entre le Collectif Pas à Pas et le réseau Villes Fraîches, le programme des « corridors de fraîcheur accessibles » relie chaque quartier par des cheminements continus sans marches ni ressauts. Au fil de ces avenues végétalisées, des arbres à large canopée abaissent la température de plusieurs degrés, tandis que des bancs espacés tous les cinquante mètres offrent un vrai répit. Chaque fontaine publique et chaque abri ombragé sont signalés par des balises sonores discrètes, des pavés podotactiles et une carte ouverte alimentée par les habitants. En unissant confort thermique et accessibilité universelle, ces parcours permettent aux aînés, aux familles et aux personnes handicapées de traverser la ville sereinement même lors des canicules d'été.",
+    "easyRead": "Ce souvenir vient du futur, en 2034, dans une histoire pleine d'espoir. En été, il fait souvent très chaud en ville. Le Collectif Pas à Pas et Villes Fraîches imaginent des chemins agréables pour tous. Ces chemins n'ont aucune marche pour laisser passer les fauteuils et les poussettes. De grands arbres donnent beaucoup d'ombre le long du trajet. On y trouve aussi des bancs pour se reposer et des fontaines d'eau gratuite. Une carte ouverte et des repères au sol guident chaque personne. Ainsi, chacun peut sortir sans danger même par forte chaleur.",
+    "impact": "En liant adaptation au réchauffement climatique et accessibilité universelle, cette démarche imagine une ville hospitalière qui protège d'abord les personnes les plus exposées.",
+    "people": ["Collectif Pas à Pas", "Réseau Villes Fraîches"],
+    "tags": ["futur", "climat", "accessibilite", "ville-inclusive"],
+    "sources": [],
+    "image": {
+      "alt": "Une allée urbaine ombragée par de grands arbres avec un banc, une fontaine publique et un chemin sans marche guidé par des repères tactiles.",
+      "motif": "bloom-fraicheur"
+    },
+    "quiz": {
+      "question": "Dans ce souvenir du futur de 2034, que combinent les corridors de fraîcheur accessibles ?",
+      "choices": [
+        "Des tunnels souterrains payants réservés aux vélos électriques",
+        "Des cheminements sans marches, de l'ombre végétale, des bancs et des fontaines publiques",
+        "Des trottoirs chauffants pour faire fondre la neige en hiver",
+        "Des centres commerciaux fermés accessibles uniquement en voiture"
+      ],
+      "answerIndex": 1,
+      "explanation": "Le programme associe accessibilité universelle sans marches et îlots de fraîcheur urbains (arbres, bancs, fontaines, signalétique tactile)."
+    }
+  },
+  {
+    "id": "graphene-ruban-adhesif-2010",
+    "title": "Prix Nobel 2010 : le graphène au ruban adhésif",
+    "year": 2010,
+    "era": "archive",
+    "roomId": "cabinet-curiosites",
+    "summary": "En 2004, Andre Geim et Konstantin Novoselov isolent un feuillet de carbone épais d'un seul atome avec du simple ruban adhésif de bureau. Une expérience ludique récompensée par le Nobel 2010.",
+    "story": "À l'université de Manchester, Andre Geim et Konstantin Novoselov cultivent un rituel précieux : les « expériences du vendredi soir », dédiées aux idées jugées trop farfelues pour les financements classiques. En 2004, leur équipe cherche à obtenir des films de graphite ultraminces. En observant un collègue spécialiste de microscopie à effet tunnel nettoyer des cristaux de graphite avec du ruban adhésif ordinaire avant de jeter la bande collante à la poubelle, les chercheurs ont un déclic. Ils récupèrent le ruban, le plient et le décollent patiemment à maintes reprises, jusqu'à ne laisser qu'une seule couche d'atomes de carbone disposés en nid d'abeille : le graphène. Plus de cent fois plus résistant que l'acier à épaisseur égale, transparent et prodigieux conducteur, ce matériau bidimensionnel qu'on croyait instable ouvre tout un champ de la physique et vaut aux deux complices le prix Nobel de physique en 2010.",
+    "easyRead": "En 2004, deux chercheurs aiment tester des idées amusantes le vendredi soir. Ils prennent un morceau de graphite, la mine des crayons à papier. Ils utilisent du ruban adhésif normal pour arracher des couches très fines. À force de coller et décoller, ils obtiennent une feuille épaisse d'un seul atome. Ce matériau s'appelle le graphène. Il est très solide et laisse très bien passer l'électricité. En 2010, les deux savants reçoivent le prix Nobel de physique.",
+    "impact": "Cette découverte montre qu'une curiosité joueuse et des outils du quotidien peuvent révolutionner la science des matériaux, de l'électronique souple aux filtres à eau de nouvelle génération.",
+    "people": ["Andre Geim", "Konstantin Novoselov"],
+    "tags": ["graphene", "physique", "serendipite", "materiaux", "nobel"],
+    "happyAccident": true,
+    "sources": [
+      {
+        "label": "Prix Nobel de physique 2010 — Résumé officiel",
+        "url": "https://www.nobelprize.org/prizes/physics/2010/summary/"
+      }
+    ],
+    "image": {
+      "alt": "Grille hexagonale en nid d'abeille évoquant un feuillet d'atomes de graphène soulevé par un ruban adhésif.",
+      "motif": "grid-graphene"
+    },
+    "quiz": {
+      "question": "Quel objet du quotidien a permis à Andre Geim et Konstantin Novoselov d'isoler le graphène ?",
+      "choices": [
+        "Un filtre à café en papier",
+        "Une lame de rasoir en céramique",
+        "Un ruban adhésif de bureau",
+        "Un aimant de réfrigérateur"
+      ],
+      "answerIndex": 2,
+      "explanation": "En pliant et décollant patiemment du ruban adhésif sur du graphite, ils ont exfolié des feuillets jusqu'à isoler une couche monoatomique de carbone."
+    }
+  },
+  {
+    "id": "foldscope-microscope-papier-2014",
+    "title": "Le Foldscope, microscope en origami",
+    "year": 2014,
+    "era": "archive",
+    "roomId": "cabinet-curiosites",
+    "summary": "Imaginé par Manu Prakash et Jim Cybulski à Stanford, le Foldscope est un microscope en papier pliable à moins de deux dollars qui grossit 140 fois. Une petite merveille d'ingénierie frugale pour explorer l'infiniment petit partout.",
+    "story": "Tout commence en 2011 lors d'un voyage de terrain en Thaïlande : le bio-ingénieur Manu Prakash constate que les microscopes de laboratoire, lourds, fragiles et coûteux, restent enfermés loin des cliniques rurales et des écoles. Avec son étudiant Jim Cybulski, il cherche comment ramener l'optique de précision au format d'un marque-page. En s'inspirant du papier plié japonais et en remplaçant les systèmes de lentilles complexes par une minuscule bille de verre insérée dans une feuille plastifiée résistante à l'eau, ils conçoivent un véritable miracle de simplicité. Monté en quelques minutes sans colle ni outil, le Foldscope résiste aux chutes, aux éclaboussures et offre un grossissement de 140 fois dès 2014. Distribué à plus de deux millions d'exemplaires dans 160 pays, il transforme chaque poche d'enfant ou de naturaliste en laboratoire mobile.",
+    "easyRead": "Les microscopes de laboratoire coûtent cher et cassent facilement. Manu Prakash et Jim Cybulski ont eu une idée maline. Ils ont inventé un microscope en papier épais qu'on plie comme un origami. Il suffit d'une toute petite bille en verre pour voir les microbes et les cellules. Ce microscope s'appelle le Foldscope. Il coûte moins de deux dollars et ne craint pas l'eau. Aujourd'hui, des millions d'élèves dans le monde l'utilisent pour observer la nature.",
+    "impact": "En abaissant drastiquement le coût d'un instrument scientifique de base, le Foldscope démocratise l'observation du vivant pour les écoles, les naturalistes amateurs et la santé de terrain.",
+    "people": ["Manu Prakash", "Jim Cybulski"],
+    "tags": ["microscope", "origami", "science-frugale", "education", "optique"],
+    "sources": [
+      {
+        "label": "PLOS ONE — Foldscope: Origami-Based Paper Microscope (2014)",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0098781"
+      },
+      {
+        "label": "Foldscope Instruments — Site officiel",
+        "url": "https://foldscope.com/"
+      }
+    ],
+    "image": {
+      "alt": "Schéma géométrique de pliage origami encadrant une lentille sphérique et l'observation de micro-organismes.",
+      "motif": "grid-foldscope"
+    },
+    "quiz": {
+      "question": "Quel principe artisanal a inspiré la structure pliable du microscope Foldscope ?",
+      "choices": [
+        "Le tissage sur métier",
+        "Le soufflage de verre",
+        "Le pliage origami en papier",
+        "La gravure sur bois"
+      ],
+      "answerIndex": 2,
+      "explanation": "Le Foldscope s'assemble en quelques minutes à partir d'une feuille découpée et rainurée selon les principes de l'origami, en y logeant une microbille de verre."
+    }
+  },
+  {
+    "id": "bulles-pollen-2020",
+    "title": "Les bulles de savon pollinisatrices",
+    "year": 2020,
+    "era": "archive",
+    "roomId": "cabinet-curiosites",
+    "summary": "En jouant aux bulles de savon avec son fils, le chimiste Eijiro Miyako imagine une méthode douce pour polliniser les vergers sans abîmer les fleurs. Publiée en 2020 dans iScience, son astuce poétique aide les abeilles débordées.",
+    "story": "Chercheur en chimie des matériaux à l'institut JAIST au Japon, Eijiro Miyako cherche en 2018 un moyen de compenser le déclin inquiétant des insectes pollinisateurs. Ses premiers prototypes de mini-drones à brosse mécanique échouent lamentablement : trop lourds, ils écrasent les pétales fragiles des poiriers. Un après-midi, alors qu'il souffle des bulles de savon dans le jardin avec son jeune fils et qu'une bulle éclate délicatement sur son visage sans lui faire mal, l'évidence lui saute aux yeux. De retour au laboratoire, il formule un liquide tensioactif biodégradable et enrichi en nutriments capables de préserver la vitalité des grains de pollen. En projetant ces bulles irisées sur un verger de poiriers au pistolet à bulles, son équipe obtient un taux de fécondation de 95 %, égalant la pollinisation manuelle, avant de démontrer aussi le largage autonome par drone. Publiée en 2020 dans la revue iScience, cette trouvaille prouve qu'un jeu d'enfant peut inspirer une agriculture attentionnée.",
+    "easyRead": "Les abeilles sont moins nombreuses pour transporter le pollen des fleurs. Un chercheur japonais, Eijiro Miyako, cherchait une solution douce. Ses petits robots abîmaient les fleurs trop fragiles. Un jour, il joue à faire des bulles de savon avec son fils. Il remarque qu'une bulle se pose tout doucement avant d'éclater. Il fabrique alors des bulles spéciales remplies de pollen et sans danger pour la nature. Ces bulles réussissent à fertiliser les poiriers sans casser les pétales.",
+    "impact": "Ce clin d'œil poétique montre comment l'observation d'un jeu familial peut offrir un coup de pouce respectueux à la pollinisation des cultures menacées.",
+    "people": ["Eijiro Miyako", "Institut JAIST"],
+    "tags": ["pollinisation", "biodiversite", "chimie", "serendipite", "vergers"],
+    "happyAccident": true,
+    "sources": [
+      {
+        "label": "iScience — Soap Bubble Pollination (2020)",
+        "url": "https://www.cell.com/iscience/fulltext/S2589-0042(20)30373-4"
+      },
+      {
+        "label": "Science — Soap bubbles could help pollinate orchards",
+        "url": "https://www.science.org/content/article/soap-bubbles-could-help-pollinate-orchards"
+      }
+    ],
+    "image": {
+      "alt": "Constellation de bulles irisées transportant de fins grains de pollen dorés vers une fleur de poirier.",
+      "motif": "grid-pollen"
+    },
+    "quiz": {
+      "question": "Quelle activité familiale a inspiré à Eijiro Miyako sa méthode de pollinisation ?",
+      "choices": [
+        "Faire voler un cerf-volant",
+        "Planter des boutures en pot",
+        "Peindre à l'aquarelle",
+        "Souffler des bulles de savon avec son fils"
+      ],
+      "answerIndex": 3,
+      "explanation": "En voyant une bulle éclater sans heurter le visage de son fils, Eijiro Miyako a compris qu'un film liquide biodégradable pouvait déposer du pollen sans blesser les fleurs."
+    }
+  },
+  {
+    "id": "parapluie-collecteur-rosee-2046",
+    "title": "Le parapluie-ombrelle collecteur de rosée",
+    "year": 2046,
+    "era": "future",
+    "roomId": "cabinet-curiosites",
+    "summary": "Souvenir du futur : Grand Prix du Concours Lépine 2046, cette ombrelle biomimétique inspirée du scarabée du désert abrite du soleil l'après-midi et condense jusqu'à 2 litres d'eau potable à l'aube pour les jardins urbains.",
+    "story": "Dans ce souvenir du futur issu d'une fiction optimiste, le jury du Concours Lépine 2046 décerne son Grand Prix à une création aussi sobre qu'ingénieuse de l'Atelier des Inventeurs du Dimanche à Paris. Face aux étés de plus en plus chauds, le collectif s'est inspiré de la carapace du scarabée Stenocara du désert de Namibie pour tisser une toile bicolore à micro-bossages hydrophiles et hydrophobes. Le jour, retournée côté argenté, l'ombrelle crée un îlot de fraîcheur pour les randonneurs ou les bancs publics. La nuit, plantée dans un bac potager ou ouverte sur un balcon, sa face radiative refroidit sous le point de rosée et capte l'humidité de l'air matinal. Au lever du soleil, jusqu'à deux litres d'eau pure glissent le long des baleines jusque dans une gourde vissée au manche, prête à désaltérer promeneurs et semis urbains.",
+    "easyRead": "Ceci est une histoire inventée et optimiste pour 2046. Un groupe d'inventeurs de Paris gagne un grand prix avec un parapluie spécial. Le jour, ce parapluie protège du soleil très chaud. La nuit, on le laisse ouvert sur un balcon ou dans un jardin. Sa toile imite un insecte du désert qui capte le brouillard. Au matin, deux litres d'eau propre remplissent une gourde dans le manche.",
+    "impact": "Cette fable technique de 2046 illustre l'alliance du biomimétisme et d'une sobriété technique quotidienne : un même objet familier offre à la fois ombrage urbain et autonomie hydrique douce.",
+    "people": ["Atelier des Inventeurs du Dimanche"],
+    "tags": ["lepine-2046", "biomimetisme", "eau", "rosee", "sobriete"],
+    "sources": [],
+    "image": {
+      "alt": "Ombrelle géométrique aux nervures rayonnantes guidant des gouttelettes de rosée vers un réservoir central.",
+      "motif": "grid-parapluie"
+    },
+    "quiz": {
+      "question": "Quel animal du désert inspire la toile collectrice d'humidité de ce parapluie de 2046 ?",
+      "choices": [
+        "Le scarabée du désert de Namibie",
+        "Le fennec des dunes",
+        "Le chameau de Bactriane",
+        "Le lézard à collerette"
+      ],
+      "answerIndex": 0,
+      "explanation": "Le scarabée Stenocara possède sur ses élytres des micro-reliefs qui condensent l'humidité du brouillard matinal et guident les gouttes vers sa bouche."
+    }
+  },
+  {
+    "id": "velo-composteur-quartier-2046",
+    "title": "Le vélo-composteur de quartier",
+    "year": 2046,
+    "era": "future",
+    "roomId": "cabinet-curiosites",
+    "summary": "Souvenir du futur : Médaille d'or du Concours Lépine 2046, ce vélo-cargo à tambour thermique né d'une panne de bétonnière solaire amorce en 48 h un pré-compost sans odeur tout en rechargeant sa batterie.",
+    "story": "Voici un souvenir du futur, récit optimiste consacré par une Médaille d'or au Concours Lépine 2046. Tout a démarré deux ans plus tôt par un incident burlesque dans une cour partagée : le moteur d'une petite bétonnière solaire tombe en panne en plein chantier participatif. Pour ne pas perdre le mélange, le Collectif Pédale & Humus bricole une transmission par chaîne reliée à un vieux vélo cargo. En observant la chaleur dégagée par le brassage régulier et la facilité de collecte porte-à-porte, l'équipe détourne l'idée vers les biodéchets urbains. Le tambour isolé du vélo-composteur maintient une fermentation aérobie accélérée : les coups de pédale des bénévoles aèrent les épluchures tout en rechargeant une batterie d'assistance par freinage régénératif. En quarante-huit heures de brassage, les restes de cuisine d'un immeuble deviennent un pré-compost tiède et sans odeur, prêt à mûrir quelques semaines dans les bacs partagés du quartier.",
+    "easyRead": "Ceci est une histoire inventée et optimiste pour 2046. Un collectif d'habitants répare une machine solaire tombée en panne. Ils la relient à un vélo-cargo pour la faire tourner en pédalant. Ils ont alors l'idée d'y mettre des épluchures. En roulant, le tambour chauffe doucement et recharge la batterie. En deux jours, le mélange est prêt à finir de mûrir dans le compost du quartier.",
+    "impact": "Ce clin d'œil futuriste célèbre l'économie circulaire joyeuse : transformer la contrainte d'une panne mécanique en boucle locale de solidarité, de mobilité douce et de fertilité.",
+    "people": ["Collectif Pédale & Humus"],
+    "tags": ["lepine-2046", "compost", "velo-cargo", "serendipite", "economie-circulaire"],
+    "happyAccident": true,
+    "sources": [],
+    "image": {
+      "alt": "Silhouette d'un vélo-cargo équipé d'un tambour rotatif gradué évoquant la transformation des biodéchets en humus.",
+      "motif": "grid-composteur"
+    },
+    "quiz": {
+      "question": "De quelle mésaventure est né le vélo-composteur récompensé au Concours Lépine 2046 ?",
+      "choices": [
+        "Une crevaison en pleine course cycliste",
+        "La panne d'une bétonnière solaire reliée ensuite à un vélo",
+        "L'oubli d'un sac d'épluchures dans un train",
+        "Une tempête ayant renversé un abri de jardin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pour sauver un chantier après la panne d'une bétonnière solaire, le collectif a couplé son tambour à un vélo-cargo, révélant l'intérêt du brassage mobile pour le compost."
+    }
+  },
+  {
+    "id": "eleve-ton-blob-iss-2021",
+    "title": "#ÉlèveTonBlob : une cellule géante en orbite et à l'école",
+    "year": 2021,
+    "era": "archive",
+    "roomId": "cabinet-curiosites",
+    "summary": "En 2021, Thomas Pesquet réveille quatre blobs dans la Station spatiale internationale tandis que plus de 4 500 écoles mènent la même expérience sur Terre avec le CNES et le CNRS.",
+    "story": "Ni animal, ni plante, ni champignon, le blob (Physarum polycephalum) est une cellule géante jaune vif qui fascine la biologie : dépourvu de cerveau, il explore un labyrinthe, optimise ses trajets et mémorise des expériences. En 2021, lors de la mission Alpha, le CNES et le CNRS, sous l'expertise de la biologiste Audrey Dussutour, lancent l'opération #ÉlèveTonBlob. À 400 kilomètres d'altitude, Thomas Pesquet réhydrate quatre sclérotes endormis dans une boîte hermétique pour observer leur croissance en micropesanteur, avec ou sans flocons d'avoine. Quelques semaines plus tard, en octobre 2021, plus de 4 500 établissements scolaires français reçoivent le même protocole : les élèves réveillent leurs propres blobs et comparent les vitesses, les réseaux et les stratégies d'exploration entre l'espace et leur salle de classe.",
+    "easyRead": "Le blob est un être vivant très étonnant. Ce n'est ni un animal ni une plante. Il n'a pas de cerveau, mais il sait apprendre. En 2021, des scientifiques français ont envoyé quatre blobs dans l'espace. L'astronaute Thomas Pesquet les a réveillés avec un peu d'eau. Il a observé comment ils bougeaient sans gravité. Pendant la même mission, des milliers d'écoles ont fait la même expérience en classe. Les élèves ont comparé leurs blobs avec ceux de l'espace.",
+    "impact": "En transformant des dizaines de milliers d'élèves en apprentis chercheurs, cette opération a démontré que la science participative peut relier les salles de classe aux laboratoires spatiaux tout en éveillant la curiosité pour le vivant.",
+    "people": ["Audrey Dussutour", "Thomas Pesquet", "CNES", "CNRS"],
+    "tags": ["biologie", "science-participative", "espace", "education"],
+    "sources": [
+      {
+        "label": "CNES — #ÉlèveTonBlob : l'odyssée des blobs spatiaux",
+        "url": "https://cnes.fr/actualites/elevetonblob-lodyssee-blobs-spatiaux"
+      },
+      {
+        "label": "Wikipédia — Physarum polycephalum",
+        "url": "https://fr.wikipedia.org/wiki/Physarum_polycephalum"
+      }
+    ],
+    "image": {
+      "alt": "Illustration d'une boîte d'observation spatiale contenant un blob doré déployant ses filaments en réseau autour de flocons d'avoine.",
+      "motif": "grid-blob"
+    },
+    "quiz": {
+      "question": "Quelle particularité rend le blob (Physarum polycephalum) si surprenant pour les biologistes ?",
+      "choices": [
+        "Il produit de l'électricité à partir de la lumière",
+        "Il vit uniquement en apesanteur dans l'espace",
+        "C'est une cellule unique sans cerveau capable d'apprendre",
+        "C'est un champignon qui se déplace grâce à des racines"
+      ],
+      "answerIndex": 2,
+      "explanation": "Le blob est un organisme unicellulaire géant dépourvu de cerveau, mais capable d'explorer son environnement, d'optimiser ses trajets et de mémoriser des stimuli."
+    }
+  },
+  {
+    "id": "horloge-vegetale-chlorotemps-2046",
+    "title": "Horloge végétale ChloroTemps : lire l'heure au rythme du vivant",
+    "year": 2046,
+    "era": "future",
+    "roomId": "cabinet-curiosites",
+    "summary": "Souvenir du futur (Prix Coup de Cœur Lépine 2046) : née d'un branchement inversé, cette horloge silencieuse fonctionne grâce aux micro-courants d'un pot de menthe et ralentit ses aiguilles quand la plante a soif.",
+    "story": "Dans ce souvenir du futur issu de la fiction optimiste de 2046, l'invention lauréate du Prix Coup de Cœur au Concours Lépine naît d'une erreur d'atelier. En testant une sonde d'humidité sur un pot de menthe fraîche, le Collectif ChloroTemps inverse deux câbles et relie par mégarde la terre humide à un ancien mécanisme horloger basse tension. Contre toute attente, les aiguilles se mettent à battre la seconde. En affinant ce hasard heureux, le collectif conçoit une horloge murale silencieuse, sans pile ni prise secteur, alimentée uniquement par les micro-courants bioélectriques produits entre les racines et le substrat microbien. Détail poétique et pratique : lorsque le terreau s'assèche, la tension baisse doucement et l'horloge ralentit sa course, offrant un signal visuel apaisant pour prévenir que la plante a soif.",
+    "easyRead": "Cette histoire est un souvenir imaginaire du futur, en 2046. Des inventeurs ont créé une horloge qui marche grâce à une plante. Tout a commencé par une erreur de branchement dans un atelier. Les fils d'une sonde d'arrosage ont été reliés à une horloge. À leur grande surprise, les aiguilles se sont mises à bouger. La plante en pot donne assez de courant pour faire tourner l'horloge. Cette horloge n'a besoin ni de pile ni de prise électrique. Quand la menthe a soif, les aiguilles ralentissent doucement. C'est un signe calme pour penser à l'arroser.",
+    "impact": "En transformant un accident technique en objet domestique sobre et attentif au vivant, ChloroTemps réconcilie la mesure du temps humain avec les besoins des plantes qui partagent nos intérieurs.",
+    "people": ["Collectif ChloroTemps"],
+    "tags": ["lepine-2046", "serendipite", "biomimetisme", "sobriete", "futur"],
+    "happyAccident": true,
+    "sources": [],
+    "image": {
+      "alt": "Illustration d'une horloge murale en bois clair reliée par de fins fils de cuivre à un pot de menthe verte dont le feuillage indique la vitalité.",
+      "motif": "grid-chlorotemps"
+    },
+    "quiz": {
+      "question": "Dans ce souvenir du futur, comment l'horloge ChloroTemps prévient-elle que son pot de menthe manque d'eau ?",
+      "choices": [
+        "Elle déclenche une alarme sonore toutes les cinq minutes",
+        "Elle envoie une notification sur un téléphone portable",
+        "Son cadran devient entièrement rouge et clignotant",
+        "Ses aiguilles ralentissent doucement avec la baisse du micro-courant"
+      ],
+      "answerIndex": 3,
+      "explanation": "Lorsque la terre s'assèche, l'activité bioélectrique diminue légèrement : l'horloge ralentit alors ses aiguilles sans bruit ni écran, invitant à arroser la plante."
+    }
+  },
+  {
+    "id": "boite-a-sons-memoire-2045",
+    "title": "Boîte à sons mémoire : le phonographe de quartier en résine végétale",
+    "year": 2045,
+    "era": "future",
+    "roomId": "cabinet-curiosites",
+    "summary": "Souvenir du futur (conçu en 2045, Mention Accessibilité Lépine 2046) : un phonographe en bois à manivelle, sans pile ni écran, qui grave et rejoue les voix et oiseaux du quartier sur disques végétaux.",
+    "story": "Dans ce souvenir du futur, fiction optimiste imaginée en 2045 avant de recevoir la Mention Accessibilité du Concours Lépine 2046, l'Atelier Phonographe Libre invente un coffret qui résiste à l'obsolescence numérique. Taillée dans du hêtre local, cette petite boîte fonctionne exclusivement à la main, grâce à une manivelle fluide, sans batterie, sans écran et sans connexion. Une pointe mécanique et un cornet acoustique en laiton permettent d'enregistrer jusqu'à quatre minutes d'ambiance sur de petits disques pressés en résine végétale compostable : récits d'aînés, chansons d'enfance, chants de merles ou cloches d'école. Dotée de repères tactiles en relief et de pochettes en braille, la boîte se prête de main en main dans les médiathèques et les bancs publics, transformant la mémoire sonore des quartiers en trésor durable et accessible à toutes et tous.",
+    "easyRead": "Cette histoire est un souvenir imaginaire du futur, en 2045. Un atelier a créé une petite boîte en bois pour garder les sons. Elle fonctionne grâce à une manivelle qu'on tourne à la main. Elle n'a pas de pile, pas d'écran et pas d'Internet. On peut y enregistrer une voix, une chanson ou un chant d'oiseau. Le son est gravé sur un petit disque fait avec des plantes. Des repères en relief aident les personnes aveugles à utiliser la boîte. Les voisins se prêtent les disques pour partager la mémoire du quartier.",
+    "impact": "En libérant la conservation des récits de la dépendance aux écrans et aux serveurs, cet objet sobre crée un lien tangible entre générations et garantit un accès universel à la mémoire vivante des quartiers.",
+    "people": ["Atelier Phonographe Libre"],
+    "tags": ["lepine-2046", "accessibilite", "patrimoine-sonore", "sobriete", "futur"],
+    "sources": [],
+    "image": {
+      "alt": "Illustration d'un petit phonographe portable en bois sculpté muni d'une manivelle latérale, d'un cornet acoustique et d'un disque ambré en résine végétale.",
+      "motif": "grid-sonotheque"
+    },
+    "quiz": {
+      "question": "Sur quel support la boîte à sons mémoire de 2045 grave-t-elle les voix et paysages sonores ?",
+      "choices": [
+        "Des disques en résine végétale compostable",
+        "Une carte mémoire stockée dans le nuage",
+        "Une bande magnétique alimentée par panneau solaire",
+        "Un rouleau de papier perforé à lecture optique"
+      ],
+      "answerIndex": 0,
+      "explanation": "Fidèle à une démarche sobre et durable, l'Atelier Phonographe Libre utilise des disques en résine végétale gravés mécaniquement et lisibles sans électricité."
+    }
   }
 ]

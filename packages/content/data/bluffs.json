@@ -1,4 +1,160 @@
 [
-  { "id": "bluff-ordinateur-quantique-2010", "title": "L'ordinateur quantique de poche", "year": 2010, "claim": "En 2010, un ordinateur quantique tenait dans une poche de veste.", "debunk": "Faux : en 2010, les prototypes quantiques occupaient des laboratoires entiers et devaient être refroidis près du zéro absolu." },
-  { "id": "bluff-smartphone-2007", "title": "Le téléphone sans touches", "year": 2007, "claim": "En 2007, un téléphone grand public se pilotait entièrement au doigt sur un écran tactile.", "debunk": "Vrai : c'est l'iPhone, présenté le 9 janvier 2007.", "relatedExhibitId": "iphone-2007" }
+  {
+    "id": "bluff-crispr-brocoli-caramel-2016",
+    "title": "Le brocoli génétiquement caramélisé",
+    "year": 2016,
+    "claim": "En 2016, un atelier de bio-design nordique aurait utilisé des ciseaux génétiques pour donner au brocoli le goût exact du caramel au beurre salé, afin de réconcilier les cantines avec les légumes verts.",
+    "debunk": "Bluff gourmand ! Si la technologie CRISPR-Cas9 permet depuis 2012 de modifier l'ADN avec précision, l'arôme du caramel provient d'une réaction thermique complexe des sucres à la cuisson, jamais d'un simple gène activable dans un chou.",
+    "relatedExhibitId": "crispr-cas9-2012"
+  },
+  {
+    "id": "bluff-corail-haut-parleur-disco-2041",
+    "title": "Des basses disco pour sauver les récifs",
+    "year": 2041,
+    "claim": "Pour protéger les récifs coralliens en 2041, une coopérative marine diffuse des basses disco sous-marines à 120 décibels, persuadée que le rythme incite les polypes à danser et à résister aux eaux chaudes.",
+    "debunk": "C'est un bluff sonore ! Dans les récits optimistes de Mnémosyne, la résilience des coraux passe par un biofilm de bactéries marines probiotiques qui protège leurs algues partenaires, pas par un vacarme de piste de danse.",
+    "relatedExhibitId": "corail-symbiotique-thermo-2041"
+  },
+  {
+    "id": "bluff-patch-odeur-menthe-2034",
+    "title": "Le patch cutané parfumé à la menthe",
+    "year": 2034,
+    "claim": "Présenté en 2034, un patch biodégradable changerait non seulement de couleur selon l'hydratation, mais libérerait aussi une forte odeur de menthe poivrée dès que son porteur oublie de boire un verre d'eau.",
+    "debunk": "Bluff rafraîchissant ! Les recherches sur les biocapteurs biodégradables visent à suivre des indicateurs simples dans la sueur ou sur la peau grâce à des matériaux sans déchets, sans transformer votre poignet en diffuseur de parfum.",
+    "relatedExhibitId": "patch-diagnostic-biodegradable-2034"
+  },
+  {
+    "id": "bluff-perovskite-peinture-cacao-2011",
+    "title": "Des panneaux solaires au cacao torréfié",
+    "year": 2011,
+    "claim": "En 2011, des chimistes auraient remplacé le silicium des panneaux solaires par une couche de cacao torréfié mélangé à des minéraux, atteignant un rendement record chaque fois qu'une averse tombe sur les toits.",
+    "debunk": "Bluff cacaoté ! Les cellules photovoltaïques à pérovskite ont bien connu une percée spectaculaire dès 2009 grâce à leur structure cristalline particulière qui capte efficacement la lumière, mais elles n'utilisent ni chocolat ni énergie pluviale.",
+    "relatedExhibitId": "cellules-perovskite-2009"
+  },
+  {
+    "id": "bluff-batterie-sable-plage-2033",
+    "title": "Des châteaux de sable à 500 degrés",
+    "year": 2033,
+    "claim": "En 2033, une station balnéaire stocke toute l'électricité éolienne de l'hiver dans des châteaux de sable géants sculptés sur la plage, chauffés à 500 degrés sous une simple bâche transparente.",
+    "debunk": "Bluff de plage ! Une batterie thermique à sable fonctionne dans un grand silo fermé et fortement isolé pour conserver la chaleur pendant des mois, jamais à l'air libre sur le littoral où le vent et la marée dissiperaient vite toute l'énergie.",
+    "relatedExhibitId": "batterie-sable-quartier-2033"
+  },
+  {
+    "id": "bluff-voiles-cargo-hamsters-2039",
+    "title": "Des parapentes guidés par des hamsters",
+    "year": 2039,
+    "claim": "Pour économiser du carburant en 2039, les grands navires cargos déploient un essaim de quatre cents parapentes dont les cordages sont ajustés par des hamsters entraînés à sentir les rafales marines.",
+    "debunk": "Bluff de haute mer ! La propulsion vélique moderne repose sur de grandes voiles rigides ou des cerfs-volants de traction pilotés automatiquement par des capteurs météo et des algorithmes de routage, sans aucun rongeur navigateur à bord.",
+    "relatedExhibitId": "voiles-cargo-vent-ia-2039"
+  },
+  {
+    "id": "bluff-horloge-thermometre-mairie-2018",
+    "title": "L'horloge municipale qui avance au soleil",
+    "year": 2018,
+    "claim": "En 2018, un village alpin aurait réglé le clocher de sa mairie pour qu'il avance de deux minutes par degré au-dessus des normales de saison, afin de sensibiliser les habitants à la chaleur estivale.",
+    "debunk": "Bluff horloger ! Si des horloges symboliques servent parfois d'alerte artistique sur les enjeux climatiques, aucune commune n'a décalé l'heure légale de ses cloches : personne ne voudrait rater son train à cause d'un coup de chaud sur la place."
+  },
+  {
+    "id": "bluff-philae-ventouse-miel-2014",
+    "title": "Les ventouses au miel de la sonde Philae",
+    "year": 2014,
+    "claim": "En 2014, pour empêcher l'atterrisseur Philae de rebondir sur la comète Tchouri, l'équipe technique avait fixé sous ses pieds trois ventouses en caoutchouc enduites d'un miel spatial anti-rebond.",
+    "debunk": "Bluff gluant ! Lors de la mission Rosetta en 2014, Philae disposait bien de vis à glace et de harpons pour s'arrimer dans la gravité minuscule de la comète 67P, mais aucune ventouse ni goutte de miel n'a jamais quitté la Terre.",
+    "relatedExhibitId": "rosetta-philae-2014"
+  },
+  {
+    "id": "bluff-ondes-gravitationnelles-cafe-2016",
+    "title": "La tasse de café détectrice d'ondes",
+    "year": 2016,
+    "claim": "En 2016, la première détection d'une onde gravitationnelle aurait été validée lorsqu'un ingénieur a vu son café frémir en spirale exactement trois secondes avant l'alerte des grands lasers.",
+    "debunk": "Bluff caféiné ! Les ondes gravitationnelles observées par LIGO dès 2015 étirent l'espace d'une distance bien inférieure au diamètre d'un proton : seuls des interféromètres laser ultra-stables longs de plusieurs kilomètres peuvent les capter.",
+    "relatedExhibitId": "ondes-gravitationnelles-ligo-2015"
+  },
+  {
+    "id": "bluff-filet-spatial-laine-2035",
+    "title": "Un filet spatial tricoté en laine ignifuge",
+    "year": 2035,
+    "claim": "En 2035, le premier satellite nettoyeur d'orbite utilise un grand filet tricoté à la main en laine de mouton ignifugée, réputée bien plus souple que les fibres synthétiques dans le vide spatial.",
+    "debunk": "Bluff laineux ! Les prototypes de nettoyage orbital emploient des filets en polymères haute ténacité, des harpons ou des bras robotisés : la laine supporterait mal les écarts thermiques extrêmes et le rayonnement solaire intense.",
+    "relatedExhibitId": "nettoyeur-orbital-filet-2035"
+  },
+  {
+    "id": "bluff-raspberry-pi-moule-tarte-2012",
+    "title": "Le nano-ordinateur né dans un moule à tarte",
+    "year": 2012,
+    "claim": "En 2012, le célèbre nano-ordinateur Raspberry Pi doit son nom à un incident d'atelier : son premier circuit imprimé tenait tout juste au fond d'un plat à tarte aux framboises oublié sur l'établi.",
+    "debunk": "Bluff pâtissier ! Le nom Raspberry Pi fait écho à une tradition informatique de marques fruitées et rend hommage au langage de programmation Python (d'où « Pi »), pas à une recette sucrée sortie du four.",
+    "relatedExhibitId": "raspberry-pi-2012"
+  },
+  {
+    "id": "bluff-transformer-recettes-dauphins-2018",
+    "title": "Une IA née pour traduire les dauphins",
+    "year": 2018,
+    "claim": "Dévoilée à la fin des années 2010, l'architecture Transformer aurait d'abord été entraînée pour convertir les clics des dauphins en fiches de cuisine avant d'être adaptée aux langues humaines.",
+    "debunk": "Bluff aquatique ! Publiée en 2017 sous le titre « Attention Is All You Need », l'architecture Transformer a été créée dès le départ pour améliorer la traduction automatique de textes humains grâce aux mécanismes d'attention.",
+    "relatedExhibitId": "architecture-transformer-2017"
+  },
+  {
+    "id": "bluff-archivage-adn-yaourt-2044",
+    "title": "Des romans stockés dans des pots de yaourt",
+    "year": 2044,
+    "claim": "En 2044, les médiathèques archivent les romans d'aventures dans des pots de yaourt remplis de bactéries vivantes, qu'il suffit de tiédir au micro-ondes pour projeter les chapitres sur un écran.",
+    "debunk": "Bluff de laboratoire ! Le stockage de données sur ADN synthétique promet une densité immense pour préserver notre patrimoine écrit sur des millénaires, mais sa relecture exige un séquenceur moléculaire, jamais un four à micro-ondes.",
+    "relatedExhibitId": "archivage-adn-bibliotheque-2044"
+  },
+  {
+    "id": "bluff-clavier-touche-unique-morse-2029",
+    "title": "Le clavier universel à touche unique",
+    "year": 2029,
+    "claim": "En 2029, un collectif du logiciel libre impose un clavier de bureau réduit à une seule touche géante : tous les messages du quotidien doivent désormais être saisis en code Morse pour économiser du plastique.",
+    "debunk": "Bluff minimaliste ! Si des contacteurs à bouton unique constituent de précieux outils d'accessibilité pour certaines personnes en situation de handicap moteur, l'écologie numérique mise plutôt sur la réparabilité et la durée de vie du matériel."
+  },
+  {
+    "id": "bluff-cartographie-pigeons-gps-2010",
+    "title": "Douze mille pigeons cartographes en vol",
+    "year": 2010,
+    "claim": "En 2010, pour dresser en urgence la carte de zones sinistrées, une équipe de cartographes amateurs aurait équipé douze mille pigeons voyageurs de minuscules balises GPS et de craies colorées.",
+    "debunk": "Bluff à plumes ! La cartographie humanitaire collaborative, illustrée par OpenStreetMap dès 2010, mobilise des milliers de bénévoles humains qui tracent routes et abris à partir d'images satellites libres, sans escadrille aviaire.",
+    "relatedExhibitId": "openstreetmap-humanitaire-2010"
+  },
+  {
+    "id": "bluff-police-hyperlegible-panneaux-2020",
+    "title": "Une typographie interdite sur autoroute",
+    "year": 2020,
+    "claim": "Conçue pour les personnes malvoyantes, une police de caractères hyper-lisible aurait été retirée des panneaux routiers en 2020 parce qu'elle permettait aux conducteurs de lire les sorties à deux kilomètres.",
+    "debunk": "Bluff optique ! Les polices adaptées comme Atkinson Hyperlegible (2019) évitent réellement de confondre des caractères proches (comme I, l et 1) grâce à un dessin soigné, mais elles n'offrent pas une vision télescopique.",
+    "relatedExhibitId": "atkinson-hyperlegible-2019"
+  },
+  {
+    "id": "bluff-assemblee-citoyenne-bingo-2038",
+    "title": "Des lois climatiques votées en rimes",
+    "year": 2038,
+    "claim": "En 2038, une grande assemblée citoyenne pour le climat sélectionne ses membres lors d'un loto dominical télévisé, et chaque amendement doit obligatoirement rimer pour être mis au vote.",
+    "debunk": "Bluff parlementaire ! Dans les démarches participatives sérieuses comme dans les fictions citoyennes de 2038, les délégués sont tirés au sort selon des critères démographiques précis et délibèrent avec rigueur, sans jeu de bingo ni versification.",
+    "relatedExhibitId": "assemblee-citoyenne-climat-2038"
+  },
+  {
+    "id": "bluff-graphene-gomme-bruyante-2010",
+    "title": "Le graphène découvert en gommant trop fort",
+    "year": 2010,
+    "claim": "En 2010, le graphène aurait été obtenu par hasard lorsqu'un chercheur a gommé son brouillon au crayon avec tant d'énergie que la feuille a traversé le bureau en ne laissant qu'une couche d'un atome.",
+    "debunk": "Presque, mais bluff ! Le graphène a bien été isolé dès 2004 grâce à un objet du quotidien, mais avec du simple ruban adhésif appliqué sur du graphite pour en détacher des feuillets ultra-fins — une prouesse couronnée par le prix Nobel en 2010.",
+    "relatedExhibitId": "graphene-ruban-adhesif-2010"
+  },
+  {
+    "id": "bluff-foldscope-cocotte-salive-2014",
+    "title": "La cocotte en papier qui zoome à la salive",
+    "year": 2014,
+    "claim": "En 2014, le microscope de poche Foldscope serait né d'un pari étudiant : prouver qu'une cocotte en papier pliée à l'envers grossit les cellules mille fois grâce à une goutte de salive séchée.",
+    "debunk": "Bluff d'origami ! Inventé pour rendre la science accessible partout, le Foldscope repose bien sur un astucieux pliage de papier résistant, mais le grossissement provient d'une véritable micro-bille de verre optique, jamais d'une goutte de salive.",
+    "relatedExhibitId": "foldscope-microscope-papier-2014"
+  },
+  {
+    "id": "bluff-velo-composteur-geranium-2046",
+    "title": "Le vélo qui fait pousser des géraniums",
+    "year": 2046,
+    "claim": "En 2046, les vélos-composteurs de quartier broient les épluchures en terreau mûr en cinq minutes de pédalage, avant d'éjecter automatiquement un pot de géranium fleuri par le porte-bagages.",
+    "debunk": "Bluff botanique ! Dans l'avenir imaginé par Mnémosyne, le vélo-composteur amorce en 48 h un pré-compost tiède sans odeur, mais sa maturation complète en terreau fertile demande toujours plusieurs semaines aux micro-organismes.",
+    "relatedExhibitId": "velo-composteur-quartier-2046"
+  }
 ]

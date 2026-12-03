@@ -1,8 +1,50 @@
 [
-  { "id": "sante-vivant", "title": "Santé et vivant", "subtitle": "Soigner, comprendre, protéger", "description": "Des vaccins à ARN aux jumeaux numériques du corps.", "accent": "#0b7a5c", "icon": "coeur" },
-  { "id": "climat-energie", "title": "Climat et énergie", "subtitle": "Habiter une planète vivable", "description": "Des accords de Paris aux réseaux d'énergie partagée.", "accent": "#1d5fa8", "icon": "soleil" },
-  { "id": "espace", "title": "Espace", "subtitle": "Regarder plus loin", "description": "Des fusées réutilisables aux bases lunaires.", "accent": "#4b3a9c", "icon": "fusee" },
-  { "id": "numerique-ia", "title": "Numérique et IA", "subtitle": "Calculer, relier, créer", "description": "Du smartphone aux assistants qui expliquent leurs choix.", "accent": "#8a3b8f", "icon": "puce" },
-  { "id": "societe-inclusion", "title": "Société et inclusion", "subtitle": "Vivre ensemble", "description": "Accessibilité, savoirs ouverts et participation citoyenne.", "accent": "#a14a12", "icon": "mains" },
-  { "id": "cabinet-curiosites", "title": "Cabinet de curiosités", "subtitle": "Hasards heureux et inventions étonnantes", "description": "Les découvertes nées d'un accident ou d'une idée folle.", "accent": "#6b5b00", "icon": "loupe" }
+  {
+    "id": "sante-vivant",
+    "title": "Santé & Vivant",
+    "subtitle": "Réparer, prévenir et comprendre le vivant",
+    "description": "Des percées qui protègent la vie humaine aux alliances inattendues avec la biodiversité marine, cette salle célèbre la médecine ouverte et l'attention au vivant.",
+    "accent": "#5EEAD4",
+    "icon": "coeur"
+  },
+  {
+    "id": "climat-energie",
+    "title": "Climat & Énergie",
+    "subtitle": "Sobriété ingénieuse et énergies propres",
+    "description": "Des cristaux photovoltaïques aux coopératives thermiques et navires véliques, explorez comment l'humanité apprend à habiter une planète vivable.",
+    "accent": "#7FDC9A",
+    "icon": "soleil"
+  },
+  {
+    "id": "espace",
+    "title": "Espace & Cosmos",
+    "subtitle": "Observer plus loin pour mieux chérir la Terre",
+    "description": "Des comètes explorées à l'écoute des ondes gravitationnelles et aux serres sélènes, chaque regard vers le ciel ramène des savoirs utiles à notre planète.",
+    "accent": "#8FCBFF",
+    "icon": "fusee"
+  },
+  {
+    "id": "numerique-ia",
+    "title": "Numérique & IA",
+    "subtitle": "Des algorithmes au service de la connaissance ouverte",
+    "description": "Du smartphone tactile aux nano-ordinateurs éducatifs et aux modèles frugaux qui protègent les langues menacées, découvrez un numérique au service du bien commun.",
+    "accent": "#C4B5FD",
+    "icon": "puce"
+  },
+  {
+    "id": "societe-inclusion",
+    "title": "Société & Inclusion",
+    "subtitle": "Inventer un monde praticable par toutes et tous",
+    "description": "Lecteurs d'écran libres, cartographie humanitaire, typographie hyper-lisible et délibération accessible : les grandes réussites sont celles qui n'oublient personne.",
+    "accent": "#FDBA74",
+    "icon": "mains"
+  },
+  {
+    "id": "cabinet-curiosites",
+    "title": "Cabinet des Curiosités",
+    "subtitle": "Concours Lépine, savants espiègles et hasards heureux",
+    "description": "Ruban adhésif Nobel, microscope en papier origami, bulles pollinisatrices et lauréats du Concours Lépine 2046 : ici, la curiosité joueuse change le monde.",
+    "accent": "#F3CD6E",
+    "icon": "loupe"
+  }
 ]

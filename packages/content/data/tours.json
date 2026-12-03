@@ -1,3 +1,64 @@
 [
-  { "id": "decouverte", "title": "Visite découverte", "description": "Un passé réel et un futur rêvé, en dix minutes.", "exhibitIds": ["iphone-2007", "jardins-lunaires-2041"], "durationMinutes": 10, "audience": "tous" }
+  {
+    "id": "premiere-visite-20-min",
+    "title": "Première visite (20 min)",
+    "description": "Un tour d'horizon en six escales, une par salle, pour découvrir l'esprit de Mnémosyne : des avancées réelles de 2006–2026 aux souvenirs optimistes de 2046.",
+    "exhibitIds": [
+      "crispr-cas9-2012",
+      "accord-paris-climat-2015",
+      "telescope-james-webb-2022",
+      "alphafold-proteines-2021",
+      "atkinson-hyperlegible-2019",
+      "parapluie-collecteur-rosee-2046"
+    ],
+    "durationMinutes": 20,
+    "audience": "tous"
+  },
+  {
+    "id": "en-famille",
+    "title": "En famille",
+    "description": "Des inventions étonnantes, concrètes et faciles à raconter à tout âge : microscopes en papier, bulles pollinisatrices, nano-ordinateurs et vélo-composteur du futur.",
+    "exhibitIds": [
+      "foldscope-microscope-papier-2014",
+      "bulles-pollen-2020",
+      "raspberry-pi-2012",
+      "rosetta-philae-2014",
+      "corail-symbiotique-thermo-2041",
+      "velo-composteur-quartier-2046"
+    ],
+    "durationMinutes": 25,
+    "audience": "enfants"
+  },
+  {
+    "id": "les-hasards-heureux",
+    "title": "Les hasards heureux",
+    "description": "Quand la sérendipité, une expérience du vendredi soir ou un imprévu de terrain déclenchent une découverte majeure pour l'humanité.",
+    "exhibitIds": [
+      "graphene-ruban-adhesif-2010",
+      "cellules-perovskite-2009",
+      "crispr-cas9-2012",
+      "bulles-pollen-2020",
+      "corail-symbiotique-thermo-2041",
+      "observatoire-face-cachee-lune-2043",
+      "velo-composteur-quartier-2046",
+      "horloge-vegetale-chlorotemps-2046"
+    ],
+    "durationMinutes": 25,
+    "audience": "tous"
+  },
+  {
+    "id": "parcours-science-et-methode",
+    "title": "Science ouverte & défis techniques",
+    "description": "Un itinéraire approfondi autour des percées scientifiques, des infrastructures ouvertes et des verrous technologiques levés entre 2006 et 2046.",
+    "exhibitIds": [
+      "ondes-gravitationnelles-ligo-2015",
+      "ignition-fusion-nif-2022",
+      "architecture-transformer-2017",
+      "vaccins-arnm-2020",
+      "nvda-lecteur-ecran-2006",
+      "archivage-adn-bibliotheque-2044"
+    ],
+    "durationMinutes": 35,
+    "audience": "experts"
+  }
 ]
