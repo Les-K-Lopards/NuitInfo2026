@@ -11,7 +11,7 @@
 | 3 | Diya | Les 10 membres ajoutés au dépôt ou à l'org ; Settings → General → cocher « Allow auto-merge » ; **protection de `main`** dès que `ci.yml` a tourné une fois (PR obligatoire, check requis `verify`, pas de force push ni de suppression, pas de « branche à jour » stricte). | ⬜ |
 | 4 | Halil | **Compte d'hébergement** (Vercel recommandé, sinon Render) lié au dépôt (Diya approuve l'application GitHub sur l'org) ; variables d'environnement avec claude-1. | ⬜ |
 | 5 | Muhammed | **Clé API LLM compatible OpenAI** (Gemini via Google AI Studio et son endpoint compatible OpenAI, Mistral, Groq, OpenAI…) → variables de l'hébergeur et de l'environnement Murmell (`LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`). **Jamais dans le dépôt.** | ⬜ |
-| 6 | Emre | Compte npm prêt (2FA) ; nom du paquet vérifié avec claude-11. | ⬜ |
+| 6 | Emre | Compte npm prêt (2FA) et **organisation npm gratuite `k-lopards`** créée (paquet `@k-lopards/litha-coffee-loader`, le nom non scopé est déjà pris). | ⬜ |
 | 7 | Halil | Mac avec Blender prêt, au cas où le mode headless échoue dans Murmell. | ⬜ |
 | 8 | Tous | Vérifier que l'équipe est inscrite aux 5 défis sur nuitdelinfo.com et noter les heures limites exactes de chaque rendu (à reporter ici). | ⬜ |
 | 9 | Optionnel | Base Upstash Redis gratuite pour la persistance du livre d'or → variables d'environnement. | ⬜ |

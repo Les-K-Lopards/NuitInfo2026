@@ -10,7 +10,7 @@ claude-1 matérialise ces contrats en types et en stubs dans le scaffold (PLAT-1
 | `apps/api` | `@mnemosyne/api` (privé) | Hono : `/api/*` et `/mcp` |
 | `packages/core` | `@mnemosyne/core` (privé) | Logique métier pure (sans DOM ni réseau) |
 | `packages/content` | `@mnemosyne/content` (privé) | Données JSON + schémas zod + chargeur typé |
-| `packages/litha-coffee-loader` | `litha-coffee-loader` (public, nom à vérifier) | Loader café, zéro dépendance |
+| `packages/litha-coffee-loader` | `@k-lopards/litha-coffee-loader` (public ; `litha-coffee-loader` est déjà pris) | Loader café, zéro dépendance |
 
 Imports par sous-chemins (pas de baril global partagé) : `@mnemosyne/core/shared`, `@mnemosyne/core/museum`, `@mnemosyne/core/casino`, `@mnemosyne/core/detective`. Chaque domaine a son `index.ts`, propriété du propriétaire du domaine.
 
@@ -104,7 +104,7 @@ Personne ne touche aux registres partagés : chaque feature expose ses routes, l
 - **Store des souvenirs** (claude-10, consommé par claude-9) : `apps/api/src/store/index.ts` → `interface MemoryStore { list(): Promise<Memory[]>; propose(input): Promise<{ id: string; status }> }`.
 - **Store casino** (claude-4, consommé par tout le web) : `apps/web/src/features/casino/store.ts` → `useCasinoStore` (zustand persistant) avec `{ balance, events, vip, tourIds }` et actions `earn(amount, reason)`, `bet(amount, reason)`, `payout(amount, reason)`, `grantVip()`, `setTour(ids)`. Le musée appelle `earn` (œuvre lue, quiz réussi), Argus appelle `grantVip()` + `earn`, la 3D lit `tourIds`.
 - **Store accessibilité** (claude-2) : `apps/web/src/features/a11y/store.ts` → `useA11yStore` avec `{ textScale, highContrast, easyReading, reducedMotion, easyReadByDefault, audio }`. `reducedMotion` vaut la préférence système par défaut.
-- **Loader Litha** (claude-11) : `import { CoffeeLoader, trackFetchProgress } from 'litha-coffee-loader'` (dépendance de workspace de `apps/web`). Helper React dans `apps/web/src/features/cafe/useCoffeeLoader.ts` : `useCoffeeLoader(options) → { open, setProgress, complete, close }`.
+- **Loader Litha** (claude-11) : `import { CoffeeLoader, trackFetchProgress } from '@k-lopards/litha-coffee-loader'` (dépendance de workspace de `apps/web`). Helper React dans `apps/web/src/features/cafe/useCoffeeLoader.ts` : `useCoffeeLoader(options) → { open, setProgress, complete, close }`.
 - **Cartel d'œuvre** (claude-2, réutilisé par la 3D) : `apps/web/src/features/museum/ExhibitCard.tsx` → `<ExhibitCard exhibit={…} headingLevel={2|3} />`.
 
 ## 6. Liens profonds (utilisés par le MCP et la Roue)
