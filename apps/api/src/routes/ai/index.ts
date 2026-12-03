@@ -3,7 +3,7 @@ import type { Exhibit } from '@mnemosyne/core/museum';
 import { createRng } from '@mnemosyne/core/shared';
 import { Hono, type Context } from 'hono';
 import type { AppEnv } from '../../env';
-import { LlmError } from '../../llm';
+import { auditLog, LlmError } from '../../llm';
 import { apiError, limitBody, MAX_BODY_BYTES, parseJsonBody, rateLimit } from '../../security/http';
 import { BLUFF_FEATURE, bluffInputSchema, generateBluff, pickInspirations, type Picker } from './bluff';
 import { EXPLAIN_FEATURE, explainExhibit, explainInputSchema } from './explain';
@@ -43,6 +43,7 @@ export function createAiRoutes(options: AiRoutesOptions = {}): Hono<AppEnv> {
       llm: c.get('deps').llm.mode,
       features: [NARRATE_FEATURE, BLUFF_FEATURE, EXPLAIN_FEATURE],
       limits: { requestsPerMinute: Math.round((limits.limit * 60_000) / limits.windowMs), maxBodyBytes: MAX_BODY_BYTES },
+      usage: auditLog.summary(),
     }),
   );
 

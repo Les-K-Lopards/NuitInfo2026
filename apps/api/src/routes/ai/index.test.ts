@@ -1,7 +1,8 @@
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
-import type { AppDeps, AppEnv } from '../../env';
+import type { AppEnv } from '../../env';
 import { createMockLlm, LlmError, type LlmClient } from '../../llm';
+import { mountWithDeps, postJson, testDeps } from '../../security/testing';
 import { aiRoutes, createAiRoutes, type AiRoutesOptions } from './index';
 import { archiveExhibit, futureExhibit, lookupOf } from './testing';
 
@@ -14,36 +15,16 @@ const failing: LlmClient = {
 const broken: LlmClient = { ...failing, completeText: () => Promise.reject(new Error('bogue')) };
 
 function makeApp(llm: LlmClient = createMockLlm(), options: AiRoutesOptions = {}) {
-  const deps: AppDeps = {
-    env: { LLM_PROVIDER: 'mock', MCP_WRITE_TOKENS: [], ALLOWED_HOSTS: [], ALLOWED_ORIGINS: [] },
-    llm,
-    store: { list: () => Promise.resolve([]), propose: () => Promise.resolve({ id: 'x', status: 'pending' }) },
-  };
-  const app = new Hono<AppEnv>();
-  app.use('*', async (c, next) => {
-    c.set('deps', deps);
-    await next();
+  const routes = createAiRoutes({
+    lookup: lookupOf(archiveExhibit, futureExhibit),
+    catalog: () => [archiveExhibit, futureExhibit],
+    ...options,
   });
-  app.route(
-    '/api/ai',
-    createAiRoutes({
-      lookup: lookupOf(archiveExhibit, futureExhibit),
-      catalog: () => [archiveExhibit, futureExhibit],
-      ...options,
-    }),
-  );
-  return app;
+  return mountWithDeps('/api/ai', routes, testDeps({ llm }));
 }
 
-let ipCounter = 0;
-
 function post(app: Hono<AppEnv>, path: string, body: unknown) {
-  ipCounter += 1;
-  return app.request(`/api/ai/${path}`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    headers: { 'content-type': 'application/json', 'x-forwarded-for': `client-${ipCounter}` },
-  });
+  return postJson(app, `/api/ai/${path}`, body);
 }
 
 const tourBody = {
@@ -56,6 +37,7 @@ describe('/api/ai', () => {
     const res = await makeApp().request('/api/ai/status');
     const json = (await res.json()) as Record<string, unknown>;
     expect(json).toMatchObject({ llm: 'mock', features: ['narrate-tour', 'bluff', 'explain'] });
+    expect(json).toHaveProperty('usage');
     expect(JSON.stringify(json)).not.toMatch(/key|https/i);
   });
 
@@ -118,12 +100,7 @@ describe('/api/ai', () => {
 
   it('limite le débit par IP', async () => {
     const app = makeApp(undefined, { rateLimit: { limit: 1, windowMs: 60_000 } });
-    const send = () =>
-      app.request('/api/ai/explain', {
-        method: 'POST',
-        body: JSON.stringify({ exhibitId: 'archive-2010', level: 'enfant' }),
-        headers: { 'content-type': 'application/json', 'x-forwarded-for': 'meme-client' },
-      });
+    const send = () => postJson(app, '/api/ai/explain', { exhibitId: 'archive-2010', level: 'enfant' }, 'meme-client');
     expect((await send()).status).toBe(200);
     expect((await send()).status).toBe(429);
   });

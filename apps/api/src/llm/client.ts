@@ -1,3 +1,4 @@
+import { auditLog } from './audit';
 import { createMockLlm } from './mock';
 import { createOpenAiLlm, type OpenAiConfig, type OpenAiDeps } from './openai';
 import type { LlmClient, LlmEnv } from './types';
@@ -32,7 +33,8 @@ export function resolveLlmConfig(env: LlmEnv): OpenAiConfig | null {
 }
 
 /** The LLM gateway: live OpenAI-compatible client, or the deterministic mock (`LLM_PROVIDER=mock` or no key). */
-export function createLlm(env: LlmEnv, deps?: OpenAiDeps): LlmClient {
+export function createLlm(env: LlmEnv, deps: OpenAiDeps = {}): LlmClient {
   const config = resolveLlmConfig(env);
-  return config ? createOpenAiLlm(config, deps) : createMockLlm();
+  const audit = deps.audit ?? auditLog.record;
+  return config ? createOpenAiLlm(config, { ...deps, audit }) : createMockLlm(audit);
 }

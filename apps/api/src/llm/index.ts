@@ -1,3 +1,4 @@
+export { AuditLog, auditLog, type AuditEvent, type AuditOutcome, type AuditSink } from './audit';
 export { createLlm, resolveLlmConfig } from './client';
 export { createMockLlm, hasMock, readPayload, registerMock, unregisterMock } from './mock';
 export { pickBySeed, stableSeed } from './hash';

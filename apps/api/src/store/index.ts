@@ -1,32 +1,28 @@
-export type MemoryStatus = 'pending' | 'published' | 'rejected';
+import { createMemoryStore } from './memory';
+import type { MemoryStore } from './types';
+import { createUpstashStore, type UpstashDeps } from './upstash';
 
-export interface MemoryInput {
-  title: string;
-  year: number;
-  text: string;
-  pseudo: string;
+export { MODERATION_FEATURE, submitMemory, type SubmitResult } from './guestbook';
+export { createMemoryStore } from './memory';
+export { createUpstashStore, type UpstashConfig } from './upstash';
+export {
+  MAX_LISTED,
+  memoryInputSchema,
+  type Memory,
+  type MemoryInput,
+  type MemorySource,
+  type MemoryStatus,
+  type MemoryStore,
+} from './types';
+
+export interface StoreEnv {
+  UPSTASH_REDIS_REST_URL?: string;
+  UPSTASH_REDIS_REST_TOKEN?: string;
 }
 
-export interface Memory extends MemoryInput {
-  id: string;
-  status: MemoryStatus;
-  createdAt: number;
-}
-
-export interface MemoryStore {
-  list(): Promise<Memory[]>;
-  propose(input: MemoryInput): Promise<{ id: string; status: MemoryStatus }>;
-}
-
-/** Stockage en mémoire : seuls les souvenirs publiés sont listés. */
-export function createMemoryStore(now: () => number = Date.now): MemoryStore {
-  const memories: Memory[] = [];
-  return {
-    list: () => Promise.resolve(memories.filter((memory) => memory.status === 'published')),
-    propose: (input) => {
-      const memory: Memory = { ...input, id: globalThis.crypto.randomUUID(), status: 'pending', createdAt: now() };
-      memories.push(memory);
-      return Promise.resolve({ id: memory.id, status: memory.status });
-    },
-  };
+/** Upstash Redis when both variables exist (shared across serverless instances), memory otherwise. */
+export function createStore(env: StoreEnv, deps?: UpstashDeps): MemoryStore {
+  const url = env.UPSTASH_REDIS_REST_URL;
+  const token = env.UPSTASH_REDIS_REST_TOKEN;
+  return url?.startsWith('https://') && token ? createUpstashStore({ url, token }, deps) : createMemoryStore();
 }

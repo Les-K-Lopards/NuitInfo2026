@@ -1,4 +1,5 @@
 import type { ZodType } from 'zod';
+import type { AuditSink } from './audit';
 import { pickBySeed, stableSeed } from './hash';
 import {
   LlmError,
@@ -72,10 +73,18 @@ export function mockJson<T>(opts: CompleteJsonOptions<T>): T {
   return parsed.data;
 }
 
-export function createMockLlm(): LlmClient {
+export function createMockLlm(audit: AuditSink = () => undefined): LlmClient {
   return {
     mode: 'mock',
-    completeJson: <T>(opts: CompleteJsonOptions<T>) => Promise.resolve().then(() => mockJson(opts)),
-    completeText: (opts: CompleteTextOptions) => Promise.resolve().then(() => mockText(opts)),
+    completeJson: <T>(opts: CompleteJsonOptions<T>) =>
+      Promise.resolve().then(() => {
+        audit(opts.feature, 'mock');
+        return mockJson(opts);
+      }),
+    completeText: (opts: CompleteTextOptions) =>
+      Promise.resolve().then(() => {
+        audit(opts.feature, 'mock');
+        return mockText(opts);
+      }),
   };
 }

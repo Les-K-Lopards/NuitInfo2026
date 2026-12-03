@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AuditSink } from './audit';
 import { TtlCache } from './cache';
 import { sha256 } from './hash';
 import { repairInstruction, validateJson, withJsonInstructions } from './json';
@@ -31,6 +32,8 @@ export interface OpenAiDeps {
   /** Total tokens this instance may spend; past it, every call falls back to the mock. */
   tokenBudget?: number;
   cache?: TtlCache<string>;
+  /** Receives the outcome of every call (no content), e.g. `auditLog.record`. */
+  audit?: AuditSink;
 }
 
 const completionSchema = z.object({
@@ -71,6 +74,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
   const timeoutMs = deps.timeoutMs ?? REQUEST_TIMEOUT_MS;
   const tokenBudget = deps.tokenBudget ?? DEFAULT_TOKEN_BUDGET;
   const cache = deps.cache ?? new TtlCache<string>({ maxEntries: 200, ttlMs: 30 * 60_000 });
+  const audit: AuditSink = deps.audit ?? (() => undefined);
   let tokensUsed = 0;
 
   async function postOnce(request: ChatRequest): Promise<string> {
@@ -138,6 +142,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
     const key = cacheKey('text', request);
     const cached = cache.get(key);
     if (cached !== undefined) {
+      audit(opts.feature, 'cache');
       return cached;
     }
     const text = (await post(request)).trim();
@@ -145,6 +150,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
       throw new LlmError('llm_invalid_output', "Le service d'IA a renvoyé une réponse vide.");
     }
     cache.set(key, text);
+    audit(opts.feature, 'live');
     return text;
   }
 
@@ -160,6 +166,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
     if (cached !== undefined) {
       const fromCache = validateJson(cached, opts.schema);
       if (fromCache.ok) {
+        audit(opts.feature, 'cache');
         return fromCache.data;
       }
     }
@@ -167,6 +174,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
     const first = validateJson(raw, opts.schema);
     if (first.ok) {
       cache.set(key, raw);
+      audit(opts.feature, 'live');
       return first.data;
     }
     const repairedRaw = await post({
@@ -182,6 +190,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
       throw new LlmError('llm_invalid_output', "Le service d'IA a renvoyé une réponse non conforme.");
     }
     cache.set(key, repairedRaw);
+    audit(opts.feature, 'repaired');
     return repaired.data;
   }
 
@@ -191,6 +200,7 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
       try {
         return await liveText(opts);
       } catch {
+        audit(opts.feature, 'fallback');
         return mockText(opts);
       }
     },
@@ -199,8 +209,10 @@ export function createOpenAiLlm(config: OpenAiConfig, deps: OpenAiDeps = {}): Ll
         return await liveJson(opts);
       } catch (error) {
         if (hasMock(opts.feature)) {
+          audit(opts.feature, 'fallback');
           return mockJson(opts);
         }
+        audit(opts.feature, 'error');
         throw toLlmError(error);
       }
     },

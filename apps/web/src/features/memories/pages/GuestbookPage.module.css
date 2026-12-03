@@ -1,0 +1,19 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intro {
+  max-width: var(--measure);
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section h2 {
+  margin: 0;
+}
