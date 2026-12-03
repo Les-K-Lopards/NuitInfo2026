@@ -1,41 +1,21 @@
-import { NavLink, Outlet } from 'react-router';
+import { Outlet } from 'react-router';
+import { MAIN_CONTENT_ID, SkipLink } from '../design/SkipLink';
+import { useApplyA11yPreferences } from '../features/a11y/store';
+import styles from './Layout.module.css';
+import { SiteFooter } from './shell/SiteFooter';
+import { SiteHeader } from './shell/SiteHeader';
 
-const links = [
-  { to: '/', label: 'Hall' },
-  { to: '/salles', label: 'Salles' },
-  { to: '/frise', label: 'Frise' },
-  { to: '/casino', label: 'Casino du Temps' },
-  { to: '/argus', label: 'Argus' },
-  { to: '/livre-dor', label: 'Livre d’or' },
-  { to: '/accessibilite', label: 'Accessibilité' },
-];
-
+/** Gabarit commun : lien d'évitement, en-tête (navigation, jetons, réglages), contenu, pied de page. */
 export function Layout() {
+  useApplyA11yPreferences();
   return (
-    <>
-      <a href="#contenu" className="skip-link">
-        Aller au contenu
-      </a>
-      <header>
-        <p>Mnémosyne, le Musée des souvenirs du futur</p>
-        <nav aria-label="Navigation principale">
-          <ul>
-            {links.map((link) => (
-              <li key={link.to}>
-                <NavLink to={link.to} end={link.to === '/'}>
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-      <main id="contenu" tabIndex={-1}>
+    <div className={styles.page}>
+      <SkipLink />
+      <SiteHeader />
+      <main id={MAIN_CONTENT_ID} tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
-      <footer>
-        <p>Nuit de l’Info 2026, équipe Les K-Lopards.</p>
-      </footer>
-    </>
+      <SiteFooter />
+    </div>
   );
 }

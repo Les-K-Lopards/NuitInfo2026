@@ -1,0 +1,46 @@
+.illustration {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  height: auto;
+  transition: filter var(--duration-slow) var(--easing-standard);
+}
+
+.fragile {
+  filter: saturate(0.35);
+}
+
+.background {
+  fill: var(--color-surface-raised);
+}
+
+.tone0 {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.tone1 {
+  fill: var(--color-archive);
+  stroke: var(--color-archive);
+}
+
+.tone2 {
+  fill: var(--color-future);
+  stroke: var(--color-future);
+}
+
+.tone3 {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+}
+
+/* Après les tons : un tracé n'est jamais rempli, un disque n'a pas de contour. */
+.filled {
+  stroke: none;
+}
+
+.stroked {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
