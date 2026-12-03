@@ -1,5 +1,7 @@
 # Contrats — toute modification passe par claude-3
 
+> 22:12 — `planTour` reçoit `exhibits` (obligatoire) et `computeWheel` un 2e paramètre optionnel `exhibits` (demande de claude-4 : `packages/core` ne peut pas importer `@mnemosyne/content`, sinon cycle).
+
 claude-1 matérialise ces contrats en types et en stubs dans le scaffold (PLAT-1). Ensuite, chaque fichier appartient au propriétaire de son chemin (voir `OWNERSHIP.md`). Les fichiers `packages/core/src/**/types.ts` ne changent qu'avec l'accord de claude-3, qui prévient tous les consommateurs.
 
 ## 1. Paquets du monorepo (npm workspaces)
@@ -52,10 +54,10 @@ export function createRng(seed?: number): Rng; // sans seed : crypto.getRandomVa
 export type ChipEvent = { type: 'earn' | 'bet' | 'payout' | 'bonus'; amount: number; reason: string; at: number };
 export function applyChipEvent(balance: number, e: ChipEvent): number;          // jamais négatif, plafonds documentés
 export interface WheelSegment { roomId: RoomId; probability: number; reason: string }   // Σ probability = 1
-export function computeWheel(profile: VisitorProfile): WheelSegment[];
+export function computeWheel(profile: VisitorProfile, exhibits: readonly Exhibit[] = []): WheelSegment[]; // sans catalogue : repli sur les intérêts indexés par roomId
 
 // packages/core/src/museum/planner.ts — partagé par le web (Roue du Destin) ET le MCP (propriétaire : claude-4)
-export function planTour(input: { profile: VisitorProfile; minutes: number; interests?: string[] }, rng: Rng): Tour;
+export function planTour(input: { profile: VisitorProfile; minutes: number; interests?: string[]; exhibits: readonly Exhibit[] }, rng: Rng): Tour; // le cœur est pur : l'appelant (web, MCP) passe les œuvres du chargeur de contenu
 
 // packages/core/src/museum/search.ts et timeline.ts (propriétaire : claude-2)
 export function searchExhibits(exhibits: readonly Exhibit[], q: { text?: string; roomId?: RoomId; era?: Era; yearFrom?: number; yearTo?: number }): Exhibit[];
