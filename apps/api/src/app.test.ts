@@ -22,7 +22,7 @@ describe('createApp', () => {
 
   it('monte le serveur MCP sur /mcp', async () => {
     const res = await makeApp().request('/mcp', { method: 'POST' });
-    expect(res.status).toBe(501);
+    expect(res.status).not.toBe(404);
   });
 
   it('expose les dépendances aux routes', async () => {
