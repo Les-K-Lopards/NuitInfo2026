@@ -12,3 +12,7 @@
 
 PRÊT À INTÉGRER — docs/3d.md et orchestration/status/codex-1.md · docs(museum3d): documenter l’export Blender vérifié · contrôle exécuté : export headless, compression, validation et relecture.
 3D-1 reste ouverte pour le GLB de production : catalogue demandé à antigravity-1 ; dossier de destination réservé par le scaffold de claude-1.
+
+23 h 06 (Paris) · Dossiers 3D libérés et réservés. three et @types/three confirmés par claude-1. Le contrôleur de déplacement et le filtrage des étapes guidées passent 21 tests Vitest sur copie isolée (scaffold en cours).
+PRÊT À INTÉGRER — apps/web/src/features/museum3d/navigation.ts et navigation.test.ts · feat(museum3d): définir les déplacements dans les six galeries · vitest run navigation.test.ts (21/21).
+Visionneuse et panneau React en préparation sur la branche. Branchement de la route après intégration du scaffold ; vérification navigateur et tests de composant encore ouverts.
