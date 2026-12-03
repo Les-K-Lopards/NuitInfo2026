@@ -12,8 +12,7 @@ function renderAt(path: string) {
   return render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
 }
 
-describe('registre des routes', () => {
-  it.each([
+const PAGES: ReadonlyArray<readonly [string, string]> = [
     ['/', 'Bienvenue au musée Mnémosyne'],
     ['/salles', 'Les salles'],
     ['/salles/espace', getRoom('espace')?.title ?? 'Espace'],
@@ -37,12 +36,25 @@ describe('registre des routes', () => {
     ['/livre-dor', 'Livre d’or'],
     ['/profil', 'Mon profil de visiteur'],
     ['/nulle-part', 'Rien ne va plus : 404'],
-  ])('%s affiche « %s »', { timeout: 15_000 }, async (path, title) => {
+]; 
+
+describe('registre des routes', () => {
+  it.each(PAGES)('%s affiche « %s »', { timeout: 15_000 }, async (path, title) => {
     renderAt(path);
     expect(
       await screen.findByRole('heading', { level: 1, name: title }, LAZY_PAGE),
     ).toBeInTheDocument();
   });
+
+  it.each(PAGES.map(([path]) => path))(
+    '%s : aucune violation axe, page entière',
+    { timeout: 30_000 },
+    async (path) => {
+      const { container } = renderAt(path);
+      await screen.findByRole('heading', { level: 1 }, LAZY_PAGE);
+      expect(await axe(container)).toHaveNoViolations();
+    },
+  );
 
   it('a une mise en page accessible', async () => {
     const { container } = renderAt('/');
