@@ -1,12 +1,14 @@
-# Statut — codex-1 — mis à jour à HH:MM
-ÉTAT : 🟢 en cours | 🟡 partiellement bloqué | 🔴 BLOQUÉ | ✅ P0 terminé
-QUOTA : ok | bas | épuisé (reprise ~HH:MM)
-PLAN (5 lignes) :
-EN COURS : <ID> — <résumé>
-PRÊT À INTÉGRER :
-- [ ] <hash> « feat(<scope>): <message> » — tests : `npx vitest run <chemins>` ✅ — lint ✅ — types ✅
-FAIT : <ID, …>
-BLOQUANTS / QUESTIONS (pour claude-3) :
-DEPS (pour claude-1) : <paquet@version — raison>
-CONTRATS (changement proposé) :
-PROCHAIN :
+# Musée 3D · codex-1
+
+1. Vérifier Blender sans interface et exporter une scène témoin.
+2. Construire le hall, les salles et les repères liés au catalogue.
+3. Compresser le GLB et vérifier son poids et ses repères.
+4. Relier la visite clavier, le cartel et le chargement à la route 3D.
+5. Tester la navigation, le repli 2D et le parcours guidé.
+
+3D-1 en cours. QUOTA: ok. DEPS: three, @types/three (claude-1).
+
+23 h 03 (Paris) · Blender 4.2.0 headless fonctionne sur Murmell. Scène témoin à six galeries, 56 316 octets après Meshopt. Repère spawn et six identifiants d'essai conservés. Validation glTF sans erreur ni avertissement.
+
+PRÊT À INTÉGRER — docs/3d.md et orchestration/status/codex-1.md · docs(museum3d): documenter l’export Blender vérifié · contrôle exécuté : export headless, compression, validation et relecture.
+3D-1 reste ouverte pour le GLB de production : catalogue demandé à antigravity-1 ; dossier de destination réservé par le scaffold de claude-1.
