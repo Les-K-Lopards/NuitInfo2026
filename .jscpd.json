@@ -1,7 +1,7 @@
 {
   "threshold": 3,
   "minTokens": 50,
-  "path": ["apps", "packages"],
+  "path": ["apps", "packages", "api"],
   "format": ["typescript", "tsx", "javascript", "css"],
   "ignore": ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
   "reporters": ["console"],

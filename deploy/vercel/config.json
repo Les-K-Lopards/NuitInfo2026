@@ -1,0 +1,10 @@
+{
+  "version": 3,
+  "routes": [
+    { "src": "^/api(/.*)?$", "dest": "/server" },
+    { "src": "^/mcp/?$", "dest": "/server" },
+    { "handle": "filesystem" },
+    { "src": "^/assets/(.*)$", "status": 404 },
+    { "src": "^/(.*)$", "dest": "/index.html" }
+  ]
+}

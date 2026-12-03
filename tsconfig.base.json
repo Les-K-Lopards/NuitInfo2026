@@ -19,7 +19,8 @@
     "types": ["node", "vite/client"],
     "paths": {
       "@mnemosyne/core/*": ["./packages/core/src/*/index.ts"],
-      "@mnemosyne/content": ["./packages/content/src/index.ts"]
+      "@mnemosyne/content": ["./packages/content/src/index.ts"],
+      "@k-lopards/litha-coffee-loader": ["./packages/litha-coffee-loader/src/index.ts"]
     }
   }
 }

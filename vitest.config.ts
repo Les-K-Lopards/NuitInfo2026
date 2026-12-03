@@ -8,6 +8,7 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 export const workspaceAliases = [
   { find: /^@mnemosyne\/core\/(\w+)$/, replacement: `${rootDir}packages/core/src/$1/index.ts` },
   { find: /^@mnemosyne\/content$/, replacement: `${rootDir}packages/content/src/index.ts` },
+  { find: /^@k-lopards\/litha-coffee-loader$/, replacement: `${rootDir}packages/litha-coffee-loader/src/index.ts` },
 ];
 
 export default defineConfig({
