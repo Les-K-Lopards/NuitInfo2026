@@ -1,0 +1,19 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 55vh, 36rem);
+  margin-block: 1rem;
+}
+
+.scene:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
