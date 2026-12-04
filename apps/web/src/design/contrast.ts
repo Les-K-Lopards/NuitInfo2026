@@ -97,10 +97,13 @@ export function stripCssComments(css: string): string {
 }
 
 /**
- * Lit les couleurs hexadécimales `--color-*` de chaque bloc d'une feuille de tokens.
- * Clé = sélecteur du bloc, valeur = nom du token sans le préfixe `--color-`.
+ * Lit les couleurs hexadécimales `--color-*` (ou d'un autre préfixe, `--room-` par exemple)
+ * de chaque bloc d'une feuille de tokens. Clé = sélecteur du bloc, valeur = nom sans le préfixe.
  */
-export function parseColorTokens(css: string): Map<string, Record<string, string>> {
+export function parseColorTokens(
+  css: string,
+  prefix = '--color-',
+): Map<string, Record<string, string>> {
   const themes = new Map<string, Record<string, string>>();
   for (const block of stripCssComments(css).split('}')) {
     const open = block.indexOf('{');
@@ -110,8 +113,8 @@ export function parseColorTokens(css: string): Map<string, Record<string, string
     const colors: Record<string, string> = {};
     for (const declaration of block.slice(open + 1).split(';')) {
       const [name = '', value = ''] = declaration.split(':').map((part) => part.trim());
-      if (name.startsWith('--color-') && HEX_COLOR.test(value)) {
-        colors[name.slice('--color-'.length)] = value;
+      if (name.startsWith(prefix) && HEX_COLOR.test(value)) {
+        colors[name.slice(prefix.length)] = value;
       }
     }
     if (Object.keys(colors).length > 0) {

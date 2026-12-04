@@ -52,6 +52,11 @@ describe('parseColorTokens', () => {
       .b { color: red; }`);
     expect([...themes.entries()]).toEqual([['.a', { x: '#112233' }]]);
   });
+
+  it('lit un autre préfixe', () => {
+    const themes = parseColorTokens('.a { --room-x: #112233; --color-y: #445566; }', '--room-');
+    expect(themes.get('.a')).toEqual({ x: '#112233' });
+  });
 });
 
 describe('auditContrast', () => {
@@ -74,6 +79,15 @@ describe('tokens.css respecte WCAG AA', () => {
   ])('thème %s', (_name, selector) => {
     expect(auditContrast(theme(selector))).toEqual([]);
   });
+
+  it.each(Object.entries(parseColorTokens(tokensCss, '--room-').get(BASE) ?? {}))(
+    'la salle %s porte du texte blanc en AA',
+    (_room, color) => {
+      expect(contrastRatio(theme(BASE)['text-on-accent'] ?? '', color)).toBeGreaterThanOrEqual(
+        AA_TEXT,
+      );
+    },
+  );
 
   it('le contraste élevé atteint AAA (7:1) pour le texte principal', () => {
     const colors = theme(HIGH_CONTRAST);

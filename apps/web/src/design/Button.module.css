@@ -7,7 +7,7 @@
   min-width: var(--target-min-size);
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   text-align: center;
@@ -39,13 +39,13 @@
 }
 
 .secondary {
-  background-color: var(--color-surface-raised);
-  border-color: var(--color-border);
-  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: var(--color-accent);
+  background-color: var(--color-surface-raised);
 }
 
 .ghost {

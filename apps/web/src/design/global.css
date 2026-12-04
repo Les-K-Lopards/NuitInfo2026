@@ -1,5 +1,6 @@
 @import url('@fontsource/atkinson-hyperlegible-next/latin-400.css');
 @import url('@fontsource/atkinson-hyperlegible-next/latin-700.css');
+@import url('@fontsource-variable/archivo/wdth.css');
 @import url('./tokens.css');
 
 /* Base de Mnémosyne : réinitialisation légère, typographie lisible, focus toujours visible. */
@@ -33,8 +34,10 @@ h3,
 h4 {
   margin: 0 0 var(--space-3);
   font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 

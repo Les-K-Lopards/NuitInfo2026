@@ -1,44 +1,56 @@
 /*
- * Design tokens de Mnémosyne : palette « nuit et or » (écho à l'affiche 2026).
- * Chaque couple texte/fond listé dans contrast-pairs.ts est vérifié WCAG AA par un test.
- * Thèmes : nuit (défaut) et contraste élevé (data-contrast="high" sur <html>).
+ * Design tokens de Mnémosyne : la signalétique d'un musée.
+ * Murs blancs de galerie, encre vert sombre, vert galerie (les murs de la visite 3D) pour l'action,
+ * et une couleur par salle, comme les panneaux d'orientation d'un vrai musée.
+ * Chaque couple texte/fond listé dans contrast.ts est vérifié WCAG AA par un test.
+ * Thèmes : galerie (défaut) et contraste élevé (data-contrast="high" sur <html>).
  * Réglages a11y posés sur <html> par useA11yStore : --text-scale, data-easy-reading, data-motion.
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Fonds */
-  --color-bg: #0b1026;
-  --color-surface: #141b3a;
-  --color-surface-raised: #1e2650;
-  --color-overlay: rgb(5 8 20 / 80%);
+  --color-bg: #f2f4f1;
+  --color-surface: #ffffff;
+  --color-surface-raised: #e6ebe7;
+  --color-overlay: rgb(16 32 27 / 72%);
 
   /* Textes */
-  --color-text: #f5efe0;
-  --color-text-muted: #c4bfd6;
-  --color-text-on-accent: #0b1026;
+  --color-text: #10201b;
+  --color-text-muted: #44524c;
+  --color-text-on-accent: #ffffff;
 
   /* Accents */
-  --color-accent: #e9b949;
-  --color-accent-hover: #f3cd6e;
-  --color-link: #f3cd6e;
-  --color-focus: #ffd866;
-  --color-border: #7c86c2;
-  --color-border-subtle: #2c3566;
+  --color-accent: #1d5a47;
+  --color-accent-hover: #14443a;
+  --color-link: #1d5a47;
+  --color-focus: #93420a;
+  --color-border: #6b7a73;
+  --color-border-subtle: #cfd8d3;
 
   /* Ères : archive (réel, sourcé) et futur (fiction assumée) — toujours doublé d'un libellé texte */
-  --color-archive: #8fcbff;
-  --color-future: #d4b8ff;
+  --color-archive: #1c5d8a;
+  --color-future: #6a3d9a;
 
   /* États */
-  --color-success: #7fdc9a;
-  --color-danger: #ff9a8f;
-  --color-warning: #ffd866;
+  --color-success: #1d6b38;
+  --color-danger: #b3261e;
+  --color-warning: #8a5300;
+
+  /* Salles : la couleur des murs de chaque galerie, assez sombre pour porter du texte blanc */
+  --room-sante-vivant: #1f6b52;
+  --room-climat-energie: #245d8a;
+  --room-espace: #4a3f8f;
+  --room-numerique-ia: #a23f1c;
+  --room-societe-inclusion: #7a325a;
+  --room-cabinet-curiosites: #7a5512;
+  --color-brass: #a8792c;
 
   /* Typographie */
   --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-display: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', georgia, serif;
+  --font-display: 'Archivo Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-display-stretch: 118%;
   --font-mono: ui-monospace, 'Cascadia Code', menlo, monospace;
   --text-scale: 1;
   --font-size-xs: 0.8125rem;
@@ -48,6 +60,7 @@
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
   --font-size-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --font-size-4xl: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
   --font-weight-regular: 400;
   --font-weight-bold: 700;
   --line-height-tight: 1.2;
@@ -69,18 +82,18 @@
 
   /* Formes */
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.75rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
-  --shadow-md: 0 6px 20px rgb(0 0 0 / 45%);
-  --shadow-glow: 0 0 0 1px var(--color-accent), 0 0 24px rgb(233 185 73 / 25%);
+  --shadow-sm: 0 1px 2px rgb(16 32 27 / 12%);
+  --shadow-md: 0 10px 30px rgb(16 32 27 / 14%);
+  --shadow-glow: 0 0 0 3px rgb(29 90 71 / 28%);
 
   /* Mise en page */
-  --layout-max-width: 72rem;
+  --layout-max-width: 76rem;
   --layout-gutter: clamp(1rem, 4vw, 2rem);
   --header-height: 4rem;
   --target-min-size: 2.75rem;
