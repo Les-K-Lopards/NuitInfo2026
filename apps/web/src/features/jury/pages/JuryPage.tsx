@@ -19,8 +19,9 @@ export default function JuryPage() {
       </PageHeading>
       <p className={styles.lead}>
         Mnémosyne est un musée en ligne qui couvre 2006 à 2046. Le sujet national et les cinq défis
-        y sont intégrés à l’application principale. Voici où les trouver et comment les essayer, en
-        une minute chacun ; chaque dossier détaillé est dans le dépôt public.
+        y sont intégrés : le menu a quatre rubriques (Le musée, Visite 3D, Activités, Livre d’or).
+        Voici où trouver chaque défi et comment l’essayer, en une minute ; chaque dossier détaillé
+        est dans le dépôt public.
       </p>
       <ol className={styles.list}>
         {JURY_CHALLENGES.map((challenge) => (
