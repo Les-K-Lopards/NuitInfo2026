@@ -4,8 +4,8 @@ import { getCopy } from '@mnemosyne/content';
 export const DEFAULT_ARGUS_COPY = {
   title: 'Argus, le détective',
   intro:
-    'En 2046, les IA comptent les cartes. Argus, physionomiste, garde l’entrée du Casino du Temps et soupçonne tout le monde. ' +
-    'Il vous posera 5 à 8 questions, puis rendra son verdict, avec ses raisons et ses doutes.',
+    'Argus, le détective du musée, vous pose 5 à 8 questions. Il devine ensuite si vous êtes un humain ou une IA, ' +
+    'et explique son verdict avec ses raisons et ses doutes. Physionomiste du Casino du Temps, il accorde le statut VIP aux humains qu’il reconnaît.',
   privacyNotice:
     'Vos réponses et la façon dont vous tapez (durées, collages, corrections, jamais les touches elles-mêmes) sont envoyées au serveur, ' +
     'et éventuellement à un modèle d’IA, pour l’analyse. Rien n’est conservé. Aucune limite de temps.',
