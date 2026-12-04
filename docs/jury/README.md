@@ -9,9 +9,9 @@ Projetés en 2046 par une obscure IA, nous sommes revenus en 2026 avec des souve
 | **Sujet national** — musée des réussites 2006→2046 | `/` (hall), `/salles`, `/oeuvres/:id` (cartel, version FALC, lecture audio), `/frise`, `/visites`, `/expositions/:id`, `/recherche`, `/visite-3d`, `/livre-dor` | [`../architecture.md`](../architecture.md), [`../3d.md`](../3d.md) |
 | **CGI** — Casino du Temps et accessibilité | `/casino`, `/casino/roue`, `/casino/vrai-ou-bluff`, `/casino/cartes`, toute URL inconnue (404), `/accessibilite` | [`cgi-casino.md`](cgi-casino.md) (guide, 22 références, mail), [`../accessibilite.md`](../accessibilite.md) |
 | **Toyota** — développer façon TPS | dépôt public, runs « TPS Challenge », SonarCloud `Les-K-Lopards_NuitInfo2026` | [`../kaizen.md`](../kaizen.md) |
-| **IA qu'à demander** — serveur MCP | `https://mnemosyne-klopards.vercel.app/mcp` (Streamable HTTP) ; les souvenirs proposés arrivent sur `/livre-dor` | [`../mcp/README.md`](../mcp/README.md), [`../mcp/demo-video.md`](../mcp/demo-video.md) |
+| **IA qu'à demander** — serveur MCP | `https://mnemosyne-klopards.vercel.app/mcp` (Streamable HTTP) ; les souvenirs proposés arrivent sur `/livre-dor` | [`guide de test jury`](../mcp/jury.md), [`../mcp/README.md`](../mcp/README.md), [`../mcp/demo-video.md`](../mcp/demo-video.md) |
 | **Litha** — Coffee Loading (paquet npm) | `/cafe-litha` (démo), puis toutes les attentes réelles : chargement 3D (progression réelle), Argus, Fortuna, Roue, livre d'or | [`../../packages/litha-coffee-loader/README.md`](../../packages/litha-coffee-loader/README.md), npm : [`litha-coffee-machine-loader`](https://www.npmjs.com/package/litha-coffee-machine-loader) |
-| **CESI** — To IA or not to BE (Argus) | `/argus` (aussi depuis le casino : le physionomiste) | [`../detective/strategie.md`](../detective/strategie.md), procès-verbaux [`humain`](../detective/pv-humain-simule.md) et [`IA`](../detective/pv-ia.md), [`script vidéo`](../detective/script-video.md) |
+| **CESI** — To IA or not to BE (Argus) | `/argus` (aussi depuis le casino : le physionomiste) | [`guide de test jury`](../detective/guide-jury.md), [`../detective/strategie.md`](../detective/strategie.md), procès-verbaux [`humain`](../detective/pv-humain-simule.md) et [`IA`](../detective/pv-ia.md), [`script vidéo`](../detective/script-video.md) |
 
 ## Lancer en local
 
