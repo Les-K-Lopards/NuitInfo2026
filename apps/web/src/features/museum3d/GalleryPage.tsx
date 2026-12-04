@@ -1,17 +1,53 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Link } from 'react-router';
+import { Button, LiveRegion } from '../../design';
 import { useCoffeeLoader } from '../cafe/useCoffeeLoader';
 import { ExhibitCard } from '../museum/ExhibitCard';
 import { exhibits, getExhibit } from '@mnemosyne/content';
 import { useCasinoStore } from '../casino/store';
-import type { mountGallery } from './gallery';
+import type { Gallery } from './gallery';
+import { locationName } from './layout';
+import { MoveControls, type MoveHandlers } from './MoveControls';
 import { MuseumMap } from './MuseumMap';
-import { guidedStops } from './navigation';
+import { actionForKey, guidedStops, type Action, type Pose } from './navigation';
 import styles from './gallery.module.css';
+
+/** Touche de déplacement, hors raccourcis du navigateur (Ctrl, Alt, Cmd). */
+function movementKey(event: KeyboardEvent): Action | undefined {
+  if (event.ctrlKey || event.altKey || event.metaKey) return undefined;
+  return actionForKey(event.key);
+}
+
+const WorkList = memo(function WorkList({
+  ids,
+  current,
+  onVisit,
+}: Readonly<{ ids: readonly string[]; current: string; onVisit: (id: string) => void }>) {
+  return (
+    <ul className={styles.works}>
+      {exhibits
+        .filter((exhibit) => ids.includes(exhibit.id))
+        .map((exhibit) => (
+          <li key={exhibit.id}>
+            <Button
+              variant="secondary"
+              className={styles.work}
+              aria-pressed={current === exhibit.id}
+              onClick={() => onVisit(exhibit.id)}
+            >
+              {exhibit.title}
+            </Button>
+          </li>
+        ))}
+    </ul>
+  );
+});
 
 export function Component() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const gallery = useRef<ReturnType<typeof mountGallery> | undefined>(undefined);
-  const [position, setPosition] = useState({ x: 0, z: 8 });
+  const gallery = useRef<Gallery | undefined>(undefined);
+  const keys = useRef(new Set<Action>());
+  const [pose, setPose] = useState<Pose>({ x: 0, z: 8, yaw: 0 });
   const [unavailable, setUnavailable] = useState(false);
   const [ids, setIds] = useState<string[]>([]);
   const [current, select] = useState('');
@@ -39,7 +75,7 @@ export function Component() {
           },
           onProgress: loader.setProgress,
           onSelect: select,
-          onPosition: setPosition,
+          onPosition: setPose,
           onError: failed,
         });
       })
@@ -52,67 +88,86 @@ export function Component() {
     };
   }, [loader, unavailable]);
 
-  function visit(id: string) {
+  const visit = useCallback((id: string) => {
     gallery.current?.focus(id);
     select(id);
+  }, []);
+
+  const handlers = useMemo<MoveHandlers>(
+    () => ({
+      press: (action) => gallery.current?.press(action),
+      release: (action) => gallery.current?.release(action),
+      step: (action) => gallery.current?.step(action),
+    }),
+    [],
+  );
+
+  function keyDown(event: KeyboardEvent<HTMLCanvasElement>) {
+    const action = movementKey(event);
+    if (!action) return;
+    event.preventDefault();
+    keys.current.add(action);
+    gallery.current?.press(action);
+  }
+
+  function keyUp(event: KeyboardEvent<HTMLCanvasElement>) {
+    const action = actionForKey(event.key);
+    if (!action) return;
+    keys.current.delete(action);
+    gallery.current?.release(action);
+  }
+
+  /** Une touche relâchée hors de la scène ne doit pas faire marcher le visiteur indéfiniment. */
+  function blur() {
+    for (const action of keys.current) gallery.current?.release(action);
+    keys.current.clear();
+  }
+
+  if (unavailable) {
+    return (
+      <p role="status" className={styles.notice}>
+        La galerie 3D est indisponible. Retrouvez les œuvres dans la{' '}
+        <Link to="/salles">version 2D du musée</Link>.
+      </p>
+    );
   }
 
   return (
-    <section>
-      {unavailable ? (
-        <p role="status">
-          La galerie 3D est indisponible. Retrouvez les œuvres dans la version 2D.
-        </p>
-      ) : (
-        <>
-          <p id="gallery-instructions">
-            Dans la scène, déplacez-vous avec les flèches, ZQSD ou WASD. Utilisez Tab pour choisir
-            une œuvre puis Entrée pour lire son cartel.
-          </p>
+    <div className={styles.gallery}>
+      <div className={styles.layout}>
+        <div className={styles.stage}>
           <canvas
             ref={canvas}
             className={styles.scene}
             tabIndex={0}
             aria-label="Galeries du musée"
             aria-describedby="gallery-instructions"
-            onKeyDown={(event) => {
-              if (
-                !event.ctrlKey &&
-                !event.altKey &&
-                !event.metaKey &&
-                gallery.current?.move(event.key)
-              )
-                event.preventDefault();
-            }}
+            onKeyDown={keyDown}
+            onKeyUp={keyUp}
+            onBlur={blur}
           />
-          <MuseumMap position={position} />
+          <MoveControls handlers={handlers} />
+        </div>
+        <div className={styles.aside}>
+          <MuseumMap pose={pose} />
+          <LiveRegion message={`Vous êtes dans : ${locationName(pose)}`} />
           {stops.length > 0 && (
-            <button
-              type="button"
+            <Button
               disabled={active === stops.length - 1}
               onClick={() => visit(stops[active + 1]!)}
             >
               {active < 0 ? 'Commencer la visite de la Roue' : 'Œuvre suivante du parcours'}
-            </button>
+            </Button>
           )}
-          <ul className={styles.works}>
-            {exhibits
-              .filter((exhibit) => ids.includes(exhibit.id))
-              .map((exhibit) => (
-                <li key={exhibit.id}>
-                  <button
-                    type="button"
-                    aria-pressed={current === exhibit.id}
-                    onClick={() => visit(exhibit.id)}
-                  >
-                    {exhibit.title}
-                  </button>
-                </li>
-              ))}
-          </ul>
-          {card && <ExhibitCard key={card.id} exhibit={card} headingLevel={2} />}
-        </>
-      )}
-    </section>
+          <section aria-labelledby="gallery-works" className={styles.worksSection}>
+            <h2 id="gallery-works" className={styles.worksTitle}>
+              Se placer devant une œuvre
+            </h2>
+            <WorkList ids={ids} current={current} onVisit={visit} />
+          </section>
+        </div>
+      </div>
+      {card && <ExhibitCard key={card.id} exhibit={card} headingLevel={2} />}
+    </div>
   );
 }

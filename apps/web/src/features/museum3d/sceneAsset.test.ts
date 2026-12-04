@@ -34,7 +34,9 @@ describe('scène 3D livrée (musee.glb)', () => {
   });
 
   it('place chaque œuvre dans la galerie de sa salle', () => {
-    const misplaced = [...anchors].filter(([id, point]) => wingAt(point) !== getExhibit(id)?.roomId);
+    const misplaced = [...anchors].filter(
+      ([id, point]) => wingAt(point) !== getExhibit(id)?.roomId,
+    );
     expect(misplaced.map(([id]) => id)).toEqual([]);
   });
 

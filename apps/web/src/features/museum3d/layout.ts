@@ -1,3 +1,4 @@
+import { getRoom } from '@mnemosyne/content';
 import type { RoomId } from '@mnemosyne/core/museum';
 import type { Position } from './navigation';
 
@@ -22,4 +23,10 @@ export function wingAt({ x, z }: Position): RoomId | undefined {
   return GALLERY_WINGS.find(
     (wing) => Math.abs(x - wing.x) <= WING_HALF_SIZE.x && Math.abs(z - wing.z) <= WING_HALF_SIZE.z,
   )?.id;
+}
+
+/** Nom du lieu où se trouve le visiteur : une salle ou la nef centrale. */
+export function locationName(position: Position): string {
+  const wing = wingAt(position);
+  return (wing && getRoom(wing)?.title) ?? 'Nef centrale';
 }
