@@ -6,12 +6,10 @@
 }
 
 .fieldset {
+  composes: frame from '../../design/surfaces.module.css';
   width: 100%;
-  margin: 0;
+  max-width: 48rem;
   padding: var(--space-4) var(--space-5);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
 }
 
 .legend {

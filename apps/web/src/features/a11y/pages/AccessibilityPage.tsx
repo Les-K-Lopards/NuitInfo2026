@@ -7,12 +7,12 @@ import styles from './AccessibilityPage.module.css';
 
 const MEASURES = [
   'Navigation complète au clavier, focus toujours visible, lien « Aller au contenu ».',
-  'Contrastes vérifiés automatiquement (niveau AA) pour le thème nuit et le thème contraste élevé.',
+  'Contrastes vérifiés automatiquement (niveau AA) pour le thème galerie, les couleurs des salles et le thème contraste élevé.',
   'Textes faciles à lire et à comprendre (FALC) pour chaque œuvre, lecture audio sur demande.',
   'Animations réduites automatiquement si votre système le demande ; aucun clignotement, aucune limite de temps.',
   'Une alternative en 2D à la visite en 3D, et une version texte de chaque résultat de jeu.',
   'Sons coupés par défaut ; résultats des jeux et des recherches annoncés aux lecteurs d’écran.',
-  'Zoom jusqu’à 200 % et taille de texte réglable sans perte de contenu.',
+  'Zoom jusqu’à 200 % et taille de texte réglable sans perte de contenu ; aucune page ne défile en largeur dès 320 px.',
 ];
 
 const LIMITS = [
