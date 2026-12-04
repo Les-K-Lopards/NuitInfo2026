@@ -1,22 +1,11 @@
 import { getRoom } from '@mnemosyne/content';
-import type { RoomId } from '@mnemosyne/core/museum';
 import type { Position } from './navigation';
+import { GALLERY_WINGS as wings, WING_HALF_SIZE, wingAt } from './layout';
 import styles from './gallery.module.css';
 
-const wings: readonly { id: RoomId; x: number; z: number }[] = [
-  { id: 'sante-vivant', x: -7.5, z: 0 },
-  { id: 'climat-energie', x: 7.5, z: 0 },
-  { id: 'espace', x: -7.5, z: -11 },
-  { id: 'numerique-ia', x: 7.5, z: -11 },
-  { id: 'societe-inclusion', x: -7.5, z: -22 },
-  { id: 'cabinet-curiosites', x: 7.5, z: -22 },
-];
-
 export function MuseumMap({ position }: Readonly<{ position: Position }>) {
-  const wing = wings.find(
-    ({ x, z }) => Math.abs(position.x - x) <= 4.5 && Math.abs(position.z - z) <= 5,
-  );
-  const location = wing ? getRoom(wing.id)?.title : 'Nef centrale';
+  const wing = wingAt(position);
+  const location = wing ? getRoom(wing)?.title : 'Nef centrale';
   return (
     <details>
       <summary>Plan du musée</summary>
@@ -26,7 +15,12 @@ export function MuseumMap({ position }: Readonly<{ position: Position }>) {
             <rect x="-3" y="-30" width="6" height="40" />
             {wings.map(({ id, x, z }, index) => (
               <g key={id}>
-                <rect x={x - 4.5} y={z - 5} width="9" height="10" />
+                <rect
+                  x={x - WING_HALF_SIZE.x}
+                  y={z - WING_HALF_SIZE.z}
+                  width={2 * WING_HALF_SIZE.x}
+                  height={2 * WING_HALF_SIZE.z}
+                />
                 <text
                   x={x}
                   y={z + 0.7}
