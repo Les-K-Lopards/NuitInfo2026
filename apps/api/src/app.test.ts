@@ -1,5 +1,5 @@
 import { HTTPException } from 'hono/http-exception';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, createDefaultDeps } from './app';
 
 const makeApp = () => createApp(createDefaultDeps({}));
@@ -16,7 +16,9 @@ describe('createApp', () => {
     async (path) => {
       const res = await makeApp().request(path);
       expect(res.status).toBe(404);
-      expect(await res.json()).toEqual({ error: { code: 'not_found', message: 'Ressource introuvable.' } });
+      expect(await res.json()).toEqual({
+        error: { code: 'not_found', message: 'Ressource introuvable.' },
+      });
     },
   );
 
@@ -43,5 +45,29 @@ describe('createApp', () => {
     const res = await app.request('/boom');
     expect(res.status).toBe(status);
     expect(await res.json()).toEqual({ error: { code, message } });
+  });
+});
+
+describe('createDefaultDeps', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('garde le livre d’or en mémoire sans Upstash', async () => {
+    const fetchSpy = vi.fn<typeof fetch>();
+    vi.stubGlobal('fetch', fetchSpy);
+    expect(await createDefaultDeps({}).store.list()).toEqual([]);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('partage le livre d’or via Upstash quand les deux variables existent', async () => {
+    const fetchSpy = vi.fn<typeof fetch>(async () => Response.json({ result: [] }));
+    vi.stubGlobal('fetch', fetchSpy);
+    const deps = createDefaultDeps({
+      UPSTASH_REDIS_REST_URL: 'https://upstash.example.test',
+      UPSTASH_REDIS_REST_TOKEN: 'test-token',
+    });
+    expect(await deps.store.list()).toEqual([]);
+    expect(fetchSpy.mock.calls[0]?.[0]).toBe('https://upstash.example.test');
   });
 });

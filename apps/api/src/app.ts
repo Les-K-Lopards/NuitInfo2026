@@ -6,11 +6,11 @@ import { createMcpRoutes } from './mcp';
 import { aiRoutes } from './routes/ai';
 import { detectiveRoutes } from './routes/detective';
 import { memoriesRoutes } from './routes/memories';
-import { createMemoryStore } from './store';
+import { createStore } from './store';
 
 export function createDefaultDeps(source: Readonly<Record<string, string | undefined>>): AppDeps {
   const env = parseEnv(source);
-  return { env, llm: createLlm(env), store: createMemoryStore() };
+  return { env, llm: createLlm(env), store: createStore(env) };
 }
 
 function errorBody(code: string, message: string) {
