@@ -80,8 +80,12 @@ describe('HallPage', () => {
     );
     const plan = screen.getByRole('region', { name: 'Plan du musée' });
     const links = within(plan).getAllByRole('link');
-    expect(links).toHaveLength(rooms.length);
+    expect(links).toHaveLength(rooms.length + 1);
     expect(links[0]).toHaveAttribute('href', '/salles/societe-inclusion');
+    expect(within(plan).getByRole('link', { name: 'Nef centrale : visite en 3D' })).toHaveAttribute(
+      'href',
+      '/visite-3d',
+    );
     expect(screen.getByRole('region', { name: 'Activités' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Toutes les activités' })).toHaveAttribute(
       'href',

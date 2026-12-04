@@ -55,7 +55,8 @@ export default function HallPage() {
       <section aria-labelledby="plan" className={styles.section}>
         <h2 id="plan">Plan du musée</h2>
         <p className={styles.intro}>
-          Six salles autour de la nef centrale. Choisissez-en une pour voir ses œuvres.
+          Six salles autour de la nef centrale. Choisissez-en une pour voir ses œuvres, ou entrez
+          dans la nef pour la parcourir en 3D.
         </p>
         <div className={styles.plan}>
           <ul className={styles.rooms}>
@@ -71,9 +72,13 @@ export default function HallPage() {
               </li>
             ))}
           </ul>
-          <div className={styles.nave} aria-hidden="true">
-            <span>Nef</span>
-            <span className={styles.entrance}>Entrée</span>
+          <div className={styles.nave}>
+            <Link to="/visite-3d" className={styles.naveLink}>
+              Nef centrale : visite en 3D
+            </Link>
+            <span className={styles.entrance} aria-hidden="true">
+              Entrée
+            </span>
           </div>
         </div>
       </section>
