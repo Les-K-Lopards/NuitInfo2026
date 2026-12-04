@@ -14,7 +14,7 @@ Une modale de chargement **accessible** où une **machine à café Litha Espress
 - Builds **ESM + UMD + `.d.ts`**, **7,4 ko gzip** tout compris (UMD), mesuré au build.
 - Wrappers officiels **React** (`/react`) et **Vue 3** (`/vue`), en points d'entrée séparés.
 
-Créé par l'équipe **Les K-Lopards** pour la Nuit de l'Info 2026 (défi Litha « Coffee Loading »). Démo en ligne : page **Café Litha** du musée Mnémosyne (`/cafe-litha`).
+Créé par l'équipe **Les K-Lopards** pour la Nuit de l'Info 2026 (défi Litha « Coffee Loading »). Démo en ligne : <https://mnemosyne-klopards.vercel.app/cafe-litha> (page **Café Litha** du musée Mnémosyne : bac à sable, code prêt à copier, usages dans le musée).
 
 ## Installation
 
