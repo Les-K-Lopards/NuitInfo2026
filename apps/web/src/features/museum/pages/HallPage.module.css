@@ -187,7 +187,7 @@
 }
 
 .activities {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: var(--space-5);
   max-width: none;
   padding: 0;

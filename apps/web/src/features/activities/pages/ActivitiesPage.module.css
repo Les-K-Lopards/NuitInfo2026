@@ -13,12 +13,33 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Écran moyen : le casino (trois jeux) occupe une ligne, Argus et le Café Litha se partagent la suivante */
+@media (width >= 44rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 72rem) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .list > li:first-child {
+    grid-column: auto;
+  }
 }
 
 .activity {
