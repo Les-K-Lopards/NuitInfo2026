@@ -1,4 +1,4 @@
-import { Group, Mesh, MeshBasicMaterial, Vector3 } from 'three';
+import { DirectionalLight, Group, Mesh, MeshBasicMaterial, PointLight, Vector3 } from 'three';
 import { afterEach, expect, it, vi } from 'vitest';
 import { mountGallery } from './gallery';
 
@@ -34,7 +34,7 @@ function setup() {
     onPosition: vi.fn(), onReady: vi.fn(), onSelect: vi.fn(), onError: vi.fn(), onProgress: vi.fn(),
   };
   const gallery = mountGallery(canvas, events);
-  const [url, ready, progress, error] = load.mock.calls[0];
+  const [url, ready, progress, error] = load.mock.calls.at(-1)!;
   expect(url).toBe('/museum/musee.glb');
   return { canvas, bounds, events, gallery, ready, progress, error, disconnect };
 }
@@ -112,4 +112,17 @@ it('signale la progression mesurable et les erreurs, puis ignore les rappels tar
   expect(events.onError).toHaveBeenCalledTimes(2);
   expect(events.onReady).not.toHaveBeenCalled();
   expect(events.onPosition).not.toHaveBeenCalled();
+});
+
+it.each([
+  ['sans lampes : ajoute un soleil d’appoint', [] as PointLight[], 1],
+  ['avec ses lampes : garde son éclairage', [new PointLight()], 0],
+])('éclaire un modèle %s', (_label, lamps, suns) => {
+  const { gallery, ready } = setup();
+  const model = new Group();
+  model.add(...lamps);
+  ready({ scene: model });
+  const added = model.parent?.children.filter((child) => child instanceof DirectionalLight) ?? [];
+  expect(added).toHaveLength(suns);
+  gallery.dispose();
 });

@@ -1,6 +1,9 @@
 import {
+  ACESFilmicToneMapping,
   Color,
+  DirectionalLight,
   HemisphereLight,
+  Light,
   Mesh,
   PerspectiveCamera,
   Raycaster,
@@ -31,11 +34,29 @@ function disposeModel(model: Object3D) {
   });
 }
 
+/** Lumière d’ambiance : discrète si le GLB apporte ses lampes, sinon complétée par un « soleil ». */
+const FILL_WITH_MODEL_LIGHTS = 0.6;
+const FILL_ALONE = 1.2;
+
+function lightScene(scene: Scene, model: Object3D, fill: HemisphereLight) {
+  let modelLights = false;
+  model.traverse((object) => {
+    if (object instanceof Light) modelLights = true;
+  });
+  if (modelLights) return;
+  fill.intensity = FILL_ALONE;
+  const sun = new DirectionalLight(0xfff6e6, 1.6);
+  sun.position.set(4, 10, 6);
+  scene.add(sun);
+}
+
 export function mountGallery(canvas: HTMLCanvasElement, events: GalleryEvents) {
   const renderer = new WebGLRenderer({ canvas, antialias: true });
+  renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
   scene.background = new Color(0xe9dfca);
-  scene.add(new HemisphereLight(0xfff5dd, 0x929eaf, 2));
+  const fill = new HemisphereLight(0xfff5dd, 0x929eaf, FILL_WITH_MODEL_LIGHTS);
+  scene.add(fill);
   const camera = new PerspectiveCamera(65, 1, 0.05, 100);
   camera.position.set(0, 1.65, 8);
   const anchors = new Map<string, Vector3>();
@@ -105,6 +126,7 @@ export function mountGallery(canvas: HTMLCanvasElement, events: GalleryEvents) {
       }
       model = loaded;
       scene.add(loaded);
+      lightScene(scene, loaded, fill);
       loaded.traverse((object) => {
         const id: unknown = object.userData.exhibitId;
         if (typeof id === 'string') anchors.set(id, object.getWorldPosition(new Vector3()));
