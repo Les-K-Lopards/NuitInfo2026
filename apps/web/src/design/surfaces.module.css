@@ -1,0 +1,44 @@
+/*
+ * Surfaces partagées de la signalétique du musée, à réutiliser par composition
+ * (`composes: plaque from '…/design/surfaces.module.css';`) plutôt que recopiées.
+ */
+
+/* Plaque : surface blanche, filet fin et bandeau vert galerie en tête (jeux, défis, registres). */
+.plaque {
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-block-start: 6px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* Cadre : surface blanche et filet fin (groupes de champs, scènes de démonstration). */
+.frame {
+  margin: 0;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* Action principale d'un jeu : vert galerie, angle discret, état indisponible lisible sans opacité. */
+.action {
+  min-block-size: var(--target-min-size);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-accent-hover);
+}
+
+.action:disabled,
+.action[aria-disabled='true'] {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

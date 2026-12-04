@@ -19,14 +19,21 @@ describe('CasinoPage', () => {
     useCasinoStore.getState().reset();
   });
 
-  it('présente le solde, les tables et le barème public', () => {
+  it('présente le solde, les jeux, le barème public et les réglages', () => {
     renderPage();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Les jeux',
+      'Gagner des jetons',
+      'Derniers mouvements',
+      'Réglages du casino',
+    ]);
     expect(screen.getByText(`${STARTING_BALANCE} jetons`)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Roue du Destin' })).toHaveAttribute('href', '/casino/roue');
     expect(screen.getByRole('link', { name: 'Vrai ou Bluff avec Fortuna' })).toHaveAttribute('href', '/casino/vrai-ou-bluff');
     expect(screen.getAllByRole('row')).toHaveLength(Object.keys(LEARNING_REWARDS).length + 1);
     expect(screen.getByText(/Aucun mouvement/)).toBeInTheDocument();
-    expect(screen.getByText(/Visiter comporte des risques/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sons du casino' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('group', { name: 'Votre avatar de joueur' })).toBeInTheDocument();
   });
 
   it('montre le statut VIP et les derniers mouvements', () => {

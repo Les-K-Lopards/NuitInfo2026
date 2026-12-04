@@ -18,7 +18,7 @@ export function AvatarPicker() {
   const avatar = useCasinoStore((s) => s.avatar);
   const setAvatar = useCasinoStore((s) => s.setAvatar);
   return (
-    <fieldset className={styles.form}>
+    <fieldset className={styles.fieldset}>
       <legend>Votre avatar de joueur</legend>
       {AVATARS.map((value) => (
         <label key={value} className={styles.choice}>

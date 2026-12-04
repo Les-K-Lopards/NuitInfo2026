@@ -27,7 +27,7 @@ export function BetForm({ allowed, onBet }: Readonly<BetFormProps>) {
   };
   return (
     <form className={styles.form} onSubmit={submit}>
-      <fieldset>
+      <fieldset className={styles.fieldset}>
         <legend>Votre verdict</legend>
         {(['vrai', 'bluff'] as const).map((value) => (
           <label key={value} className={styles.choice}>
@@ -36,7 +36,7 @@ export function BetForm({ allowed, onBet }: Readonly<BetFormProps>) {
           </label>
         ))}
       </fieldset>
-      <fieldset>
+      <fieldset className={styles.fieldset}>
         <legend>Votre mise, c’est votre confiance</legend>
         {PAYOUT_TABLE.map((row) => (
           <label key={row.stake} className={styles.choice}>
