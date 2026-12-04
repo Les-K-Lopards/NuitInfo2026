@@ -1,5 +1,6 @@
 import { buildReport, percent } from '@mnemosyne/core/detective';
 import { useEffect, useMemo, useRef } from 'react';
+import { usePageTitle } from '../../../lib/usePageTitle';
 import { useCasinoStore } from '../../casino/store';
 import styles from '../Argus.module.css';
 import { AnswerForm } from '../components/AnswerForm';
@@ -19,6 +20,7 @@ const newDate = (): Date => new Date();
 
 export default function ArgusPage({ request, today = newDate, now }: ArgusPageProps) {
   const copy = useMemo(() => argusCopy(), []);
+  usePageTitle(copy.title);
   const { state, start, submit, quit } = useInterrogation(request);
   const grantVip = useCasinoStore((s) => s.grantVip);
   const earn = useCasinoStore((s) => s.earn);

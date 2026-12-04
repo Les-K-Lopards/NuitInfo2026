@@ -1,8 +1,9 @@
 import { getRoom } from '@mnemosyne/content';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
+import { APP_NAME } from '../lib/usePageTitle';
 import { routes } from './routes';
 
 /** Pages chargées à la demande : sous charge (suite complète en parallèle), le premier import peut dépasser 1 s. */
@@ -39,12 +40,26 @@ const PAGES: ReadonlyArray<readonly [string, string]> = [
 ]; 
 
 describe('registre des routes', () => {
+  beforeEach(() => {
+    document.title = '';
+  });
+
   it.each(PAGES)('%s affiche « %s »', { timeout: 15_000 }, async (path, title) => {
     renderAt(path);
     expect(
       await screen.findByRole('heading', { level: 1, name: title }, LAZY_PAGE),
     ).toBeInTheDocument();
   });
+
+  it.each(PAGES.filter(([path]) => path !== '/'))(
+    '%s donne un titre d’onglet propre à la page (WCAG 2.4.2)',
+    { timeout: 15_000 },
+    async (path) => {
+      renderAt(path);
+      await screen.findByRole('heading', { level: 1 }, LAZY_PAGE);
+      await waitFor(() => expect(document.title.endsWith(` · ${APP_NAME}`)).toBe(true));
+    },
+  );
 
   it.each(PAGES.map(([path]) => path))(
     '%s : aucune violation axe, page entière',

@@ -1,4 +1,5 @@
 import { exhibits, rooms } from '@mnemosyne/content';
+import { PageHeading } from '../../../design';
 import { Link } from 'react-router';
 import { WheelOfFate } from '../components/WheelOfFate';
 import { SoundToggle } from '../components/SoundToggle';
@@ -6,7 +7,7 @@ import { SoundToggle } from '../components/SoundToggle';
 export default function WheelPage() {
   return (
     <section aria-labelledby="titre-page">
-      <h1 id="titre-page">Roue du Destin</h1>
+      <PageHeading id="titre-page">Roue du Destin</PageHeading>
       <p>
         Faites vos jeux : la roue choisit une salle, puis compose et raconte une visite sur mesure. Ses cases ne sont pas
         égales : elles suivent vos goûts, appris des œuvres que vous lisez, tout en laissant sa chance à chaque salle.

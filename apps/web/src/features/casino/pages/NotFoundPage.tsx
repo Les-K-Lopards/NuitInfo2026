@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PageHeading } from '../../../design';
 import { Link } from 'react-router';
 import { wheelArcs } from '@mnemosyne/core/casino';
 import { RouletteWheel, type WheelSlice } from '../components/RouletteWheel';
@@ -23,7 +24,7 @@ export default function NotFoundPage() {
 
   return (
     <section aria-labelledby="titre-page">
-      <h1 id="titre-page">Rien ne va plus : 404</h1>
+      <PageHeading id="titre-page">Rien ne va plus : 404</PageHeading>
       <RouletteWheel
         slices={HTTP_SLICES}
         rotationDeg={LANDING_ROTATION}

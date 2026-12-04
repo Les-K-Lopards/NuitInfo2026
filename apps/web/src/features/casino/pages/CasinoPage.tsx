@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { PageHeading } from '../../../design';
 import { CHIP_LIMITS, LEARNING_REWARDS, type ChipEvent, type LearningKind } from '@mnemosyne/core/casino';
 import { AvatarIcon, AvatarPicker } from '../components/AvatarPicker';
 import { SoundToggle } from '../components/SoundToggle';
@@ -52,7 +53,7 @@ export default function CasinoPage() {
   const recent = keyedEvents(events).slice(-5).reverse();
   return (
     <section aria-labelledby="titre-page" className={styles.page}>
-      <h1 id="titre-page">Casino du Temps</h1>
+      <PageHeading id="titre-page">Casino du Temps</PageHeading>
       <p className={styles.lead}>
         Ici, on ne mise pas d’argent : on mise sa curiosité. Les jetons se gagnent <strong>en apprenant</strong> au musée
         et ne s’achètent jamais. Toutes les probabilités sont affichées.
