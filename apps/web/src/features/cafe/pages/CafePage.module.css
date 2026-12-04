@@ -4,6 +4,7 @@
   gap: var(--space-7);
   max-width: var(--layout-max-width);
   margin: 0 auto;
+  padding-bottom: var(--space-6);
 }
 
 .hero {
@@ -11,8 +12,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
-
-
 
 .lead {
   max-width: var(--measure);
@@ -63,14 +62,11 @@
 }
 
 .fieldset {
+  composes: frame from '../../../design/surfaces.module.css';
   display: grid;
   min-inline-size: 0;
   gap: var(--space-3);
-  margin: 0;
   padding: var(--space-4);
-  border: var(--border-width) solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
 }
 
 .fieldset legend {
@@ -147,14 +143,13 @@
 }
 
 .stage {
+  composes: frame from '../../../design/surfaces.module.css';
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   position: sticky;
   top: calc(var(--header-height) + var(--space-4));
   padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: radial-gradient(circle at 50% 30%, var(--color-surface-raised), var(--color-bg));
 }
 
 .actions,
@@ -164,11 +159,6 @@
   gap: var(--space-3);
   align-items: center;
 }
-
-
-
-
-
 
 .copyBlock {
   display: grid;
@@ -197,12 +187,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: var(--space-4);
+  max-width: none;
   margin: 0;
 }
 
 .uses div {
   padding: var(--space-4);
-  border-left: 4px solid var(--color-accent);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-inline-start: 4px solid var(--color-accent);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
 }

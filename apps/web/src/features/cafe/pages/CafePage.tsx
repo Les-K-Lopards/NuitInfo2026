@@ -26,9 +26,9 @@ const ELEMENT_SNIPPET = `<script type="module">
 
 const USES: ReadonlyArray<{ where: string; how: string }> = [
   { where: 'Visite 3D', how: 'progression réelle du téléchargement des salles, octet par octet' },
-  { where: 'Casino du Temps', how: 'Fortuna réfléchit à sa réplique : mode indéterminé' },
-  { where: 'Argus', how: 'le physionomiste analyse votre message : mode indéterminé' },
-  { where: 'Ailes du musée', how: 'messages thématisés pour chaque aile, de l’espace au vivant' },
+  { where: 'Casino du Temps', how: 'pendant que Fortuna invente une carte (durée inconnue)' },
+  { where: 'Argus', how: 'pendant qu’Argus lit votre réponse (durée inconnue)' },
+  { where: 'Salles du musée', how: 'un message différent pour chaque salle, de l’espace au vivant' },
 ];
 
 const A11Y_POINTS: readonly string[] = [
@@ -83,11 +83,11 @@ export default function CafePage() {
   return (
     <article className={styles.page}>
       <div className={styles.hero}>
-        <PageHeading eyebrow="Défi Litha · Coffee Loading">Café Litha</PageHeading>
+        <PageHeading eyebrow="Activités · défi Litha">Café Litha</PageHeading>
         <p className={styles.lead}>
           Dans Mnémosyne, chaque attente est servie par une machine à café Litha Espresso : le café coule et le verre
-          se remplit au rythme du vrai chargement. Ce loader est un paquet npm autonome, sans framework et accessible,
-          que vous pouvez réutiliser dans n’importe quel site.
+          se remplit au rythme du vrai chargement. Cette animation d’attente (un « loader ») est un paquet npm
+          autonome et accessible, que vous pouvez réutiliser dans n’importe quel site.
         </p>
         <ul className={styles.links}>
           <li>
@@ -100,8 +100,8 @@ export default function CafePage() {
       </div>
 
       <section className={styles.section} aria-labelledby="sandbox-title">
-        <h2 id="sandbox-title">Bac à sable</h2>
-        <p>Réglez la machine : l’aperçu et le code se mettent à jour en direct.</p>
+        <h2 id="sandbox-title">Essayer la machine</h2>
+        <p>Réglez la machine : l’aperçu et le code ci-dessous se mettent à jour en direct.</p>
         <div className={styles.sandbox}>
           <SandboxControls config={config} onChange={update} />
           <div className={styles.stage}>
