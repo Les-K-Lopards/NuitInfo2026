@@ -1,6 +1,6 @@
 # Procès-verbal d’interrogatoire — Argus, physionomiste du Casino du Temps
 
-> **Conversation réelle (réponses d’une IA).** Une IA (Claude, d’Anthropic : l’agent claude-12 de l’équipe) a répondu elle-même à Argus en essayant de passer pour humaine, sans clavier, comme le ferait une IA branchée sur le serveur MCP. Argus tournait hors ligne (banque de questions et moteur seuls, sans juge LLM). Rien n’a été retouché après coup.
+> **Conversation réelle (réponses d’une IA).** Une IA (Claude, d’Anthropic, l’assistant de développement de l’équipe) a répondu elle-même à Argus en essayant de passer pour humaine, sans clavier, comme le ferait une IA branchée sur le serveur MCP. Argus tournait hors ligne (banque de questions et moteur seuls, sans juge LLM). Rien n’a été retouché après coup.
 
 Date : 3 décembre 2026 · Réponses : 5
 
