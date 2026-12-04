@@ -1,6 +1,6 @@
 # Script de la vidéo CESI (≤ 2 min) — « To IA or not to BE »
 
-Format : capture d’écran du site déployé + voix off. Deux passages réels devant Argus : un humain, puis une IA. Durée cible : 1 min 50.
+Format : capture d’écran du site déployé (https://mnemosyne-klopards.vercel.app/argus) + voix off. Deux passages réels devant Argus : un humain, puis une IA. Durée cible : 1 min 50.
 
 | Temps | Image | Voix off |
 |---|---|---|

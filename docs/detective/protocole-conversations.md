@@ -4,7 +4,7 @@ Objectif : produire deux procès-verbaux **réels**, un humain, un IA, qui rempl
 
 ## Avant de commencer
 1. Vérifier que la clé LLM est active : `POST /api/ai/probe` doit renvoyer `outcome: "live"` et `GET /api/ai/status` le mode `live`. Si `fallback`, Argus tourne en repli hors ligne : le noter dans le PV (champ « Fournisseur »).
-2. Ouvrir `/argus` sur le site déployé, navigateur à jour, clavier physique.
+2. Ouvrir `https://mnemosyne-klopards.vercel.app/argus`, navigateur à jour, clavier physique.
 
 ## Conversation HUMAINE (une personne de l'équipe)
 - Écrire **soi-même, au clavier**, sans coller, sans onglet voisin, sans correcteur ni dictée (sinon cocher « aide technique » et le noter).
@@ -35,3 +35,8 @@ Objectif : produire deux procès-verbaux **réels**, un humain, un IA, qui rempl
 
 ## Lecture honnête
 Un verdict faux ou « indécis » n'est pas un échec du livrable : il est consigné et commenté, car Argus annonce lui-même ses limites (voir `strategie.md`).
+
+## Procédure express (clé LLM posée dans Vercel)
+1. Vérifier `POST https://mnemosyne-klopards.vercel.app/api/ai/probe` → `outcome: "live"` (sinon la clé est refusée : ne rien rejouer).
+2. Jouer la conversation humaine puis la conversation IA sur `https://mnemosyne-klopards.vercel.app/argus`, avec le gabarit ci-dessus.
+3. Exporter les deux PV vers `docs/detective/pv-humain.md` et `pv-ia.md` (remplacent les versions mock), commiter, prévenir claude-3.

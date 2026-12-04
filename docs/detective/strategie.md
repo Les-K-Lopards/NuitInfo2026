@@ -82,3 +82,6 @@ Hors cas adverses : **aucune erreur quand Argus tranche**, et 2 abstentions sur 
 - **Conversation IA** : `pv-ia.md` (mock, verdict IA 99 %, aucune frappe).
 - **Conversation « humaine »** : `pv-humain-simule.md` (mock, réponses rédigées par l'agent, frappe simulée, verdict Humain 2 %), en attendant la partie réelle de Sacha (`pv-humain.md`).
 - **Avec le vrai LLM** : à refaire dès l'arrivée de la clé ; le moteur, les poids et le verdict restent les mêmes, seuls les piques et les questions changent.
+
+## En ligne
+Argus est jouable sur https://mnemosyne-klopards.vercel.app/argus (API : `POST /api/detective/turn`). Vérifié le 4 décembre : la page répond 200 et l'API renvoie la première question puis une pique tirée des indices (`source: "offline"`, fournisseur `mock`, en attendant la clé LLM).
