@@ -4,7 +4,7 @@ import { bluffs, exhibits, getExhibit, rooms } from '@mnemosyne/content';
 import { planTour, searchExhibits } from '@mnemosyne/core/museum';
 import { createRng } from '@mnemosyne/core/shared';
 
-import type { AppDeps } from '../env';
+import { publicSiteUrl, type AppDeps } from '../env';
 import { runTurn } from '../routes/detective/turn';
 import { submitMemory } from '../store';
 import type { GuestbookPort, McpDeps, McpLogger, MuseumPort } from './deps';
@@ -53,7 +53,7 @@ export function createMcpDeps(app: Pick<AppDeps, 'env' | 'store' | 'llm'>, log: 
   return {
     museum: museumFromContent,
     guestbook: guestbookFromApp(app),
-    links: createSiteLinks(resolveSiteUrl(env.PUBLIC_SITE_URL)),
+    links: createSiteLinks(resolveSiteUrl(publicSiteUrl(env))),
     rng: () => createRng(),
     confirmations: createConfirmationCodec(confirmationSecret(env.MCP_WRITE_TOKENS)),
     writeLimiter: createRateLimiter(WRITE_LIMIT),

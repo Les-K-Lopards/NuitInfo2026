@@ -1,6 +1,6 @@
 import type { Hono } from 'hono';
 
-import type { AppDeps } from '../env';
+import { platformHosts, publicSiteUrl, type AppDeps } from '../env';
 import { resolveSiteUrl } from './links';
 import { createMcpHttpApp, hostList } from './routes';
 import { parseWriteTokens } from './security/auth';
@@ -12,10 +12,11 @@ import { createMcpDeps, REQUEST_LIMIT } from './wiring';
  */
 export function createMcpRoutes(deps: AppDeps): Hono {
   const { env } = deps;
-  const siteUrl = resolveSiteUrl(env.PUBLIC_SITE_URL);
+  const siteUrl = resolveSiteUrl(publicSiteUrl(env));
+  const deployment = platformHosts(env);
   return createMcpHttpApp(createMcpDeps(deps), {
-    allowedHosts: hostList(env.ALLOWED_HOSTS, siteUrl),
-    allowedOrigins: hostList(env.ALLOWED_ORIGINS, siteUrl),
+    allowedHosts: hostList([...env.ALLOWED_HOSTS, ...deployment], siteUrl),
+    allowedOrigins: hostList([...env.ALLOWED_ORIGINS, ...deployment], siteUrl),
     writeTokens: parseWriteTokens(env.MCP_WRITE_TOKENS),
     requestLimit: REQUEST_LIMIT,
   });

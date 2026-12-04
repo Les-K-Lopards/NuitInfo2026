@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseEnv } from './env';
+import { parseEnv, platformHosts, publicSiteUrl } from './env';
 
 describe('parseEnv', () => {
   it('applique les valeurs par défaut', () => {
@@ -28,5 +28,29 @@ describe('parseEnv', () => {
     ['URL non https', { PUBLIC_SITE_URL: 'ftp://example.org' }],
   ])('refuse : %s', (_label, source) => {
     expect(() => parseEnv(source)).toThrow();
+  });
+});
+
+describe('variables système de Vercel', () => {
+  it('liste les hôtes du déploiement et déduit l’URL publique de la production', () => {
+    const env = parseEnv({
+      VERCEL_URL: 'musee-abc.vercel.app',
+      VERCEL_PROJECT_PRODUCTION_URL: 'musee.vercel.app',
+    });
+    expect(platformHosts(env)).toEqual(['musee.vercel.app', 'musee-abc.vercel.app']);
+    expect(publicSiteUrl(env)).toBe('https://musee.vercel.app');
+  });
+
+  it('préfère PUBLIC_SITE_URL et reste vide hors de Vercel', () => {
+    expect(
+      publicSiteUrl(
+        parseEnv({
+          PUBLIC_SITE_URL: 'https://musee.example',
+          VERCEL_PROJECT_PRODUCTION_URL: 'x.vercel.app',
+        }),
+      ),
+    ).toBe('https://musee.example');
+    expect(publicSiteUrl(parseEnv({}))).toBeUndefined();
+    expect(platformHosts(parseEnv({}))).toEqual([]);
   });
 });

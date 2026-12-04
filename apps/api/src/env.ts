@@ -28,6 +28,10 @@ export const envSchema = z.object({
   ALLOWED_ORIGINS: csvList,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optionalText,
+  /** Variables système de Vercel (noms d’hôte sans protocole), injectées à l’exécution. */
+  VERCEL_URL: optionalText,
+  VERCEL_BRANCH_URL: optionalText,
+  VERCEL_PROJECT_PRODUCTION_URL: optionalText,
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -39,6 +43,21 @@ export function parseEnv(source: Readonly<Record<string, string | undefined>>): 
     known.filter((key) => source[key]?.trim()).map((key) => [key, source[key]?.trim()]),
   );
   return envSchema.parse(filled);
+}
+
+/** Noms d’hôte du déploiement Vercel courant (production, branche, URL unique). */
+export function platformHosts(env: Env): string[] {
+  return [env.VERCEL_PROJECT_PRODUCTION_URL, env.VERCEL_BRANCH_URL, env.VERCEL_URL].filter(
+    (host): host is string => host !== undefined,
+  );
+}
+
+/** URL publique du site : PUBLIC_SITE_URL, sinon le domaine de production Vercel. */
+export function publicSiteUrl(env: Env): string | undefined {
+  if (env.PUBLIC_SITE_URL) return env.PUBLIC_SITE_URL;
+  return env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined;
 }
 
 /** Dépendances injectées dans toutes les routes (c.get('deps')). */
