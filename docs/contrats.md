@@ -89,7 +89,7 @@ Erreurs : `{ error: { code: string, message: string /* français */ } }` avec le
 
 Chaque feature expose ses routes, le registre les assemble.
 
-- **Web** : `apps/web/src/features/<feature>/routes.tsx` exporte `export const routes: RouteObject[]` (pages chargées en `lazy`). Le registre `apps/web/src/app/routes.tsx` les concatène. Features : `museum`, `a11y`, `jury`, `casino`, `detective`, `museum3d`, `cafe`, `memories`.
+- **Web** : `apps/web/src/features/<feature>/routes.tsx` exporte `export const routes: RouteObject[]` (pages chargées en `lazy`). Le registre `apps/web/src/app/routes.tsx` les concatène. Features : `museum`, `a11y`, `jury`, `casino`, `detective`, `museum3d`, `activities`, `cafe`, `memories`. Le menu (quatre rubriques) et le pied de page sont décrits dans `apps/web/src/app/shell/navigation.ts`.
 - **API** : `apps/api/src/routes/<x>/index.ts` exporte `export const <x>Routes: Hono`, monté par `createApp()` sur `/api/<x>` (`ai`, `detective`, `memories`). `apps/api/src/mcp/index.ts` exporte `export function createMcpRoutes(deps: AppDeps): Hono`, monté sur `/mcp`. `AppDeps` (dans `apps/api/src/env.ts`) = `{ env, llm, store }`.
 - **Passerelle LLM** : `apps/api/src/llm/index.ts`
   ```ts
@@ -113,7 +113,7 @@ Chaque feature expose ses routes, le registre les assemble.
 
 ## 7. Routes web pré-enregistrées
 
-`/` (hall), `/salles`, `/salles/:roomId`, `/oeuvres/:exhibitId`, `/frise`, `/visites`, `/visite`, `/expositions/:id`, `/recherche`, `/visite-3d`, `/casino`, `/casino/roue`, `/casino/vrai-ou-bluff`, `/casino/cartes`, `/argus`, `/cafe-litha`, `/livre-dor`, `/accessibilite`, `/credits`, `/jury`, `*` (404).
+`/` (hall), `/salles`, `/salles/:roomId`, `/oeuvres/:exhibitId`, `/frise`, `/visites`, `/visite`, `/expositions/:id`, `/recherche`, `/visite-3d`, `/activites`, `/casino`, `/casino/roue`, `/casino/vrai-ou-bluff`, `/casino/cartes`, `/argus`, `/cafe-litha`, `/livre-dor`, `/accessibilite`, `/profil`, `/credits`, `/jury`, `*` (404).
 
 ## 8. Variables d'environnement (jamais dans le dépôt ; `.env.example` sans valeurs)
 

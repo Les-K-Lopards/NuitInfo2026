@@ -2,7 +2,7 @@
 
 > Nuit de l'Info 2026 · équipe **Les K-Lopards** · sujet national « Créer votre musée des réussites de l'Humanité ».
 
-Projetés en 2046 par une obscure IA, nous sommes revenus en 2026 avec des souvenirs du futur qui s'effacent. Le musée Mnémosyne les garde : chaque œuvre comprise devient un « souvenir stabilisé » et rapporte des jetons de mémoire, sans aucune pression temporelle.
+Un musée en ligne des réussites de l'humanité : de vraies réussites de 2006 à 2026, chacune avec ses sources, puis des souvenirs d'un futur possible jusqu'en 2046, une fiction toujours signalée comme telle. On le visite en 2D ou en 3D, à la première personne, au clavier, à la souris ou au doigt. Le récit : projetés en 2046 par une obscure IA, nous sommes revenus en 2026 avec des souvenirs du futur qui s'effacent, et le musée Mnémosyne les garde.
 
 - **Site en ligne : <https://mnemosyne-klopards.vercel.app>** (guide rapide du jury : [`/jury`](https://mnemosyne-klopards.vercel.app/jury))
 - **Serveur MCP** : `https://mnemosyne-klopards.vercel.app/mcp` ([guide](docs/mcp/README.md))
@@ -13,13 +13,16 @@ Projetés en 2046 par une obscure IA, nous sommes revenus en 2026 avec des souve
 
 50 œuvres réparties en 6 salles : **30 réussites réelles de 2006 à 2026**, chacune sourcée (liens https), et **20 souvenirs du futur de 2027 à 2046**, fictions optimistes clairement signalées et jamais attribuées à une personne réelle vivante.
 
-| Espace | Adresse |
-|---|---|
-| Hall, salles, fiches d'œuvre (cartel complet, version FALC, lecture audio, quiz) | `/`, `/salles`, `/salles/:roomId`, `/oeuvres/:exhibitId` |
-| Frise 2006 → 2046, visites guidées, expositions, recherche | `/frise`, `/visites`, `/visite`, `/expositions/:id`, `/recherche` |
-| Visite 3D (three.js, scène Blender) et son alternative 2D | `/visite-3d` |
-| Livre d'or modéré (alimenté aussi par le MCP) | `/livre-dor` |
-| Accessibilité, crédits, guide du jury | `/accessibilite`, `/credits`, `/jury` |
+Le menu a quatre rubriques : **Le musée**, **Visite 3D**, **Activités** et **Livre d'or**. Les outils (recherche, frise, réglages d'accessibilité, progression, crédits, espace jury) sont dans le pied de page.
+
+| Rubrique | Ce qu'on y trouve | Adresses |
+|---|---|---|
+| Accueil | le musée en une phrase, l'entrée en 3D et le plan des six salles | `/` |
+| Le musée | salles, fiches d'œuvre (cartel complet, version FALC, lecture audio, quiz), frise 2006 → 2046, visites guidées, expositions, recherche | `/salles`, `/salles/:roomId`, `/oeuvres/:exhibitId`, `/frise`, `/visites`, `/visite`, `/expositions/:id`, `/recherche` |
+| Visite 3D | visite à la première personne (three.js, scène Blender) et son alternative 2D | `/visite-3d` |
+| Activités | Casino du Temps (Roue du Destin, Vrai ou Bluff, Cartes Chrono), Argus le détective, Café Litha | `/activites`, `/casino`, `/casino/roue`, `/casino/vrai-ou-bluff`, `/casino/cartes`, `/argus`, `/cafe-litha` |
+| Livre d'or | souvenirs des visiteurs, modérés, proposés aussi par les assistants IA (MCP) | `/livre-dor` |
+| Pied de page | accessibilité et réglages, progression, crédits, guide du jury | `/accessibilite`, `/profil`, `/credits`, `/jury` |
 
 ## Les cinq défis, tissés dans le musée
 
