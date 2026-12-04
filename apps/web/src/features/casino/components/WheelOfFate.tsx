@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'rea
 import { computeWheel, formatProbability, scoreRooms, spinWheel, type WheelSegment } from '@mnemosyne/core/casino';
 import { planTour, type Exhibit, type Room, type Tour, type VisitorProfile } from '@mnemosyne/core/museum';
 import { createRng } from '@mnemosyne/core/shared';
+import { useCoffeeLoader } from '../../cafe/useCoffeeLoader';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { narrateTour, type Narration } from '../narration';
 import { useCasinoSound } from '../sounds';
@@ -24,6 +25,8 @@ type Phase = 'idle' | 'spinning' | 'landed';
 const DURATIONS = [10, 20, 30, 45] as const;
 /** Durée de l'animation CSS (RouletteWheel.module.css) + marge : au-delà, la roue s'arrête d'office. */
 export const SPIN_SAFETY_MS = 4_200 + 500;
+/** Le loader café Litha n’apparaît que si le récit de l’IA tarde (pas de flash pour une réponse rapide). */
+export const NARRATION_LOADER_DELAY_MS = 600;
 
 /** Prochaine rotation : toujours vers l'avant, en finissant à l'angle tiré. */
 export function nextRotation(current: number, target: number): number {
@@ -36,6 +39,7 @@ export function WheelOfFate({ rooms, exhibits, fetchImpl }: Readonly<WheelOfFate
   const setTour = useCasinoStore((s) => s.setTour);
   const reducedMotion = useReducedMotion();
   const play = useCasinoSound();
+  const loader = useCoffeeLoader({ context: 'casino' });
   const durationId = useId();
 
   const [minutes, setMinutes] = useState<number>(20);
@@ -87,7 +91,7 @@ export function WheelOfFate({ rooms, exhibits, fetchImpl }: Readonly<WheelOfFate
     setAnnouncement(
       `La roue s’arrête sur ${roomLabel} (${formatProbability(segment.probability)} de chances). Votre visite de ${planned.durationMinutes} minutes est prête.`,
     );
-    narrateTour(planned, profile, exhibits, fetchImpl).then(
+    loader.run(() => narrateTour(planned, profile, exhibits, fetchImpl), { openDelay: NARRATION_LOADER_DELAY_MS }).then(
       (text) => {
         if (request === narrationRequest.current) {
           setNarration(text);

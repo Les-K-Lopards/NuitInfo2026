@@ -6,7 +6,10 @@ import { axe } from 'vitest-axe';
 import { exhibits, rooms } from '@mnemosyne/content';
 import { useCasinoStore } from '../store';
 import { slicePath } from './RouletteWheel';
-import { nextRotation, SPIN_SAFETY_MS, WheelOfFate } from './WheelOfFate';
+import { NARRATION_LOADER_DELAY_MS, nextRotation, SPIN_SAFETY_MS, WheelOfFate } from './WheelOfFate';
+
+const lithaDialog = () =>
+  document.querySelector('[data-litha-coffee-loader]')?.shadowRoot?.querySelector('dialog');
 
 function renderWheel(fetchImpl: typeof fetch) {
   return render(
@@ -157,7 +160,7 @@ describe('outils de la roue', () => {
 });
 
 describe('repli sur le gabarit en attente', () => {
-  it('affiche « Fortuna compose » le temps de la réponse', async () => {
+  it('affiche « Fortuna compose » et le loader café Litha le temps de la réponse', { timeout: 10_000 }, async () => {
     document.documentElement.dataset.motion = 'reduce';
     let release: ((response: Response) => void) | undefined;
     const pending = new Promise<Response>((resolve) => {
@@ -166,7 +169,9 @@ describe('repli sur le gabarit en attente', () => {
     renderWheel(vi.fn(() => pending));
     await userEvent.click(spinButton());
     expect(screen.getByText(/Fortuna compose le récit/)).toBeInTheDocument();
+    await waitFor(() => expect(lithaDialog()?.open).toBe(true), { timeout: NARRATION_LOADER_DELAY_MS + 1_000 });
     release?.({ ok: false } as Response);
-    await waitFor(() => expect(screen.getByText(/Récit du croupier/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Récit du croupier/)).toBeInTheDocument(), { timeout: 4_000 });
+    expect(lithaDialog()?.open).not.toBe(true);
   });
 });
