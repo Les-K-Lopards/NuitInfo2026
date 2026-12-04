@@ -32,7 +32,11 @@ Les paquets internes sont importés depuis leurs sources (`src/**/index.ts`), sa
 - `.vercel/output/functions/server.func` : une fonction Node 22, `api/vercel.ts` empaqueté par esbuild avec toutes ses dépendances ;
 - `.vercel/output/config.json` (copié de `deploy/vercel/config.json`) : `/api/*` et `/mcp` vont à la fonction, les fichiers statiques sont servis tels quels, toute autre route renvoie `index.html` (routage côté client).
 
+`deploy/vercel/config.json` pose aussi les en-têtes de sécurité sur toutes les réponses : CSP stricte (`script-src 'self' 'wasm-unsafe-eval'` pour le décodeur WebAssembly de la 3D, aucune ressource externe, `frame-ancestors 'none'`), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, et un cache immuable sur `/assets/*` (fichiers nommés par empreinte). HSTS est fourni par Vercel.
+
 Déploiement continu : le projet Vercel est relié au dépôt GitHub, branche de production `main`.
+
+**En ligne : <https://mnemosyne-klopards.vercel.app>** (alias de production, égal à `PUBLIC_SITE_URL`). Points d'entrée : `/api/health` (santé, fournisseur LLM actif) et `/mcp` (serveur MCP, HTTP streamable). Vérifié le 4/12 à 03:00 : toutes les routes du front en accès direct (200), `/mcp` `initialize` OK, origine non autorisée → 403, audit axe WCAG 2.2 AA sans violation sur 10 pages, aucune erreur JavaScript.
 
 ## Variables d'environnement
 
