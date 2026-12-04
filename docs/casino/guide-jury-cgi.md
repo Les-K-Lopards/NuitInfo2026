@@ -17,7 +17,7 @@ Sans clé d'IA, le fournisseur `mock` répond : tout le casino fonctionne hors l
 
 | Adresse | Ce qu'on y trouve |
 | --- | --- |
-| `/casino` | Hall du casino : solde de jetons, barème public des gains, avatar, sons, lien vers le physionomiste |
+| `/casino` (menu « Casino du Temps ») | Hall du casino : solde de jetons, barème public des gains, avatar, sons, lien vers le physionomiste |
 | `/casino/roue` | Roue du Destin : tire une visite guidée du musée sur mesure |
 | `/casino/vrai-ou-bluff` | Vrai ou Bluff contre Fortuna, la croupière : parier sur la véracité d'un souvenir |
 | `/casino/cartes` | Cartes Chrono : boosters de cartes d'œuvres, jackpots de salle |
@@ -32,7 +32,7 @@ Code : `apps/web/src/features/casino/` (interface) et `packages/core/src/casino/
 2. **Roue du Destin** : chaque case est une salle du musée, sa taille est **exactement** la probabilité calculée par le recommandeur. Le bouton « Pourquoi ces chances ? » montre le calcul. La visite tirée tient dans le temps choisi.
 3. **Vrai ou Bluff** : un souvenir s'affiche, vrai (archive sourcée 2006–2026) ou bluff. On mise de 1 à 5 jetons ; la mise **est** le niveau de confiance (55 % à 95 %).
 4. **Table des cotes « propre »** : gains et pertes (1 : +1/−1 … 5 : +6/−17) forment une règle de score propre, dérivée du score de Brier : la meilleure stratégie est toujours de miser sa vraie confiance. Le panneau « Cotes et calibration » compare confiance annoncée et réussite réelle.
-5. **Cartes Chrono** : boosters de 3 cartes à 5 jetons, taux d'apparition affichés et exacts (commune 60 %, rare 25 %, épique 12 %, légendaire 3 %), doublons rendus en jetons, salle complète = jackpot (+50 jetons et une œuvre secrète).
+5. **Cartes Chrono** : boosters de 3 cartes à 5 jetons, taux de base commune 60 %, rare 25 %, épique 12 %, légendaire 3 %, recalculés exactement sur les raretés présentes dans la collection et affichés (par carte et « au moins une par booster »), doublons rendus en jetons, salle complète = jackpot (+50 jetons et une œuvre secrète).
 6. **Anti-farm** : une carte déjà jouée ou un solde vide donnent une manche d'entraînement sans jetons.
 
 ## 4. Comment l'IA intervient
@@ -52,7 +52,7 @@ Code : `apps/web/src/features/casino/` (interface) et `packages/core/src/casino/
 | 4 | Le bluff (Vrai ou Bluff) | `/casino/vrai-ou-bluff` |
 | 5 | Fortuna, la croupière | `/casino/vrai-ou-bluff` |
 | 6 | Table des cotes publique (règle de score propre) | « Cotes et calibration » |
-| 7 | Le sabot (« le sabot est vide », « carte du sabot ») | `/casino/vrai-ou-bluff` |
+| 7 | Le sabot : « Carte tirée du sabot de Fortuna » au-dessus de chaque carte | `/casino/vrai-ou-bluff` |
 | 8 | Boosters à taux d'apparition affichés | `/casino/cartes` |
 | 9 | Jackpot de salle (+50 jetons, œuvre secrète) | `/casino/cartes` |
 | 10 | Doublons recyclés en jetons | `/casino/cartes` |

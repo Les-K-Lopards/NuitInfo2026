@@ -36,6 +36,8 @@ describe('WheelOfFate', () => {
     await userEvent.click(spinButton());
     expect(screen.getByRole('status')).toHaveTextContent(/La roue s’arrête sur .+ de chances/);
     expect(await screen.findByText('Récit de Fortuna.')).toBeInTheDocument();
+    const room = /s’arrête sur (.+) \(/.exec(screen.getByRole('status').textContent ?? '')?.[1];
+    expect(screen.getByText(`Visite sur mesure : ${room}`)).toBeInTheDocument();
     expect(screen.getByText(/composé par l’IA/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Commencer la visite' })).toHaveAttribute('href', expect.stringMatching(/^\/visite\?ids=/));
     expect(useCasinoStore.getState().tourIds.length).toBeGreaterThan(0);

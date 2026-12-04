@@ -73,7 +73,11 @@ export function WheelOfFate({ rooms, exhibits, fetchImpl }: Readonly<WheelOfFate
   }));
 
   const land = (segment: WheelSegment) => {
-    const planned = planTour({ profile, minutes, interests: [segment.roomId], exhibits }, createRng());
+    const roomLabel = labels[segment.roomId] ?? segment.roomId;
+    const planned = {
+      ...planTour({ profile, minutes, interests: [segment.roomId], exhibits }, createRng()),
+      title: `Visite sur mesure : ${roomLabel}`,
+    };
     const request = ++narrationRequest.current;
     play('win');
     setPhase('landed');
@@ -81,7 +85,7 @@ export function WheelOfFate({ rooms, exhibits, fetchImpl }: Readonly<WheelOfFate
     setTourState(planned);
     setTour(planned.exhibitIds);
     setAnnouncement(
-      `La roue s’arrête sur ${labels[segment.roomId] ?? segment.roomId} (${formatProbability(segment.probability)} de chances). Votre visite de ${planned.durationMinutes} minutes est prête.`,
+      `La roue s’arrête sur ${roomLabel} (${formatProbability(segment.probability)} de chances). Votre visite de ${planned.durationMinutes} minutes est prête.`,
     );
     narrateTour(planned, profile, exhibits, fetchImpl).then(
       (text) => {

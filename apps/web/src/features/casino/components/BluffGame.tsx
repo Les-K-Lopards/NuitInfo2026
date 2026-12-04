@@ -58,6 +58,7 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
   const [result, setResult] = useState<RoundResult>();
   const [announcement, setAnnouncement] = useState('');
   const [loading, setLoading] = useState(false);
+  const [surprise, setSurprise] = useState(false);
   const cardHeading = useRef<HTMLHeadingElement>(null);
   const focusCard = useRef(false);
   const liveRequest = useRef(0);
@@ -69,8 +70,9 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
     }
   }, [card]);
 
-  const showCard = (next: BluffRoundCard | undefined, prefix = '') => {
+  const showCard = (next: BluffRoundCard | undefined, prefix = '', fromSurprise = false) => {
     focusCard.current = true;
+    setSurprise(fromSurprise);
     setCard(next);
     setResult(undefined);
     setAnnouncement(`${prefix}${announceCard(next)}`);
@@ -98,7 +100,7 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
   const surpriseCard = async () => {
     const request = ++liveRequest.current;
     if (rng.next() >= LIVE_BLUFF_SHARE) {
-      showCard(draw([]));
+      showCard(draw([]), '', true);
       return;
     }
     setLoading(true);
@@ -116,7 +118,7 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
     if (request !== liveRequest.current) {
       return;
     }
-    showCard(live ? cardFromBluff(live) : draw(), live ? '' : 'Fortuna est à court d’idées. ');
+    showCard(live ? cardFromBluff(live) : draw(), live ? '' : 'Fortuna est à court d’idées. ', live !== undefined);
   };
 
   return (
@@ -126,6 +128,11 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
       </p>
       {card ? (
         <article className={styles.card} aria-labelledby="bluff-card-title">
+          <p className={styles.origin}>
+            {surprise
+              ? 'Carte surprise de Fortuna : vraie archive, ou bluff inventé à l’instant par son IA ?'
+              : 'Carte tirée du sabot de Fortuna'}
+          </p>
           <p className={styles.year}>{card.year}</p>
           <h2 id="bluff-card-title" ref={cardHeading} tabIndex={-1}>
             {card.title}

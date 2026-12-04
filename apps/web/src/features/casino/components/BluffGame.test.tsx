@@ -99,6 +99,7 @@ describe('BluffGame', () => {
     expect(screen.getByRole('button', { name: 'Fortuna réfléchit…' })).toBeDisabled();
     release?.({ ok: true, json: async () => ({ card: liveCard }) } as Response);
     expect(await screen.findByRole('heading', { name: liveCard.title })).toBeInTheDocument();
+    expect(screen.getByText(/^Carte surprise de Fortuna : vraie archive/)).toBeInTheDocument();
   });
 
   it('carte surprise : parfois une vraie archive, sans appel réseau', async () => {
@@ -108,6 +109,7 @@ describe('BluffGame', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Carte surprise de Fortuna' }));
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(screen.getByRole('status')).toHaveTextContent('Nouvelle carte');
+    expect(screen.getByText(/^Carte surprise de Fortuna : vraie archive/)).toBeInTheDocument();
   });
 
   it('carte surprise : repli sur le sabot si l’IA ne répond pas', async () => {
@@ -115,6 +117,7 @@ describe('BluffGame', () => {
     await play(/^Vrai/, 1);
     await userEvent.click(screen.getByRole('button', { name: 'Carte surprise de Fortuna' }));
     expect(await screen.findByText(/Fortuna est à court d’idées/)).toBeInTheDocument();
+    expect(screen.getByText('Carte tirée du sabot de Fortuna')).toBeInTheDocument();
   });
 
   it('annonce un sabot vide', () => {
