@@ -13,7 +13,8 @@ Le casino n'est pas posé à côté du musée : c'est une aile du musée, et cha
 
 | Adresse | Ce qu'on y trouve |
 |---|---|
-| `/casino` (menu « Casino du Temps ») | Hall : solde de jetons, barème public des gains, avatar, sons (coupés par défaut), lien vers le physionomiste Argus |
+| `/activites` (menu « Activités ») | Les trois activités du musée ; le Casino du Temps et ses trois jeux en tête |
+| `/casino` | Hall du casino : solde de jetons, les trois jeux, barème public des gains, derniers mouvements, réglages (sons coupés par défaut, codes secrets, avatar), lien vers le physionomiste Argus |
 | `/casino/roue` | **Roue du Destin** : la roue choisit une salle selon vos goûts et compose une visite guidée sur mesure, racontée par l'IA |
 | `/casino/vrai-ou-bluff` | **Vrai ou Bluff** contre **Fortuna**, la croupière IA : un fait d'archive sourcé ou un bluff inventé ? |
 | `/casino/cartes` | **Cartes Chrono** : boosters de cartes d'œuvres à taux affichés, jackpots de salle |
@@ -92,7 +93,7 @@ npx vitest run apps/web/src/features/casino packages/core/src/casino packages/co
 >
 > L'équipe **Les K-Lopards** présente **Mnémosyne, le Musée des souvenirs du futur (2006→2046)** pour le défi CGI. Le Casino du Temps est une aile du musée : on y mise des jetons de mémoire, gagnés uniquement en apprenant (jamais achetés, aucun argent réel, probabilités toujours affichées).
 >
-> **Où le trouver** : <https://mnemosyne-klopards.vercel.app/casino> (menu « Casino du Temps »). En local : `npm ci && npm run dev`, puis `/casino`.
+> **Où le trouver** : <https://mnemosyne-klopards.vercel.app/casino> (menu « Activités », puis « Casino du Temps »). En local : `npm ci && npm run dev`, puis `/casino`.
 >
 > **Mécanique et valeur** : la Roue du Destin compose une visite guidée sur mesure (cases = probabilités du recommandeur, calcul expliqué) ; Vrai ou Bluff face à Fortuna, croupière IA qui bluffe, entraîne l'esprit critique (mise = confiance, cotes dérivées du score de Brier, bluffs toujours démentis) ; les Cartes Chrono ramènent vers les œuvres (taux affichés, jackpots de salle).
 >
