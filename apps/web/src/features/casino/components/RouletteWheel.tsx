@@ -26,7 +26,10 @@ function rotorClass(reducedMotion: boolean, spinOnMount: boolean): string {
 }
 
 const RADIUS = 100;
-const LABEL_RADIUS = 64;
+const LABEL_RADIUS = 60;
+/** Au-delà, le nom passe sur deux lignes pour tenir dans sa case. */
+const MAX_LINE_CHARS = 12;
+const LINE_HEIGHT = 10;
 /** En dessous de cet angle, la case est trop étroite pour afficher son nom (le tableau le donne). */
 const MIN_LABEL_SPAN = 28;
 
@@ -45,9 +48,29 @@ export function slicePath({ startDeg, endDeg }: WheelArc, radius = RADIUS): stri
   return `M 0 0 L ${point(startDeg, radius)} A ${radius} ${radius} 0 ${largeArc} 1 ${point(endDeg, radius)} Z`;
 }
 
-function labelPosition(arc: WheelArc): { x: number; y: number } {
-  const mid = (((arc.startDeg + arc.endDeg) / 2) * Math.PI) / 180;
-  return { x: LABEL_RADIUS * Math.sin(mid), y: -LABEL_RADIUS * Math.cos(mid) };
+/** Coupe un nom de salle en deux lignes équilibrées, à l'espace la plus proche du milieu. */
+export function splitLabel(label: string, maxChars = MAX_LINE_CHARS): string[] {
+  if (label.length <= maxChars) {
+    return [label];
+  }
+  const middle = label.length / 2;
+  let cut = -1;
+  for (let i = 0; i < label.length; i += 1) {
+    if (label[i] === ' ' && (cut < 0 || Math.abs(i - middle) < Math.abs(cut - middle))) {
+      cut = i;
+    }
+  }
+  return cut < 0 ? [label] : [label.slice(0, cut), label.slice(cut + 1)];
+}
+
+/** Étiquette posée le long du rayon (du moyeu vers le bord), retournée si besoin pour rester lisible. */
+function labelTransform(arc: WheelArc): string {
+  const midDeg = (arc.startDeg + arc.endDeg) / 2;
+  const mid = (midDeg * Math.PI) / 180;
+  const x = (LABEL_RADIUS * Math.sin(mid)).toFixed(3);
+  const y = (-LABEL_RADIUS * Math.cos(mid)).toFixed(3);
+  const angle = midDeg < 180 ? midDeg - 90 : midDeg + 90;
+  return `translate(${x} ${y}) rotate(${angle.toFixed(3)})`;
 }
 
 export function RouletteWheel({
@@ -70,14 +93,23 @@ export function RouletteWheel({
         >
           {slices.map((slice, i) => {
             const arc = arcs[i];
-            const { x, y } = labelPosition(arc);
+            const lines = splitLabel(slice.label);
             const tone = i % 2 === 0 ? styles.gold : styles.night;
             return (
               <g key={slice.id} className={tone}>
                 <path d={slicePath(arc)} className={styles.slice} />
                 {arc.endDeg - arc.startDeg >= MIN_LABEL_SPAN && (
-                  <text x={x} y={y} className={styles.label} textAnchor="middle" dominantBaseline="middle">
-                    {slice.label}
+                  <text
+                    transform={labelTransform(arc)}
+                    className={styles.label}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                  >
+                    {lines.map((line, index) => (
+                      <tspan key={line} x="0" y={(index - (lines.length - 1) / 2) * LINE_HEIGHT}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 )}
               </g>

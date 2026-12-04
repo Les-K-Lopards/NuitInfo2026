@@ -35,3 +35,13 @@
 .explanation p {
   max-inline-size: var(--measure);
 }
+
+.scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.scroll:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}

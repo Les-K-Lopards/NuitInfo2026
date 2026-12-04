@@ -1,5 +1,6 @@
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -65,6 +66,7 @@
 
 .result {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-5);
   border: var(--border-width) solid var(--color-border);
@@ -96,6 +98,7 @@
 
 .stops {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding-inline-start: var(--space-5);
 }

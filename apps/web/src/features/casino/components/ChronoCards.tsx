@@ -17,6 +17,7 @@ import { useCasinoSound } from '../sounds';
 import { useCasinoStore } from '../store';
 import panels from './WheelPanels.module.css';
 import styles from './ChronoCards.module.css';
+import { TableScroll } from './TableScroll';
 
 interface ChronoCardsProps {
   rooms: readonly Room[];
@@ -32,12 +33,16 @@ const DEFAULT_SECRET =
   'Œuvre secrète : une page blanche, datée de 2046, signée « vous ». La suite de cette salle reste à inventer.';
 
 export function boosterMessage(result: BoosterResult, roomTitle: (id: string) => string): string {
-  const parts = [`Booster ouvert : ${result.newCards.length} nouvelle(s) carte(s) sur ${CARDS.boosterSize}.`];
+  const parts = [
+    `Booster ouvert : ${result.newCards.length} nouvelle(s) carte(s) sur ${CARDS.boosterSize}.`,
+  ];
   if (result.refund > 0) {
     parts.push(`Doublons recyclés : +${result.refund} jeton(s).`);
   }
   for (const room of result.jackpots) {
-    parts.push(`JACKPOT ! Salle « ${roomTitle(room)} » complète : +${CARDS.jackpotBonus} jetons et une œuvre secrète.`);
+    parts.push(
+      `JACKPOT ! Salle « ${roomTitle(room)} » complète : +${CARDS.jackpotBonus} jetons et une œuvre secrète.`,
+    );
   }
   return parts.join(' ');
 }
@@ -76,35 +81,39 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
     if (result) {
       play(result.jackpots.length > 0 ? 'jackpot' : 'tick');
     }
-    setAnnouncement(
-      result ? boosterMessage(result, roomTitle) : NOT_ENOUGH,
-    );
+    setAnnouncement(result ? boosterMessage(result, roomTitle) : NOT_ENOUGH);
   };
 
   return (
     <div className={styles.layout}>
-      <table className={panels.table}>
-        <caption>Taux d’apparition, exacts pour cette collection (par carte, et au moins une par booster de 3)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Rareté</th>
-            <th scope="col">Par carte</th>
-            <th scope="col">Au moins une par booster</th>
-          </tr>
-        </thead>
-        <tbody>
-          {RARITIES.map((rarity) => (
-            <tr key={rarity}>
-              <th scope="row">{RARITY_LABELS[rarity]}</th>
-              <td>{formatProbability(rates[rarity])}</td>
-              <td>{formatProbability(chanceAtLeastOne(rates[rarity]))}</td>
+      <TableScroll label="Taux d’apparition">
+        <table className={panels.table}>
+          <caption>
+            Taux d’apparition, exacts pour cette collection (par carte, et au moins une par booster
+            de 3)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Rareté</th>
+              <th scope="col">Par carte</th>
+              <th scope="col">Au moins une par booster</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {RARITIES.map((rarity) => (
+              <tr key={rarity}>
+                <th scope="row">{RARITY_LABELS[rarity]}</th>
+                <td>{formatProbability(rates[rarity])}</td>
+                <td>{formatProbability(chanceAtLeastOne(rates[rarity]))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
       <p>
-        Rareté : <strong>Légendaire</strong> pour les hasards heureux, <strong>Épique</strong> pour les futurs imaginés,{' '}
-        <strong>Rare</strong> pour les œuvres à quiz, <strong>Commune</strong> pour les autres.
+        Rareté : <strong>Légendaire</strong> pour les hasards heureux, <strong>Épique</strong> pour
+        les futurs imaginés, <strong>Rare</strong> pour les œuvres à quiz, <strong>Commune</strong>{' '}
+        pour les autres.
       </p>
       <div className={styles.controls}>
         <p>
@@ -119,9 +128,7 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
         >
           Ouvrir un booster ({CARDS.boosterCost} jetons)
         </button>
-        {balance < CARDS.boosterCost && (
-          <p id="booster-hint">{NOT_ENOUGH}</p>
-        )}
+        {balance < CARDS.boosterCost && <p id="booster-hint">{NOT_ENOUGH}</p>}
       </div>
       <p className={styles.live} role="status" aria-live="polite">
         {announcement}
@@ -132,14 +139,19 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
         return (
           <section key={room.id} aria-labelledby={`cartes-${room.id}`}>
             <h2 id={`cartes-${room.id}`}>
-              {room.title} <span className={styles.meta}>({owned}/{cards.length})</span>
+              {room.title}{' '}
+              <span className={styles.meta}>
+                ({owned}/{cards.length})
+              </span>
             </h2>
             <ul className={styles.grid}>
               {cards.map((card) => (
                 <CardTile key={card.id} card={card} owned={collection[card.id] ?? 0} />
               ))}
             </ul>
-            {jackpots.includes(room.id) && <p className={styles.secret}>{secrets[room.id] ?? DEFAULT_SECRET}</p>}
+            {jackpots.includes(room.id) && (
+              <p className={styles.secret}>{secrets[room.id] ?? DEFAULT_SECRET}</p>
+            )}
           </section>
         );
       })}

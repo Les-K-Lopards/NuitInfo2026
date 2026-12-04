@@ -5,6 +5,10 @@
 
 ## 1. Lancer le projet
 
+En ligne : **https://mnemosyne-klopards.vercel.app** (casino : https://mnemosyne-klopards.vercel.app/casino).
+
+En local :
+
 ```bash
 npm ci          # Node 22 (voir .nvmrc)
 npm run dev     # API Hono + site Vite
