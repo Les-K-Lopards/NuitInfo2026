@@ -5,6 +5,11 @@ import { PageHeading } from '../../../design/PageHeading';
 import { JURY_CHALLENGES } from '../challenges';
 import styles from './JuryPage.module.css';
 
+/** Adresse absolue d'un point d'entrée du site courant (celle à donner à un assistant MCP). */
+function absoluteUrl(path: string): string {
+  return new URL(path, globalThis.location.href).href;
+}
+
 /** Guide du jury : où trouver chaque défi, comment l'essayer et ce qu'il apporte. */
 export default function JuryPage() {
   return (
@@ -13,8 +18,9 @@ export default function JuryPage() {
         Guide du jury
       </PageHeading>
       <p className={styles.lead}>
-        Mnémosyne est un musée en ligne qui couvre 2006 à 2046. Chacun des cinq défis y est intégré à
-        l’application principale. Voici où le trouver et comment l’essayer, en une minute chacun.
+        Mnémosyne est un musée en ligne qui couvre 2006 à 2046. Le sujet national et les cinq défis
+        y sont intégrés à l’application principale. Voici où les trouver et comment les essayer, en
+        une minute chacun ; chaque dossier détaillé est dans le dépôt public.
       </p>
       <ol className={styles.list}>
         {JURY_CHALLENGES.map((challenge) => (
@@ -25,12 +31,24 @@ export default function JuryPage() {
               <dd>
                 <Link to={challenge.path}>{challenge.where}</Link>
               </dd>
+              {challenge.endpoint && (
+                <>
+                  <dt>Adresse à brancher</dt>
+                  <dd>
+                    <code className={styles.endpoint}>{absoluteUrl(challenge.endpoint)}</code>
+                  </dd>
+                </>
+              )}
               <dt>Comment l’essayer</dt>
               <dd>{challenge.how}</dd>
               <dt>Valeur pour le visiteur</dt>
               <dd>{challenge.value}</dd>
               <dt>Rôle de l’IA ou de l’algorithme</dt>
               <dd>{challenge.ai}</dd>
+              <dt>Dossier</dt>
+              <dd>
+                <ExternalLink href={challenge.dossier.href}>{challenge.dossier.label}</ExternalLink>
+              </dd>
             </dl>
           </li>
         ))}
@@ -40,10 +58,11 @@ export default function JuryPage() {
           Accessibilité et qualité
         </h2>
         <p>
-          Navigation entière au clavier, contrastes AA, thème à contraste élevé, texte jusqu’à 200 %,
-          mouvement réduit respecté, textes en facile à lire et lecture à voix haute. Les réglages
-          sont dans la page <Link to="/accessibilite">Accessibilité et réglages</Link>. Le code
-          source est libre : <ExternalLink href={REPOSITORY_URL}>dépôt du projet</ExternalLink>.
+          Navigation entière au clavier, contrastes AA, thème à contraste élevé, texte jusqu’à 200
+          %, mouvement réduit respecté, textes en facile à lire et lecture à voix haute. Les
+          réglages sont dans la page <Link to="/accessibilite">Accessibilité et réglages</Link>. Le
+          code source est libre : <ExternalLink href={REPOSITORY_URL}>dépôt du projet</ExternalLink>
+          .
         </p>
       </section>
     </>

@@ -39,6 +39,10 @@
   margin: 0;
 }
 
+.endpoint {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 40rem) {
   .facts {
     grid-template-columns: 1fr;
