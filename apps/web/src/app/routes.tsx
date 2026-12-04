@@ -9,7 +9,7 @@ import { routes as museumRoutes } from '../features/museum/routes';
 import { routes as museum3dRoutes } from '../features/museum3d/routes';
 import { Layout } from './Layout';
 
-/** Registre des routes : chaque feature expose les siennes (orchestration/CONTRACTS.md §5). La 404 `*` vient du casino, en dernier. */
+/** Registre des routes : chaque feature expose les siennes (docs/contrats.md §5). La 404 `*` vient du casino, en dernier. */
 export const routes: RouteObject[] = [
   {
     path: '/',

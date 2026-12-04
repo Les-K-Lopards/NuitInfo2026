@@ -1,8 +1,6 @@
-# Contrats — toute modification passe par claude-3
+# Contrats d’interface — Mnémosyne
 
-> 22:12 — `planTour` reçoit `exhibits` (obligatoire) et `computeWheel` un 2e paramètre optionnel `exhibits` (demande de claude-4 : `packages/core` ne peut pas importer `@mnemosyne/content`, sinon cycle).
-
-claude-1 matérialise ces contrats en types et en stubs dans le scaffold (PLAT-1). Ensuite, chaque fichier appartient au propriétaire de son chemin (voir `OWNERSHIP.md`). Les fichiers `packages/core/src/**/types.ts` ne changent qu'avec l'accord de claude-3, qui prévient tous les consommateurs.
+Types, routes et points de branchement partagés par le web, l’API, le serveur MCP et la scène 3D. Toute évolution d’un contrat met à jour ce fichier dans le même commit.
 
 ## 1. Paquets du monorepo (npm workspaces)
 
@@ -14,7 +12,7 @@ claude-1 matérialise ces contrats en types et en stubs dans le scaffold (PLAT-1
 | `packages/content` | `@mnemosyne/content` (privé) | Données JSON + schémas zod + chargeur typé |
 | `packages/litha-coffee-loader` | `@k-lopards/litha-coffee-loader` (public ; `litha-coffee-loader` est déjà pris) | Loader café, zéro dépendance |
 
-Imports par sous-chemins (pas de baril global partagé) : `@mnemosyne/core/shared`, `@mnemosyne/core/museum`, `@mnemosyne/core/casino`, `@mnemosyne/core/detective`. Chaque domaine a son `index.ts`, propriété du propriétaire du domaine.
+Imports par sous-chemins (pas de baril global partagé) : `@mnemosyne/core/shared`, `@mnemosyne/core/museum`, `@mnemosyne/core/casino`, `@mnemosyne/core/detective`. Chaque domaine a son `index.ts`.
 
 ## 2. Types métier
 
@@ -56,10 +54,10 @@ export function applyChipEvent(balance: number, e: ChipEvent): number;          
 export interface WheelSegment { roomId: RoomId; probability: number; reason: string }   // Σ probability = 1
 export function computeWheel(profile: VisitorProfile, exhibits: readonly Exhibit[] = []): WheelSegment[]; // sans catalogue : repli sur les intérêts indexés par roomId
 
-// packages/core/src/museum/planner.ts — partagé par le web (Roue du Destin) ET le MCP (propriétaire : claude-4)
+// packages/core/src/museum/planner.ts — partagé par le web (Roue du Destin) ET le MCP
 export function planTour(input: { profile: VisitorProfile; minutes: number; interests?: string[]; exhibits: readonly Exhibit[] }, rng: Rng): Tour; // le cœur est pur : l'appelant (web, MCP) passe les œuvres du chargeur de contenu
 
-// packages/core/src/museum/search.ts et timeline.ts (propriétaire : claude-2)
+// packages/core/src/museum/search.ts et timeline.ts
 export function searchExhibits(exhibits: readonly Exhibit[], q: { text?: string; roomId?: RoomId; era?: Era; yearFrom?: number; yearTo?: number }): Exhibit[];
 export function buildTimeline(exhibits: readonly Exhibit[]): { year: number; era: Era; exhibitIds: string[] }[];
 
@@ -71,8 +69,8 @@ export interface Verdict { label: 'humain' | 'ia' | 'indecis'; probabilityAi: nu
 
 ## 3. Contenu (`@mnemosyne/content`)
 
-- Données : `packages/content/data/{rooms,exhibits,tours,exhibitions,bluffs}.json` (antigravity-1) et `packages/content/data/copy/*.json` (antigravity-2).
-- Chargeur (claude-2) : `export const rooms: Room[]; exhibits: Exhibit[]; tours: Tour[]; exhibitions: Exhibition[]; bluffs: BluffCard[]; getExhibit(id): Exhibit | undefined; getRoom(id): Room | undefined; getCopy(name): Record<string, string>`. Tout est validé par zod au chargement, et un test fait échouer `npm test` si un JSON viole le schéma.
+- Données : `packages/content/data/{rooms,exhibits,tours,exhibitions,bluffs}.json` et `packages/content/data/copy/*.json`.
+- Chargeur : `export const rooms: Room[]; exhibits: Exhibit[]; tours: Tour[]; exhibitions: Exhibition[]; bluffs: BluffCard[]; getExhibit(id): Exhibit | undefined; getRoom(id): Room | undefined; getCopy(name): Record<string, string>`. Tout est validé par zod au chargement, et un test fait échouer `npm test` si un JSON viole le schéma.
 
 ## 4. API HTTP (`apps/api`) — entrées et sorties validées par zod
 
@@ -87,13 +85,13 @@ ALL  /mcp                                           → serveur MCP (Streamable 
 ```
 Erreurs : `{ error: { code: string, message: string /* français */ } }` avec le bon statut HTTP.
 
-## 5. Points de branchement (pré-câblés par le scaffold, puis propriété des features)
+## 5. Points de branchement
 
-Personne ne touche aux registres partagés : chaque feature expose ses routes, le registre les assemble.
+Chaque feature expose ses routes, le registre les assemble.
 
-- **Web** : `apps/web/src/features/<feature>/routes.tsx` exporte `export const routes: RouteObject[]` (pages chargées en `lazy`). Le registre `apps/web/src/app/routes.tsx` (claude-1, puis claude-2) les concatène. Features : `museum`, `a11y`, `jury` (claude-2), `casino` (claude-4, dont la 404 `*`), `detective` (claude-12), `museum3d` (codex-1), `cafe` (claude-11), `memories` (claude-10).
+- **Web** : `apps/web/src/features/<feature>/routes.tsx` exporte `export const routes: RouteObject[]` (pages chargées en `lazy`). Le registre `apps/web/src/app/routes.tsx` les concatène. Features : `museum`, `a11y`, `jury`, `casino`, `detective`, `museum3d`, `cafe`, `memories`.
 - **API** : `apps/api/src/routes/<x>/index.ts` exporte `export const <x>Routes: Hono`, monté par `createApp()` sur `/api/<x>` (`ai`, `detective`, `memories`). `apps/api/src/mcp/index.ts` exporte `export function createMcpRoutes(deps: AppDeps): Hono`, monté sur `/mcp`. `AppDeps` (dans `apps/api/src/env.ts`) = `{ env, llm, store }`.
-- **Passerelle LLM** (claude-10, consommée par claude-12 et claude-9) : `apps/api/src/llm/index.ts`
+- **Passerelle LLM** : `apps/api/src/llm/index.ts`
   ```ts
   export interface LlmClient {
     mode: 'live' | 'mock';
@@ -103,11 +101,11 @@ Personne ne touche aux registres partagés : chaque feature expose ses routes, l
   export function createLlm(env: Env): LlmClient; // mock si LLM_PROVIDER=mock ou sans clé
   ```
   Le mock reçoit un `feature` et renvoie une réponse déterministe crédible ; chaque feature peut enregistrer ses réponses mock (`registerMock(feature, fn)`).
-- **Store des souvenirs** (claude-10, consommé par claude-9) : `apps/api/src/store/index.ts` → `interface MemoryStore { list(): Promise<Memory[]>; propose(input, meta?): Promise<{ id: string; status }>; setStatus(id, status, reason?): Promise<void> }` ; `createStore(env)` choisit Upstash si les variables existent, sinon la mémoire. Pipeline complet (modération règles + IA) : `submitMemory(deps, input, source)`, à utiliser par le MCP.
-- **Store casino** (claude-4, consommé par tout le web) : `apps/web/src/features/casino/store.ts` → `useCasinoStore` (zustand persistant) avec `{ balance, events, vip, tourIds }` et actions `earn(amount, reason)`, `bet(amount, reason)`, `payout(amount, reason)`, `grantVip()`, `setTour(ids)`. Le musée appelle `earn` (œuvre lue, quiz réussi), Argus appelle `grantVip()` + `earn`, la 3D lit `tourIds`.
-- **Store accessibilité** (claude-2) : `apps/web/src/features/a11y/store.ts` → `useA11yStore` avec `{ textScale, highContrast, easyReading, reducedMotion, easyReadByDefault, audio }`. `reducedMotion` vaut la préférence système par défaut.
-- **Loader Litha** (claude-11) : `import { CoffeeLoader, trackFetchProgress } from '@k-lopards/litha-coffee-loader'` (dépendance de workspace de `apps/web`). Helper React dans `apps/web/src/features/cafe/useCoffeeLoader.ts` : `useCoffeeLoader(options) → { open, setProgress, complete, close }`.
-- **Cartel d'œuvre** (claude-2, réutilisé par la 3D) : `apps/web/src/features/museum/ExhibitCard.tsx` → `<ExhibitCard exhibit={…} headingLevel={2|3} />`.
+- **Store des souvenirs** : `apps/api/src/store/index.ts` → `interface MemoryStore { list(): Promise<Memory[]>; propose(input, meta?): Promise<{ id: string; status }>; setStatus(id, status, reason?): Promise<void> }` ; `createStore(env)` choisit Upstash si les variables existent, sinon la mémoire. Pipeline complet (modération règles + IA) : `submitMemory(deps, input, source)`, à utiliser par le MCP.
+- **Store casino** : `apps/web/src/features/casino/store.ts` → `useCasinoStore` (zustand persistant) avec `{ balance, events, vip, tourIds }` et actions `earn(amount, reason)`, `bet(amount, reason)`, `payout(amount, reason)`, `grantVip()`, `setTour(ids)`. Le musée appelle `earn` (œuvre lue, quiz réussi), Argus appelle `grantVip()` + `earn`, la 3D lit `tourIds`.
+- **Store accessibilité** : `apps/web/src/features/a11y/store.ts` → `useA11yStore` avec `{ textScale, highContrast, easyReading, reducedMotion, easyReadByDefault, audio }`. `reducedMotion` vaut la préférence système par défaut.
+- **Loader Litha** : `import { CoffeeLoader, trackFetchProgress } from '@k-lopards/litha-coffee-loader'` (dépendance de workspace de `apps/web`). Helper React dans `apps/web/src/features/cafe/useCoffeeLoader.ts` : `useCoffeeLoader(options) → { open, setProgress, complete, close }`.
+- **Cartel d'œuvre** (réutilisé par la 3D) : `apps/web/src/features/museum/ExhibitCard.tsx` → `<ExhibitCard exhibit={…} headingLevel={2|3} />`.
 
 ## 6. Liens profonds (utilisés par le MCP et la Roue)
 
@@ -120,3 +118,10 @@ Personne ne touche aux registres partagés : chaque feature expose ses routes, l
 ## 8. Variables d'environnement (jamais dans le dépôt ; `.env.example` sans valeurs)
 
 `LLM_PROVIDER` (`openai`|`mock`), `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `MCP_WRITE_TOKENS` (liste séparée par des virgules), `PUBLIC_SITE_URL`, `ALLOWED_HOSTS`, `ALLOWED_ORIGINS`, optionnel `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
+
+## 9. Scène 3D (`apps/web/public/museum/musee.glb`, produite sous Blender)
+
+- Un objet vide `exhibit:<id>` par œuvre du catalogue, avec la propriété glTF `extras.exhibitId` (lue dans three.js par `object.userData.exhibitId`).
+- Un repère `spawn` à hauteur d’yeux, regard vers −Z.
+- Compression `meshopt` (décodeur bundlé `three/examples/jsm/libs/meshopt_decoder.module.js`), poids ≤ 5 Mo, aucune texture externe.
+- Les identifiants doivent correspondre exactement à `packages/content/data/exhibits.json` (test `sceneAsset.test.ts`). Détails : `docs/3d.md`.

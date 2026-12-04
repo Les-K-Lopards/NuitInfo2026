@@ -1,4 +1,4 @@
-/** Deep links into the museum site (orchestration/CONTRACTS.md §6). */
+/** Deep links into the museum site (docs/contrats.md §6). */
 
 const FALLBACK_SITE_URL = 'https://mnemosyne.vercel.app';
 

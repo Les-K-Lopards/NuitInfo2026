@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import sonarjs from 'eslint-plugin-sonarjs';
 import tseslint from 'typescript-eslint';
 
-/** Interdits du projet (orchestration/REGLES.md §3), encodés en règles : poka-yoke. */
+/** Interdits du projet (CLAUDE.md), encodés en règles : poka-yoke. */
 const forbiddenSyntax = [
   {
     selector: 'Literal[value=/^http:\\/\\/(?!localhost|127\\.0\\.0\\.1)/]',
@@ -33,7 +33,6 @@ export default tseslint.config(
       '**/coverage/**',
       '.vercel/**',
       '.scannerwork/**',
-      'orchestration/**',
     ],
   },
   js.configs.recommended,

@@ -16,7 +16,7 @@ const csvList = z
       .filter((item) => item.length > 0),
   );
 
-/** Variables d'environnement (orchestration/CONTRACTS.md §8), validées au démarrage. */
+/** Variables d'environnement (docs/contrats.md §8), validées au démarrage. */
 export const envSchema = z.object({
   LLM_PROVIDER: z.enum(['openai', 'mock']).default('mock'),
   LLM_BASE_URL: optionalUrl,
