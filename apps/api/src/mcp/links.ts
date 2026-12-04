@@ -1,6 +1,6 @@
 /** Deep links into the museum site (docs/contrats.md §6). */
 
-const FALLBACK_SITE_URL = 'https://mnemosyne.vercel.app';
+const FALLBACK_SITE_URL = 'https://nuit-info2026-ruddy.vercel.app';
 
 function trimTrailingSlashes(path: string): string {
   let end = path.length;

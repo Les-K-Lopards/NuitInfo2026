@@ -7,9 +7,9 @@ describe('resolveSiteUrl', () => {
     ['https://musee.example/', 'https://musee.example'],
     ['https://musee.example/sous-dossier//', 'https://musee.example/sous-dossier'],
     [`${'http'}://localhost:5173`, `${'http'}://localhost:5173`],
-    [`${'http'}://musee.example`, 'https://mnemosyne.vercel.app'],
-    ['pas une url', 'https://mnemosyne.vercel.app'],
-    [undefined, 'https://mnemosyne.vercel.app'],
+    [`${'http'}://musee.example`, 'https://nuit-info2026-ruddy.vercel.app'],
+    ['pas une url', 'https://nuit-info2026-ruddy.vercel.app'],
+    [undefined, 'https://nuit-info2026-ruddy.vercel.app'],
   ])('normalise %s', (raw, expected) => {
     expect(resolveSiteUrl(raw)).toBe(expected);
   });

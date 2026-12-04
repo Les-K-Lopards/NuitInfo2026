@@ -14,7 +14,7 @@ Mnémosyne, le Musée des souvenirs du futur (2006→2046), expose un **serveur 
 
 | | |
 |---|---|
-| Endpoint (Streamable HTTP) | `https://mnemosyne.vercel.app/mcp` (l'URL publique du site, suivie de `/mcp`) |
+| Endpoint (Streamable HTTP) | `https://nuit-info2026-ruddy.vercel.app/mcp` (l'URL publique du site, suivie de `/mcp`) |
 | Lecture | publique, sans jeton |
 | Écriture (`propose_future_memory`) | en-tête `Authorization: Bearer <jeton>` |
 | Jeton de démonstration « jury » | fourni dans le guide du jury (`docs/jury/`) ; faible privilège : il permet **seulement** de proposer un souvenir, soumis à confirmation, modération et limite de débit |
@@ -39,7 +39,7 @@ Chaque tool a une description en français et en anglais (ce qu'il fait, quand l
 
 ## Brancher un client
 
-Dans les exemples, remplacez `https://mnemosyne.vercel.app/mcp` par l'URL réelle et `<jeton>` par le jeton du jury. Sans jeton, tout fonctionne sauf l'écriture.
+Dans les exemples, remplacez `https://nuit-info2026-ruddy.vercel.app/mcp` par l'URL réelle et `<jeton>` par le jeton du jury. Sans jeton, tout fonctionne sauf l'écriture.
 
 ### Claude Code
 
@@ -47,10 +47,10 @@ Source : [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/
 
 ```bash
 # Lecture seule
-claude mcp add --transport http mnemosyne https://mnemosyne.vercel.app/mcp
+claude mcp add --transport http mnemosyne https://nuit-info2026-ruddy.vercel.app/mcp
 
 # Avec écriture (jeton du jury)
-claude mcp add --transport http mnemosyne https://mnemosyne.vercel.app/mcp \
+claude mcp add --transport http mnemosyne https://nuit-info2026-ruddy.vercel.app/mcp \
   --header "Authorization: Bearer <jeton>"
 ```
 
@@ -61,7 +61,7 @@ claude mcp add --transport http mnemosyne https://mnemosyne.vercel.app/mcp \
 Source : [Add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/remote-mcp). Disponible sur les offres Free, Pro, Max, Team et Enterprise.
 
 1. Ouvrez le [répertoire des connecteurs](https://claude.ai/customize/connectors), puis **Add** › **Add custom connector**.
-2. Saisissez l'URL `https://mnemosyne.vercel.app/mcp` et un nom (« Mnémosyne »), puis **Continue**.
+2. Saisissez l'URL `https://nuit-info2026-ruddy.vercel.app/mcp` et un nom (« Mnémosyne »), puis **Continue**.
 3. Choisissez **No sign-in**. Pour l'écriture, ajoutez sous **Request headers** : `Authorization` = `Bearer <jeton>` (option bêta).
 
 ### ChatGPT (serveur MCP personnalisé)
@@ -69,7 +69,7 @@ Source : [Add a connector that isn't in the directory](https://claude.com/docs/c
 Source : [ChatGPT Developer mode](https://developers.openai.com/api/docs/guides/developer-mode).
 
 1. Ouvrez [chatgpt.com/plugins](https://chatgpt.com/plugins), bouton **+**, puis **Add custom MCP server**.
-2. Nom « Mnémosyne », **Server URL** : `https://mnemosyne.vercel.app/mcp`.
+2. Nom « Mnémosyne », **Server URL** : `https://nuit-info2026-ruddy.vercel.app/mcp`.
 3. Authentification : **No authentication**. ChatGPT ne permet pas d'en-tête fixe : les quatre tools de lecture fonctionnent, `propose_future_memory` répond poliment qu'un jeton est nécessaire.
 4. **I understand and want to continue**, **Create as a plugin**, puis installez le plugin.
 
@@ -83,7 +83,7 @@ Source : documentation MCP de Cursor (`.cursor/mcp.json` du projet ou `~/.cursor
 {
   "mcpServers": {
     "mnemosyne": {
-      "url": "https://mnemosyne.vercel.app/mcp",
+      "url": "https://nuit-info2026-ruddy.vercel.app/mcp",
       "headers": { "Authorization": "Bearer ${env:MNEMOSYNE_MCP_TOKEN}" }
     }
   }
@@ -104,7 +104,7 @@ Source : [MCP configuration reference](https://code.visualstudio.com/docs/agents
   "servers": {
     "mnemosyne": {
       "type": "http",
-      "url": "https://mnemosyne.vercel.app/mcp",
+      "url": "https://nuit-info2026-ruddy.vercel.app/mcp",
       "headers": { "Authorization": "Bearer ${input:mnemosyne-token}" }
     }
   }
@@ -119,9 +119,9 @@ Source : [documentation de l'Inspector](https://github.com/modelcontextprotocol/
 # Interface web
 npx @modelcontextprotocol/inspector
 # Ligne de commande, dans chacune des deux ères du protocole
-npx @modelcontextprotocol/inspector --cli --transport http --server-url https://mnemosyne.vercel.app/mcp \
+npx @modelcontextprotocol/inspector --cli --transport http --server-url https://nuit-info2026-ruddy.vercel.app/mcp \
   --protocol-era modern --method tools/list
-npx @modelcontextprotocol/inspector --cli --transport http --server-url https://mnemosyne.vercel.app/mcp \
+npx @modelcontextprotocol/inspector --cli --transport http --server-url https://nuit-info2026-ruddy.vercel.app/mcp \
   --protocol-era legacy --method tools/call --tool-name search_exhibits --tool-args-json '{"query":"espace"}'
 # Écriture : ajouter --header "Authorization: Bearer <jeton>"
 ```
