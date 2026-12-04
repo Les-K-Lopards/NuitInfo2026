@@ -1,126 +1,121 @@
-import { exhibitions, exhibits, rooms } from '@mnemosyne/content';
+import { exhibits, rooms } from '@mnemosyne/content';
 import { Link } from 'react-router';
 import { ButtonLink } from '../../../design/Button';
-import { Card } from '../../../design/Card';
 import { PageHeading } from '../../../design/PageHeading';
-import { countLabel, exhibitsOfRoom, roomIcon } from '../rooms';
-import { memoryIndex, useVisitStore } from '../visitStore';
+import { ACTIVITIES } from '../../activities/activities';
+import { planOfMuseum } from '../museumPlan';
+import { countLabel, exhibitsOfRoom } from '../rooms';
 import styles from './HallPage.module.css';
-import pageStyles from './pages.module.css';
 
-const ENTRIES = [
+const OTHER_WAYS = [
   {
-    to: '/salles',
-    icon: '🚪',
-    title: 'Visite libre',
-    text: 'Flânez de salle en salle, à votre rythme, et stabilisez les souvenirs qui vous parlent.',
-    action: 'Entrer dans les salles',
+    to: '/frise',
+    label: 'La frise',
+    text: 'toutes les œuvres dans l’ordre des années, de 2006 à 2046.',
   },
   {
-    to: '/casino/roue',
-    icon: '🎡',
-    title: 'Roue du Destin',
-    text: 'Laissez la roue composer une visite faite pour vous. Les probabilités sont affichées, aucun argent réel.',
-    action: 'Faire tourner la roue',
+    to: '/visites',
+    label: 'Les visites guidées',
+    text: 'des parcours tout prêts, selon le temps dont vous disposez.',
   },
   {
-    to: '/visite-3d',
-    icon: '🧊',
-    title: 'Visite en 3D',
-    text: 'Parcourez le bâtiment en trois dimensions. Une version 2D reste toujours disponible.',
-    action: 'Ouvrir la visite 3D',
+    to: '/recherche',
+    label: 'La recherche',
+    text: 'retrouver une œuvre par son nom, un thème ou une année.',
   },
 ] as const;
 
-/** Hall d'accueil : le récit, les trois façons de visiter, l'indice de mémoire, les salles. */
+/** Accueil : ce qu'est le musée en une phrase, l'entrée en 3D, le plan des six salles. */
 export default function HallPage() {
-  const stabilized = useVisitStore((state) => state.stabilized);
-  const index = memoryIndex(stabilized, exhibits.length);
-  const temporary = exhibitions.filter((exhibition) => exhibition.kind !== 'permanent');
+  const archives = exhibits.filter((exhibit) => exhibit.era === 'archive').length;
+  const futures = exhibits.length - archives;
+  const plan = planOfMuseum(rooms);
 
   return (
-    <>
-      <PageHeading eyebrow="2006 → 2046" documentTitle="">
-        Bienvenue au musée Mnémosyne
-      </PageHeading>
-      <div className={styles.story}>
-        <p className={pageStyles.lead}>
-          Une invite tapée au hasard dans une obscure IA, et nous voilà projetés en 2046. De retour
-          en 2026, nos souvenirs du futur s’effacent peu à peu.
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <PageHeading eyebrow="Mnémosyne" documentTitle="" className={styles.heading}>
+          Le musée des réussites de l’humanité, de 2006 à 2046
+        </PageHeading>
+        <p className={styles.lead}>
+          {archives} réussites réelles de 2006 à 2026, chacune avec ses sources. Puis {futures}{' '}
+          souvenirs d’un futur possible jusqu’en 2046 : de la fiction, toujours signalée comme
+          telle.
         </p>
-        <p>
-          Ce musée garde la mémoire des réussites de l’humanité, des inventions bien réelles de 2006
-          à 2026 aux souvenirs d’un avenir que nous pouvons encore construire. Chaque œuvre comprise
-          devient un souvenir stabilisé. Rien ne presse : prenez le temps qu’il vous faut.
-        </p>
-      </div>
-
-      <section aria-labelledby="entrees" className={styles.section}>
-        <h2 id="entrees">Trois façons de visiter</h2>
-        <ul className={pageStyles.grid}>
-          {ENTRIES.map((entry) => (
-            <li key={entry.to}>
-              <Card
-                title={
-                  <>
-                    <span aria-hidden="true">{entry.icon} </span>
-                    {entry.title}
-                  </>
-                }
-                headingLevel={3}
-                footer={<ButtonLink to={entry.to}>{entry.action}</ButtonLink>}
-              >
-                <p>{entry.text}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="memoire" className={styles.memory}>
-        <h2 id="memoire">Indice de mémoire</h2>
-        <p>
-          <strong className={styles.memoryValue}>{index} %</strong> des souvenirs stabilisés (
-          {countLabel(stabilized.length, 'souvenir stabilisé', 'souvenirs stabilisés')} sur{' '}
-          {exhibits.length}).
-        </p>
-        <div className={styles.meter} aria-hidden="true">
-          <div className={styles.meterFill} style={{ width: `${index}%` }} />
+        <div className={styles.actions}>
+          <ButtonLink to="/visite-3d" size="lg">
+            Entrer dans le musée en 3D
+          </ButtonLink>
+          <ButtonLink to="/salles" size="lg" variant="secondary">
+            Voir les six salles
+          </ButtonLink>
         </div>
       </section>
 
-      <section aria-labelledby="salles" className={styles.section}>
-        <h2 id="salles">Les six salles</h2>
-        <ul className={styles.rooms}>
-          {rooms.map((room) => (
-            <li key={room.id}>
-              <Link to={`/salles/${room.id}`} className={styles.room}>
-                <span aria-hidden="true" className={styles.roomIcon}>
-                  {roomIcon(room)}
-                </span>
-                <span className={styles.roomTitle}>{room.title}</span>
-                <span className={styles.roomMeta}>
-                  {room.subtitle} · {countLabel(exhibitsOfRoom(exhibits, room.id).length)}
-                </span>
-              </Link>
+      <section aria-labelledby="plan" className={styles.section}>
+        <h2 id="plan">Plan du musée</h2>
+        <p className={styles.intro}>
+          Six salles autour de la nef centrale. Choisissez-en une pour voir ses œuvres.
+        </p>
+        <div className={styles.plan}>
+          <ul className={styles.rooms}>
+            {plan.map(({ room, number, row, side }) => (
+              <li key={room.id} className={styles.cell} data-side={side} style={{ gridRow: row }}>
+                <Link to={`/salles/${room.id}`} className={styles.room} data-room={room.id}>
+                  <span className={styles.roomNumber}>Salle {number}</span>
+                  <span className={styles.roomTitle}>{room.title}</span>
+                  <span className={styles.roomMeta}>
+                    {countLabel(exhibitsOfRoom(exhibits, room.id).length)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.nave} aria-hidden="true">
+            <span>Nef</span>
+            <span className={styles.entrance}>Entrée</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="autrement" className={styles.section}>
+        <h2 id="autrement">Visiter autrement</h2>
+        <ul className={styles.ways}>
+          {OTHER_WAYS.map((way) => (
+            <li key={way.to}>
+              <Link to={way.to}>{way.label}</Link> : {way.text}
             </li>
           ))}
         </ul>
       </section>
 
-      {temporary.length > 0 ? (
-        <section aria-labelledby="expositions" className={styles.section}>
-          <h2 id="expositions">Expositions éphémères et collections insolites</h2>
-          <ul>
-            {temporary.map((exhibition) => (
-              <li key={exhibition.id}>
-                <Link to={`/expositions/${exhibition.id}`}>{exhibition.title}</Link> :{' '}
-                {exhibition.description}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </>
+      <section aria-labelledby="activites" className={styles.section}>
+        <h2 id="activites">Activités</h2>
+        <ul className={styles.activities}>
+          {ACTIVITIES.map((activity) => (
+            <li key={activity.id} className={styles.activity}>
+              <h3>
+                <Link to={activity.to}>{activity.title}</Link>
+              </h3>
+              <p>{activity.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link to="/activites">Toutes les activités</Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="livre" className={styles.section}>
+        <h2 id="livre">Livre d’or</h2>
+        <p className={styles.intro}>
+          Laissez au musée un souvenir du futur. Les assistants IA branchés sur le musée peuvent
+          aussi en proposer ; chaque message passe par la modération avant d’être affiché.
+        </p>
+        <ButtonLink to="/livre-dor" variant="secondary">
+          Ouvrir le livre d’or
+        </ButtonLink>
+      </section>
+    </div>
   );
 }

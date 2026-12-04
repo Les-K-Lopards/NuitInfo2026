@@ -69,3 +69,50 @@
   stroke: var(--color-bg);
   stroke-width: 1.5;
 }
+
+/* Chaque case d'une salle prend la couleur de la salle (celle du plan et des panneaux du musée). */
+
+g[data-room='sante-vivant'] .slice {
+  fill: var(--room-sante-vivant);
+}
+
+g[data-room='climat-energie'] .slice {
+  fill: var(--room-climat-energie);
+}
+
+g[data-room='espace'] .slice {
+  fill: var(--room-espace);
+}
+
+g[data-room='numerique-ia'] .slice {
+  fill: var(--room-numerique-ia);
+}
+
+g[data-room='societe-inclusion'] .slice {
+  fill: var(--room-societe-inclusion);
+}
+
+g[data-room='cabinet-curiosites'] .slice {
+  fill: var(--room-cabinet-curiosites);
+}
+
+g:is(
+    [data-room='sante-vivant'],
+    [data-room='climat-energie'],
+    [data-room='espace'],
+    [data-room='numerique-ia'],
+    [data-room='societe-inclusion'],
+    [data-room='cabinet-curiosites']
+  )
+  .label {
+  fill: var(--color-text-on-accent);
+}
+
+:root[data-contrast='high'] g[data-room] .slice {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+}
+
+:root[data-contrast='high'] g[data-room] .label {
+  fill: var(--color-text);
+}

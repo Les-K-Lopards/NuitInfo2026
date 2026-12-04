@@ -83,7 +83,12 @@ export function RouletteWheel({
   const arcs = wheelArcs(slices);
   return (
     <div className={styles.frame}>
-      <svg className={styles.wheel} viewBox="-110 -110 220 220" aria-hidden="true" focusable="false">
+      <svg
+        className={styles.wheel}
+        viewBox="-110 -110 220 220"
+        aria-hidden="true"
+        focusable="false"
+      >
         <g
           className={rotorClass(reducedMotion, spinOnMount)}
           style={{ transform: `rotate(${rotationDeg}deg)` }}
@@ -96,7 +101,7 @@ export function RouletteWheel({
             const lines = splitLabel(slice.label);
             const tone = i % 2 === 0 ? styles.gold : styles.night;
             return (
-              <g key={slice.id} className={tone}>
+              <g key={slice.id} className={tone} data-room={slice.id}>
                 <path d={slicePath(arc)} className={styles.slice} />
                 {arc.endDeg - arc.startDeg >= MIN_LABEL_SPAN && (
                   <text

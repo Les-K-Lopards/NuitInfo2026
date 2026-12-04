@@ -12,9 +12,7 @@ export function SiteFooter() {
           <ul className={styles.links}>
             {FOOTER_NAV.map((item) => (
               <li key={item.to}>
-                <Link to={item.to}>
-                  <span aria-hidden="true">{item.icon}</span> {item.label}
-                </Link>
+                <Link to={item.to}>{item.label}</Link>
               </li>
             ))}
             <li>
@@ -22,12 +20,16 @@ export function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <p className={styles.note}>
-          {APP_NAME} · Nuit de l’Info 2026 · Les K-Lopards. Jetons de mémoire sans valeur : aucun
-          argent réel, rien à acheter. Aucun compte ni traceur : vos réglages restent dans votre
-          navigateur. Visiter comporte des risques : curiosité, émerveillement, envie de construire
-          l’avenir.
-        </p>
+        <div className={styles.notes}>
+          <p>
+            {APP_NAME}, projet de la Nuit de l’Info 2026, équipe Les K-Lopards. Les jetons des
+            activités ne valent rien et ne s’achètent pas. Aucun compte ni traceur : vos réglages
+            restent dans votre navigateur.
+          </p>
+          <p>
+            Visiter comporte des risques : curiosité, émerveillement, envie de construire l’avenir.
+          </p>
+        </div>
       </div>
     </footer>
   );

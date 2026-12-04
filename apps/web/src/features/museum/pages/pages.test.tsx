@@ -49,8 +49,8 @@ afterEach(() => {
 
 describe('pages du musée sans violation axe', () => {
   it.each([
-    ['/', 'Bienvenue au musée Mnémosyne'],
-    ['/salles', 'Les salles'],
+    ['/', 'Le musée des réussites de l’humanité, de 2006 à 2046'],
+    ['/salles', 'Le musée'],
     [
       `/salles/${firstExhibit.roomId}`,
       rooms.find((room) => room.id === firstExhibit.roomId)?.title ?? '',
@@ -68,17 +68,55 @@ describe('pages du musée sans violation axe', () => {
 });
 
 describe('HallPage', () => {
-  it('propose trois entrées, l’indice de mémoire et les six salles', () => {
-    useVisitStore.getState().stabilize(firstExhibit.id);
+  it('mène à la visite 3D, aux salles et place les six salles sur le plan', () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: 'Faire tourner la roue' }).getAttribute('href')).toBe(
-      '/casino/roue',
+    expect(screen.getByRole('link', { name: 'Entrer dans le musée en 3D' })).toHaveAttribute(
+      'href',
+      '/visite-3d',
     );
-    expect(screen.getByRole('link', { name: 'Ouvrir la visite 3D' })).toBeTruthy();
-    const memory = screen.getByRole('region', { name: 'Indice de mémoire' });
-    expect(memory.textContent).toContain(`${Math.round(100 / exhibits.length)} %`);
-    const roomList = screen.getByRole('region', { name: 'Les six salles' });
-    expect(within(roomList).getAllByRole('link')).toHaveLength(rooms.length);
+    expect(screen.getByRole('link', { name: 'Voir les six salles' })).toHaveAttribute(
+      'href',
+      '/salles',
+    );
+    const plan = screen.getByRole('region', { name: 'Plan du musée' });
+    const links = within(plan).getAllByRole('link');
+    expect(links).toHaveLength(rooms.length);
+    expect(links[0]).toHaveAttribute('href', '/salles/societe-inclusion');
+    expect(screen.getByRole('region', { name: 'Activités' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Toutes les activités' })).toHaveAttribute(
+      'href',
+      '/activites',
+    );
+  });
+
+  it('compte les réussites réelles et les souvenirs imaginés depuis le contenu', () => {
+    renderAt('/');
+    const archives = exhibits.filter((exhibit) => exhibit.era === 'archive').length;
+    expect(screen.getByText(new RegExp(`^${archives} réussites réelles`))).toBeTruthy();
+  });
+});
+
+describe('RoomsPage', () => {
+  it('présente les salles en panneaux colorés, puis les autres façons de visiter', () => {
+    renderAt('/salles');
+    const real = exhibits.filter((exhibit) => exhibit.era === 'archive').length;
+    expect(screen.getByText(/réussites réelles et sourcées/).textContent).toContain(
+      `${real} réussites réelles`,
+    );
+    const panels = screen.getByRole('region', { name: `Les ${rooms.length} salles` });
+    for (const [index, room] of rooms.entries()) {
+      const link = within(panels).getByRole('link', { name: room.title });
+      expect(link.getAttribute('href')).toBe(`/salles/${room.id}`);
+      const panel = link.closest('li');
+      expect(panel?.getAttribute('data-room')).toBe(room.id);
+      expect(panel?.textContent).toContain(`Salle ${index + 1}`);
+    }
+    const others = screen.getByRole('region', { name: 'Autres façons de visiter' });
+    expect(
+      within(others)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/visite-3d', '/frise', '/visites', '/recherche']);
   });
 });
 
@@ -96,15 +134,46 @@ describe('RoomPage et ExhibitionPage', () => {
     expect(screen.getByRole('link', { name: firstExhibit.title }).getAttribute('href')).toBe(
       `/oeuvres/${firstExhibit.id}`,
     );
-    expect(screen.getByRole('navigation', { name: 'Fil d’Ariane' })).toBeTruthy();
+    const crumbs = screen.getByRole('navigation', { name: 'Fil d’Ariane' });
+    expect(within(crumbs).getByRole('link', { name: 'Le musée' }).getAttribute('href')).toBe(
+      '/salles',
+    );
+    const works = screen.getByRole('region', { name: 'Les œuvres de la salle' });
+    const count = exhibits.filter((exhibit) => exhibit.roomId === firstExhibit.roomId).length;
+    expect(within(works).getAllByRole('heading', { level: 3 })).toHaveLength(count);
+  });
+
+  const firstRoom = rooms[0];
+  const lastRoom = rooms.at(-1);
+  it.each([
+    [firstRoom?.id, undefined, rooms[1]?.title],
+    [lastRoom?.id, rooms.at(-2)?.title, undefined],
+  ])('salle %s : liens vers la salle précédente et la suivante', (roomId, previous, next) => {
+    renderAt(`/salles/${roomId ?? ''}`);
+    const nav = screen.getByRole('navigation', { name: 'Autres salles' });
+    const names = within(nav)
+      .getAllByRole('link')
+      .map((link) => link.textContent);
+    expect(names).toEqual(
+      [
+        previous === undefined ? undefined : `← Salle précédente : ${previous}`,
+        next === undefined ? undefined : `Salle suivante : ${next} →`,
+      ].filter(Boolean),
+    );
+  });
+
+  it('marque les œuvres déjà vues', () => {
+    useVisitStore.getState().markVisited(firstExhibit.id);
+    renderAt(`/salles/${firstExhibit.roomId}`);
+    expect(screen.getAllByText('Déjà vue')).toHaveLength(1);
   });
 });
 
 describe('TimelinePage', () => {
   it('sépare les archives des souvenirs du futur', () => {
     renderAt('/frise');
-    const archive = screen.getByRole('region', { name: /Archives/ });
-    const future = screen.getByRole('region', { name: /Souvenirs du futur/ });
+    const archive = screen.getByRole('region', { name: /Le passé réel/ });
+    const future = screen.getByRole('region', { name: /Le futur imaginé/ });
     for (const exhibit of exhibits) {
       const section = exhibit.era === 'archive' ? archive : future;
       expect(within(section).getByRole('link', { name: exhibit.title })).toBeTruthy();
@@ -220,6 +289,6 @@ describe('ProfilePage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Effacer mon parcours' }));
     expect(screen.getByText('Aucune favorite pour le moment.', { exact: false })).toBeTruthy();
-    expect(screen.getByText('Vous n’avez encore ouvert aucun cartel.')).toBeTruthy();
+    expect(screen.getByText('Vous n’avez encore ouvert aucune œuvre.')).toBeTruthy();
   });
 });

@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router';
 import { routes as a11yRoutes } from '../features/a11y/routes';
+import { routes as activitiesRoutes } from '../features/activities/routes';
 import { routes as cafeRoutes } from '../features/cafe/routes';
 import { routes as casinoRoutes } from '../features/casino/routes';
 import { routes as detectiveRoutes } from '../features/detective/routes';
@@ -19,6 +20,7 @@ export const routes: RouteObject[] = [
       ...a11yRoutes,
       ...juryRoutes,
       ...museum3dRoutes,
+      ...activitiesRoutes,
       ...detectiveRoutes,
       ...cafeRoutes,
       ...memoriesRoutes,

@@ -6,7 +6,7 @@ import { LiveRegion } from '../../../design/LiveRegion';
 import { PageHeading } from '../../../design/PageHeading';
 import { useCasinoStore } from '../../casino/store';
 import { ExhibitCard } from '../ExhibitCard';
-import { resolveExhibits } from '../rooms';
+import { countLabel, resolveExhibits } from '../rooms';
 import styles from './TourPage.module.css';
 
 export const MAX_TOUR_STOPS = 30;
@@ -51,8 +51,8 @@ export default function TourPage() {
   if (current === undefined) {
     return (
       <>
-        <PageHeading eyebrow="Visite">{title}</PageHeading>
-        <p>Aucune des œuvres demandées n’est exposée ici. Le lien est peut-être incomplet.</p>
+        <PageHeading eyebrow="Visite guidée">{title}</PageHeading>
+        <p>Aucune des œuvres de cette visite n’a été trouvée. Le lien est peut-être incomplet.</p>
         <ButtonLink to="/visites">Choisir une visite guidée</ButtonLink>
       </>
     );
@@ -62,7 +62,7 @@ export default function TourPage() {
   const isLast = position === stops.length - 1;
   return (
     <>
-      <PageHeading eyebrow={`Visite pas à pas · ${stops.length} étapes`}>{title}</PageHeading>
+      <PageHeading eyebrow={`Visite guidée · ${countLabel(stops.length)}`}>{title}</PageHeading>
       <nav aria-label="Étapes de la visite">
         <ol className={styles.steps}>
           {stops.map((stop, index) => (

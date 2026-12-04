@@ -10,8 +10,8 @@ import styles from './SearchPage.module.css';
 import pageStyles from './pages.module.css';
 
 const ERAS: Record<Era, string> = {
-  archive: 'Archives (faits réels)',
-  future: 'Souvenirs du futur (fiction)',
+  archive: 'Faits réels (2006 à 2026)',
+  future: 'Imaginées (2027 à 2046)',
 };
 
 function isRoomId(value: string): value is RoomId {
@@ -53,7 +53,11 @@ export default function SearchPage() {
 
   return (
     <>
-      <PageHeading eyebrow="Toutes les salles">Rechercher une œuvre</PageHeading>
+      <PageHeading>Rechercher une œuvre</PageHeading>
+      <p className={pageStyles.lead}>
+        Tapez un mot, ou choisissez une salle et une époque. Les résultats changent pendant la
+        saisie.
+      </p>
       <div className={styles.filters}>
         <form
           role="search"
@@ -67,7 +71,7 @@ export default function SearchPage() {
               id={ids.text}
               type="search"
               value={text}
-              placeholder="ex. : vaccin, comète, robot"
+              placeholder="Par exemple : vaccin, comète, robot"
               autoComplete="off"
               onChange={(event) => {
                 setText(event.currentTarget.value);

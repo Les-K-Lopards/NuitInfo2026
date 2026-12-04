@@ -43,3 +43,38 @@ export function resolveExhibits(
   }
   return result;
 }
+
+/** Période couverte : « de 2006 à 2041 », « en 2020 », ou chaîne vide sans œuvre. */
+export function yearSpan(items: readonly Pick<Exhibit, 'year'>[]): string {
+  if (items.length === 0) {
+    return '';
+  }
+  const years = items.map((item) => item.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? `en ${first}` : `de ${first} à ${last}`;
+}
+
+/** Résumé d'une salle pour la signalétique : « 8 œuvres, de 2006 à 2041 ». */
+export function roomSummary(items: readonly Pick<Exhibit, 'year'>[]): string {
+  return [countLabel(items.length), yearSpan(items)].filter(Boolean).join(', ');
+}
+
+export interface Neighbours<T> {
+  /** Rang à partir de 1 (0 si l'élément est absent). */
+  position: number;
+  previous?: T;
+  next?: T;
+}
+
+/** Voisins d'un élément dans une liste ordonnée (salle précédente et suivante). */
+export function neighboursOf<T extends { id: string }>(
+  list: readonly T[],
+  id: string,
+): Neighbours<T> {
+  const index = list.findIndex((item) => item.id === id);
+  if (index < 0) {
+    return { position: 0 };
+  }
+  return { position: index + 1, previous: list[index - 1], next: list[index + 1] };
+}

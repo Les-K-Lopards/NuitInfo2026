@@ -14,14 +14,13 @@ import pageStyles from './pages.module.css';
 const ERAS: readonly { era: Era; title: string; intro: string }[] = [
   {
     era: 'archive',
-    title: `Archives 2006 – ${LAST_ARCHIVE_YEAR}`,
-    intro: 'Des faits réels, chacun appuyé par au moins une source vérifiable.',
+    title: `Le passé réel : 2006 – ${LAST_ARCHIVE_YEAR}`,
+    intro: 'Des faits réels, chacun appuyé par au moins une source que vous pouvez vérifier.',
   },
   {
     era: 'future',
-    title: `Souvenirs du futur ${LAST_ARCHIVE_YEAR + 1} – 2046`,
-    intro:
-      'Des fictions optimistes, imaginées pour donner envie de construire cet avenir. Ce ne sont pas des faits.',
+    title: `Le futur imaginé : ${LAST_ARCHIVE_YEAR + 1} – 2046`,
+    intro: 'Des fictions optimistes, inventées pour donner envie de construire cet avenir.',
   },
 ];
 
@@ -37,8 +36,10 @@ function YearEntry({ entry }: Readonly<{ entry: TimelineEntry }>) {
           const exhibit = getExhibit(id);
           return exhibit === undefined ? null : (
             <li key={id}>
-              <Link to={`/oeuvres/${id}`}>{exhibit.title}</Link>
-              <span className={styles.summary}> {exhibit.summary}</span>
+              <Link to={`/oeuvres/${id}`} className={styles.link}>
+                {exhibit.title}
+              </Link>
+              <span className={styles.summary}>{exhibit.summary}</span>
             </li>
           );
         })}
@@ -47,15 +48,15 @@ function YearEntry({ entry }: Readonly<{ entry: TimelineEntry }>) {
   );
 }
 
-/** Frise 2006 → 2046 : une liste chronologique, découpée en deux ères clairement distinguées. */
+/** Frise 2006 → 2046 : une liste chronologique, découpée en deux époques clairement distinguées. */
 export default function TimelinePage() {
   const timeline = buildTimeline(exhibits);
   return (
     <>
-      <PageHeading eyebrow="2006 → 2046">Frise chronologique</PageHeading>
+      <PageHeading>Frise chronologique</PageHeading>
       <p className={pageStyles.lead}>
-        Quarante ans d’inventions, de découvertes et d’aventures humaines. La ligne d’or sépare le
-        passé vérifié des souvenirs du futur.
+        Toutes les œuvres du musée, année par année. D’abord les faits réels jusqu’en{' '}
+        {LAST_ARCHIVE_YEAR}, puis les réussites imaginées jusqu’en 2046.
       </p>
       {ERAS.map(({ era, title, intro }) => {
         const entries = timeline.filter((entry) => entry.era === era);
@@ -64,12 +65,8 @@ export default function TimelinePage() {
             <h2 id={`ere-${era}`} className={styles.eraTitle}>
               {title}
             </h2>
-            <p>
-              <EraTag
-                era={era}
-                year={era === 'archive' ? LAST_ARCHIVE_YEAR : LAST_ARCHIVE_YEAR + 1}
-              />{' '}
-              {intro}
+            <p className={styles.intro}>
+              <EraTag era={era} /> {intro}
             </p>
             {entries.length > 0 ? (
               <ol className={styles.years}>

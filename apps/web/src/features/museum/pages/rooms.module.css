@@ -1,0 +1,127 @@
+/* Signalétique des salles : chaque salle a sa couleur de panneau, texte blanc dessus. */
+
+.roomColor {
+  --room-color: var(--color-accent);
+}
+
+.roomColor[data-room='sante-vivant'] {
+  --room-color: var(--room-sante-vivant);
+}
+
+.roomColor[data-room='climat-energie'] {
+  --room-color: var(--room-climat-energie);
+}
+
+.roomColor[data-room='espace'] {
+  --room-color: var(--room-espace);
+}
+
+.roomColor[data-room='numerique-ia'] {
+  --room-color: var(--room-numerique-ia);
+}
+
+.roomColor[data-room='societe-inclusion'] {
+  --room-color: var(--room-societe-inclusion);
+}
+
+.roomColor[data-room='cabinet-curiosites'] {
+  --room-color: var(--room-cabinet-curiosites);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel,
+.banner {
+  border-radius: var(--radius-md);
+  background-color: var(--room-color);
+  color: var(--color-text-on-accent);
+  overflow-wrap: break-word;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 13rem;
+  padding: var(--space-5);
+}
+
+.panel p,
+.banner p {
+  margin: 0;
+}
+
+.number {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.panelMeta {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid currentcolor;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+  padding: var(--space-6) var(--space-5);
+}
+
+.banner .bannerHeading {
+  margin: 0;
+}
+
+.bannerSubtitle {
+  font-size: var(--font-size-lg);
+}
+
+/* Contraste élevé : panneaux noirs à bordure blanche, comme le reste du thème. */
+:root[data-contrast='high'] .panel,
+:root[data-contrast='high'] .banner {
+  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.roomNav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: none;
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: var(--border-width) solid var(--color-border-subtle);
+  list-style: none;
+}
+
+.roomNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.next {
+  margin-left: auto;
+}

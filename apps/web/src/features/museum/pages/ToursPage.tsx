@@ -9,16 +9,16 @@ import styles from './pages.module.css';
 const AUDIENCES = {
   tous: 'Pour tous',
   enfants: 'Pour les enfants',
-  experts: 'Pour les curieux experts',
+  experts: 'Pour les plus curieux',
 } as const;
 
 export default function ToursPage() {
   return (
     <>
-      <PageHeading eyebrow="Pas à pas">Visites guidées</PageHeading>
+      <PageHeading>Visites guidées</PageHeading>
       <p className={styles.lead}>
-        Des parcours prêts à suivre, une œuvre après l’autre. Vous pouvez aussi laisser la Roue du
-        Destin composer le vôtre.
+        Des parcours tout prêts : les œuvres vous sont montrées une par une, dans l’ordre. Prenez
+        votre temps, il n’y a aucune limite de durée.
       </p>
       <ul className={styles.grid}>
         {tours.map((tour) => (
@@ -26,7 +26,7 @@ export default function ToursPage() {
             <Card
               title={tour.title}
               headingLevel={2}
-              eyebrow={`${AUDIENCES[tour.audience]} · ${tour.durationMinutes} min · ${countLabel(tour.exhibitIds.length)}`}
+              eyebrow={`${AUDIENCES[tour.audience]} · environ ${tour.durationMinutes} min · ${countLabel(tour.exhibitIds.length)}`}
               footer={<ButtonLink to={tourLink(tour)}>Commencer la visite</ButtonLink>}
             >
               <p>{tour.description}</p>
@@ -34,11 +34,15 @@ export default function ToursPage() {
           </li>
         ))}
       </ul>
-      <p className={styles.actions}>
-        <ButtonLink to="/casino/roue" variant="secondary" icon="🎡">
-          Composer ma visite avec la Roue du Destin
-        </ButtonLink>
-      </p>
+      <section aria-labelledby="visites-hasard" className={styles.section}>
+        <h2 id="visites-hasard">Une visite au hasard</h2>
+        <p>La Roue du Destin, au Casino du Temps, tire quelques œuvres et en fait une visite.</p>
+        <p className={styles.actions}>
+          <ButtonLink to="/casino/roue" variant="secondary" icon="🎡">
+            Tirer une visite avec la Roue
+          </ButtonLink>
+        </p>
+      </section>
     </>
   );
 }

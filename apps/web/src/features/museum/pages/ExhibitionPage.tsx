@@ -8,7 +8,7 @@ import styles from './pages.module.css';
 
 const KINDS = {
   permanent: 'Exposition permanente',
-  temporary: 'Exposition éphémère',
+  temporary: 'Exposition temporaire',
   curiosity: 'Collection insolite',
 } as const;
 
@@ -21,7 +21,7 @@ export default function ExhibitionPage() {
       <>
         <PageHeading>Exposition introuvable</PageHeading>
         <p>Cette exposition est terminée ou n’a pas encore ouvert.</p>
-        <ButtonLink to="/">Retour au hall</ButtonLink>
+        <ButtonLink to="/salles">Voir les salles du musée</ButtonLink>
       </>
     );
   }
@@ -31,7 +31,7 @@ export default function ExhibitionPage() {
     <>
       <PageHeading eyebrow={KINDS[exhibition.kind]}>{exhibition.title}</PageHeading>
       <p className={styles.lead}>{exhibition.description}</p>
-      <h2>{countLabel(items.length)}</h2>
+      <h2>Les œuvres ({countLabel(items.length)})</h2>
       <ul className={styles.grid}>
         {items.map((exhibit) => (
           <li key={exhibit.id}>

@@ -30,8 +30,8 @@
 }
 
 .tone3 {
-  fill: var(--color-text);
-  stroke: var(--color-text);
+  fill: var(--color-brass);
+  stroke: var(--color-brass);
 }
 
 /* Après les tons : un tracé n'est jamais rempli, un disque n'a pas de contour. */

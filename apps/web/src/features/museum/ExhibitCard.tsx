@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { Link } from 'react-router';
 import { getRoom } from '@mnemosyne/content';
 import type { Exhibit } from '@mnemosyne/core/museum';
 import { Button } from '../../design/Button';
@@ -6,6 +7,7 @@ import { PageHeading } from '../../design/PageHeading';
 import { Tabs, type TabItem } from '../../design/Tabs';
 import { Tag } from '../../design/Tag';
 import { ExternalLink } from '../../design/ExternalLink';
+import { VisuallyHidden } from '../../design/VisuallyHidden';
 import { useSpeech } from '../../lib/speech';
 import { useA11yStore } from '../a11y/store';
 import { useCasinoStore } from '../casino/store';
@@ -21,7 +23,8 @@ export type ExhibitCardProps = Readonly<{
   headingLevel?: 1 | 2 | 3;
 }>;
 
-type TabId = 'resume' | 'histoire' | 'falc' | 'sources';
+type TabId = 'resume' | 'histoire' | 'falc';
+type SubHeadingTag = 'h2' | 'h3' | 'h4';
 
 /** Texte lu à voix haute pour chaque onglet. */
 export function spokenText(exhibit: Exhibit, tab: TabId): string {
@@ -30,36 +33,47 @@ export function spokenText(exhibit: Exhibit, tab: TabId): string {
       return `${exhibit.title}. ${exhibit.story}`;
     case 'falc':
       return `${exhibit.title}. ${exhibit.easyRead}`;
-    case 'sources':
-      return `${exhibit.title}. Personnes : ${exhibit.people.join(', ') || 'non renseignées'}. Sources : ${exhibit.sources.map((source) => source.label).join(', ') || 'aucune, œuvre de fiction'}.`;
     default:
-      return `${exhibit.title}. ${exhibit.summary} Pourquoi ça compte : ${exhibit.impact}`;
+      return `${exhibit.title}. ${exhibit.summary} Pourquoi c’est important : ${exhibit.impact}`;
   }
 }
 
-function SourcesPanel({
-  exhibit,
-  subLevel,
-}: Readonly<{ exhibit: Exhibit; subLevel: 'h2' | 'h3' | 'h4' }>) {
-  const SubHeading = subLevel;
+/** Année, salle (lien), étiquette réel ou imaginé : ce qu'on lit juste sous le titre. */
+function ExhibitMeta({ exhibit, quizPassed }: Readonly<{ exhibit: Exhibit; quizPassed: boolean }>) {
+  const room = getRoom(exhibit.roomId);
   return (
-    <>
-      <SubHeading className={styles.subheading}>Personnes et collectifs</SubHeading>
-      {exhibit.people.length > 0 ? (
-        <ul>
-          {exhibit.people.map((person) => (
-            <li key={person}>{person}</li>
-          ))}
-        </ul>
-      ) : (
-        <p>Aucune personne nommée.</p>
-      )}
-      <SubHeading className={styles.subheading}>Sources</SubHeading>
+    <p className={styles.meta}>
+      <span className={styles.year}>
+        <VisuallyHidden>Année </VisuallyHidden>
+        {exhibit.year}
+      </span>
+      {room === undefined ? null : <Link to={`/salles/${room.id}`}>Salle {room.title}</Link>}
+      <EraTag era={exhibit.era} />
+      {exhibit.happyAccident ? (
+        <Tag tone="accent" icon="🍀">
+          Découverte par hasard
+        </Tag>
+      ) : null}
+      {quizPassed ? (
+        <Tag tone="success" icon="✔">
+          Quiz réussi
+        </Tag>
+      ) : null}
+    </p>
+  );
+}
+
+function SourcesSection({ exhibit, level }: Readonly<{ exhibit: Exhibit; level: SubHeadingTag }>) {
+  const Heading = level;
+  const id = useId();
+  return (
+    <section aria-labelledby={id} className={styles.sources}>
+      <Heading id={id} className={styles.subheading}>
+        Sources
+      </Heading>
+      {exhibit.people.length > 0 ? <p>Avec : {exhibit.people.join(', ')}.</p> : null}
       {exhibit.era === 'future' ? (
-        <p>
-          Souvenir du futur : ce récit est une fiction optimiste imaginée par l’équipe, sans source
-          réelle.
-        </p>
+        <p>Aucune : cette œuvre est imaginée par l’équipe du musée, sans source réelle.</p>
       ) : (
         <ul>
           {exhibit.sources.map((source) => (
@@ -69,29 +83,7 @@ function SourcesPanel({
           ))}
         </ul>
       )}
-    </>
-  );
-}
-
-function ExhibitTags({ exhibit, stabilized }: Readonly<{ exhibit: Exhibit; stabilized: boolean }>) {
-  const room = getRoom(exhibit.roomId);
-  return (
-    <p className={styles.tags}>
-      <EraTag era={exhibit.era} year={exhibit.year} />
-      {room === undefined ? null : <Tag>{room.title}</Tag>}
-      {exhibit.happyAccident ? (
-        <Tag tone="accent" icon="🍀">
-          Hasard heureux
-        </Tag>
-      ) : null}
-      {stabilized ? (
-        <Tag tone="success" icon="✔">
-          Souvenir stabilisé
-        </Tag>
-      ) : (
-        <Tag icon="〰">Souvenir fragile</Tag>
-      )}
-    </p>
+    </section>
   );
 }
 
@@ -118,18 +110,20 @@ function CardTitle({
   );
 }
 
-/** Cartel d'œuvre accessible : résumé, histoire, FALC, sources, lecture audio et quiz qui rapporte des jetons. */
+/** Cartel d'œuvre : titre, année, salle, réel ou imaginé, texte en trois versions, écoute, sources et quiz. */
 export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
   const titleId = useId();
+  const quizId = useId();
   const subLevel = SUB_HEADING[headingLevel];
+  const QuizHeading = subLevel;
   const { easyReadByDefault, audio } = useA11yStore();
   const learn = useCasinoStore((state) => state.learn);
   const { stabilized, favorites, markVisited, stabilize, toggleFavorite } = useVisitStore();
   const speech = useSpeech();
   const [tab, setTab] = useState<TabId>(easyReadByDefault ? 'falc' : 'resume');
   const [gained, setGained] = useState(0);
-  const isStabilized = stabilized.includes(exhibit.id);
   const isFavorite = favorites.includes(exhibit.id);
+  const quizPassed = exhibit.quiz !== undefined && stabilized.includes(exhibit.id);
 
   useEffect(() => {
     if (markVisited(exhibit.id)) {
@@ -154,22 +148,21 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
         <>
           <p>{exhibit.summary}</p>
           <p>
-            <strong>Pourquoi ça compte : </strong>
+            <strong>Pourquoi c’est important : </strong>
             {exhibit.impact}
           </p>
         </>
       ),
     },
-    { id: 'histoire', label: 'Histoire', content: <p className={styles.story}>{exhibit.story}</p> },
+    {
+      id: 'histoire',
+      label: 'Histoire complète',
+      content: <p className={styles.story}>{exhibit.story}</p>,
+    },
     {
       id: 'falc',
       label: 'Facile à lire',
       content: <p className={styles.easyRead}>{exhibit.easyRead}</p>,
-    },
-    {
-      id: 'sources',
-      label: 'Personnes et sources',
-      content: <SourcesPanel exhibit={exhibit} subLevel={subLevel} />,
     },
   ];
 
@@ -183,15 +176,25 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
         />
       </div>
       <div className={styles.body}>
-        <ExhibitTags exhibit={exhibit} stabilized={isStabilized} />
         <CardTitle id={titleId} level={headingLevel}>
           {exhibit.title}
         </CardTitle>
+        <ExhibitMeta exhibit={exhibit} quizPassed={quizPassed} />
         {exhibit.era === 'future' ? (
           <p className={styles.fiction}>
-            Souvenir du futur : ce récit est imaginé (fiction optimiste), ce n’est pas un fait réel.
+            Œuvre imaginée : ce récit est une fiction optimiste, ce n’est pas un fait réel.
           </p>
         ) : null}
+
+        <Tabs
+          label={`Texte de l’œuvre : ${exhibit.title}`}
+          tabs={tabs}
+          defaultTabId={tab}
+          onChange={(id) => {
+            speech.stop();
+            setTab(id as TabId);
+          }}
+        />
 
         <div className={styles.actions}>
           {audio && speech.supported ? (
@@ -202,11 +205,11 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
                 speech.speaking ? speech.stop() : speech.speak(spokenText(exhibit, tab))
               }
             >
-              {speech.speaking ? 'Arrêter la lecture' : 'Écouter le cartel'}
+              {speech.speaking ? 'Arrêter la lecture' : 'Écouter le texte'}
             </Button>
           ) : null}
           <Button
-            variant="ghost"
+            variant="secondary"
             aria-pressed={isFavorite}
             icon={isFavorite ? '★' : '☆'}
             onClick={() => toggleFavorite(exhibit.id)}
@@ -215,30 +218,22 @@ export function ExhibitCard({ exhibit, headingLevel = 2 }: ExhibitCardProps) {
           </Button>
         </div>
 
-        <Tabs
-          label={`Cartel : ${exhibit.title}`}
-          tabs={tabs}
-          defaultTabId={tab}
-          onChange={(id) => {
-            speech.stop();
-            setTab(id as TabId);
-          }}
-        />
+        <SourcesSection exhibit={exhibit} level={subLevel} />
 
         {exhibit.quiz === undefined ? null : (
-          <section className={styles.quizSection} aria-label={`Quiz : ${exhibit.title}`}>
-            <p className={styles.quizTitle}>
-              <span aria-hidden="true">🎲 </span>Stabilisez ce souvenir : répondez au quiz
+          <section aria-labelledby={quizId} className={styles.quizSection}>
+            <QuizHeading id={quizId} className={styles.subheading}>
+              Petit quiz
+            </QuizHeading>
+            <p className={styles.quizIntro}>
+              Une question, sans limite de temps. Une bonne réponse rapporte des jetons, qui servent
+              seulement à jouer au Casino du Temps (jamais d’argent réel).
             </p>
             <ExhibitQuiz
               key={exhibit.id}
               quiz={exhibit.quiz}
               onAnswer={onAnswer}
-              rewardText={
-                gained > 0
-                  ? `+${gained} jetons de mémoire, souvenir stabilisé.`
-                  : 'Souvenir stabilisé.'
-              }
+              rewardText={gained > 0 ? `Vous gagnez ${gained} jetons.` : undefined}
             />
           </section>
         )}

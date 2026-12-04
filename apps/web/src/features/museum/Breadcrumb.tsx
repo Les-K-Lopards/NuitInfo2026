@@ -25,5 +25,5 @@ export function Breadcrumb({
   );
 }
 
-export const HALL_CRUMB: Crumb = { to: '/', label: 'Hall' };
-export const ROOMS_CRUMB: Crumb = { to: '/salles', label: 'Salles' };
+export const HOME_CRUMB: Crumb = { to: '/', label: 'Accueil' };
+export const MUSEUM_CRUMB: Crumb = { to: '/salles', label: 'Le musée' };

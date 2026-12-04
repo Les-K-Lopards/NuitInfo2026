@@ -14,9 +14,15 @@ interface Credit {
 const CREDITS: readonly Credit[] = [
   {
     name: 'Atkinson Hyperlegible Next',
-    role: 'Police de caractères, dessinée pour la lisibilité (Braille Institute), auto-hébergée',
+    role: 'Police du texte, dessinée pour la lisibilité (Braille Institute), auto-hébergée',
     license: 'SIL Open Font License 1.1',
     url: 'https://www.brailleinstitute.org/freefont/',
+  },
+  {
+    name: 'Archivo',
+    role: 'Police des titres (Omnibus-Type), auto-hébergée',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/Omnibus-Type/Archivo',
   },
   { name: 'React et React Router', role: 'Interface', license: 'MIT', url: 'https://react.dev/' },
   { name: 'three.js', role: 'Visite en 3D', license: 'MIT', url: 'https://threejs.org/' },
@@ -36,7 +42,7 @@ export default function CreditsPage() {
   );
   return (
     <>
-      <PageHeading eyebrow="Licences libres">Crédits</PageHeading>
+      <PageHeading>Crédits</PageHeading>
       <p className={styles.lead}>
         Mnémosyne est créé pendant la Nuit de l’Info 2026 par l’équipe Les K-Lopards. Le code est
         publié sous licence MIT : <ExternalLink href={REPOSITORY_URL}>dépôt du projet</ExternalLink>
@@ -57,12 +63,12 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
-      <h2>Sources des œuvres d’archives</h2>
+      <h2>Sources des faits réels</h2>
       <p>
-        Chaque œuvre de 2006 à 2026 s’appuie sur au moins une source. Les souvenirs du futur (2027 à
+        Chaque œuvre de 2006 à 2026 s’appuie sur au moins une source. Les œuvres imaginées (2027 à
         2046) sont des fictions et ne citent donc aucune source.
       </p>
-      <ul>
+      <ul className={styles.sourceList}>
         {sources.map((source) => (
           <li key={`${source.exhibit}-${source.url}`}>
             {source.exhibit} : <ExternalLink href={source.url}>{source.label}</ExternalLink>

@@ -2,28 +2,25 @@ import { Link } from 'react-router';
 import { APP_NAME } from '../../lib/usePageTitle';
 import { MainNav } from './MainNav';
 import styles from './SiteHeader.module.css';
-import { TokenBalance } from './TokenBalance';
 
+/** En-tête : le nom du musée (retour à l'accueil), les quatre rubriques, l'accès aux réglages. */
 export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
-          <span className={styles.logo} aria-hidden="true">
-            ✦
+          <span className={styles.mark} aria-hidden="true">
+            M
           </span>
-          <span>
+          <span className={styles.name}>
             {APP_NAME}
-            <span className={styles.tagline}>Musée des souvenirs du futur</span>
+            <span className={styles.tagline}>Musée des réussites, 2006 → 2046</span>
           </span>
         </Link>
         <MainNav />
-        <div className={styles.tools}>
-          <TokenBalance />
-          <Link to="/accessibilite" className={styles.settings}>
-            <span aria-hidden="true">♿</span> Réglages
-          </Link>
-        </div>
+        <Link to="/accessibilite" className={styles.settings}>
+          Accessibilité
+        </Link>
       </div>
     </header>
   );

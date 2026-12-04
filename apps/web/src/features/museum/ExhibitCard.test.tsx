@@ -1,5 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEARNING_REWARDS } from '@mnemosyne/core/casino';
 import { makeExhibit } from '../../../../../packages/core/src/museum/search.fixtures';
@@ -32,6 +34,10 @@ const future = makeExhibit({
   sources: [],
 });
 
+function renderCard(card: ReactElement) {
+  return render(<MemoryRouter>{card}</MemoryRouter>);
+}
+
 beforeEach(() => {
   useVisitStore.getState().reset();
   useA11yStore.getState().reset();
@@ -42,29 +48,40 @@ afterEach(() => {
 });
 
 describe('ExhibitCard', () => {
-  it('présente une œuvre archive accessible et rapporte des jetons à la découverte', async () => {
+  it('présente une œuvre réelle accessible et rapporte des jetons à la découverte', async () => {
     const balance = useCasinoStore.getState().balance;
-    const { container } = render(<ExhibitCard exhibit={archive} />);
+    const { container } = renderCard(<ExhibitCard exhibit={archive} />);
     expect(screen.getByRole('heading', { level: 2, name: 'Le smartphone tactile' })).toBeTruthy();
-    expect(screen.getByText(/Archive 2007/)).toBeTruthy();
-    expect(screen.getByText('Hasard heureux')).toBeTruthy();
-    expect(screen.getByText('Souvenir fragile')).toBeTruthy();
+    expect(screen.getByText('Année').parentElement?.textContent).toBe('Année 2007');
+    expect(screen.getByText('Fait réel')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Salle Numérique & IA' }).getAttribute('href')).toBe(
+      '/salles/numerique-ia',
+    );
+    expect(screen.getByText('Découverte par hasard')).toBeTruthy();
+    expect(screen.queryByText('Quiz réussi')).toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: 'Sources' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 3, name: 'Petit quiz' })).toBeTruthy();
+    expect(screen.getByText('Avec : Apple.')).toBeTruthy();
     expect(useCasinoStore.getState().balance).toBe(balance + LEARNING_REWARDS['exhibit-read']);
     await expectNoAxeViolations(container);
   });
 
   it('stabilise le souvenir quand le quiz est réussi, une seule fois', async () => {
-    render(<ExhibitCard exhibit={archive} headingLevel={3} />);
+    renderCard(<ExhibitCard exhibit={archive} headingLevel={3} />);
     const before = useCasinoStore.getState().balance;
     await userEvent.click(screen.getByRole('radio', { name: '2007' }));
     await userEvent.click(screen.getByRole('button', { name: 'Valider ma réponse' }));
     expect(screen.getByRole('status').textContent).toContain('Bonne réponse');
     expect(useCasinoStore.getState().balance).toBe(before + LEARNING_REWARDS['quiz-passed']);
-    expect(screen.getByText('Souvenir stabilisé')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain(
+      `Vous gagnez ${LEARNING_REWARDS['quiz-passed']} jetons.`,
+    );
+    expect(screen.getByText('Quiz réussi')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 4, name: 'Petit quiz' })).toBeTruthy();
   });
 
   it('explique la bonne réponse après une erreur', async () => {
-    render(<ExhibitCard exhibit={archive} />);
+    renderCard(<ExhibitCard exhibit={archive} />);
     await userEvent.click(screen.getByRole('radio', { name: '2009' }));
     await userEvent.click(screen.getByRole('button', { name: 'Valider ma réponse' }));
     expect(screen.getByRole('status').textContent).toContain('la bonne réponse était « 2007 »');
@@ -73,16 +90,17 @@ describe('ExhibitCard', () => {
 
   it('signale la fiction, ouvre le FALC par défaut et gère les favoris', async () => {
     useA11yStore.getState().update({ easyReadByDefault: true });
-    const { container } = render(<ExhibitCard exhibit={future} />);
-    expect(screen.getByText(/Souvenir du futur 2041/)).toBeTruthy();
+    const { container } = renderCard(<ExhibitCard exhibit={future} />);
+    expect(screen.getByText('Imaginé')).toBeTruthy();
     expect(screen.getByText(/ce n’est pas un fait réel/)).toBeTruthy();
     expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Facile à lire');
     expect(useVisitStore.getState().stabilized).toEqual(['jardins']);
+    expect(screen.queryByText('Quiz réussi')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Petit quiz' })).toBeNull();
 
     const favorite = screen.getByRole('button', { name: 'Favori' });
     await userEvent.click(favorite);
     expect(favorite.getAttribute('aria-pressed')).toBe('true');
-    await userEvent.click(screen.getByRole('tab', { name: 'Personnes et sources' }));
     expect(screen.getByText(/sans source réelle/)).toBeTruthy();
     await expectNoAxeViolations(container);
   });
@@ -97,13 +115,13 @@ describe('ExhibitCard', () => {
       },
     );
     useA11yStore.getState().update({ audio: true });
-    render(<ExhibitCard exhibit={archive} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Écouter le cartel' }));
+    renderCard(<ExhibitCard exhibit={archive} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Écouter le texte' }));
     expect(synth.speak).toHaveBeenCalledOnce();
     await userEvent.click(screen.getByRole('button', { name: 'Arrêter la lecture' }));
-    expect(screen.getByRole('button', { name: 'Écouter le cartel' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Écouter le texte' })).toBeTruthy();
     await act(async () => {
-      await userEvent.click(screen.getByRole('tab', { name: 'Histoire' }));
+      await userEvent.click(screen.getByRole('tab', { name: 'Histoire complète' }));
     });
     expect(synth.cancel).toHaveBeenCalled();
   });
@@ -111,16 +129,10 @@ describe('ExhibitCard', () => {
 
 describe('spokenText', () => {
   it.each([
-    ['resume', 'Pourquoi ça compte'],
+    ['resume', 'Pourquoi c’est important'],
     ['histoire', archive.story],
     ['falc', archive.easyRead],
-    ['sources', 'Personnes : Apple'],
   ] as const)('onglet %s', (tab, expected) => {
     expect(spokenText(archive, tab)).toContain(expected);
-  });
-
-  it('précise l’absence de personnes et de sources', () => {
-    expect(spokenText(future, 'sources')).toContain('non renseignées');
-    expect(spokenText(future, 'sources')).toContain('aucune, œuvre de fiction');
   });
 });

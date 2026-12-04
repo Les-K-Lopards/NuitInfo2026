@@ -1,9 +1,9 @@
 import { useId, useState } from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import styles from './MainNav.module.css';
-import { MAIN_NAV } from './navigation';
+import { isCurrentSection, MAIN_NAV } from './navigation';
 
-/** Navigation principale ; sur petit écran, repliée derrière un bouton « Menu ». */
+/** Navigation principale (4 rubriques) ; sur petit écran, repliée derrière un bouton « Menu ». */
 export function MainNav() {
   const listId = useId();
   const { pathname } = useLocation();
@@ -20,17 +20,24 @@ export function MainNav() {
         aria-controls={listId}
         onClick={() => setOpenedOn(open ? null : pathname)}
       >
-        <span aria-hidden="true">{open ? '✕' : '☰'}</span> Menu
+        Menu
       </button>
       <ul id={listId} className={styles.list} data-open={open}>
-        {MAIN_NAV.map((item) => (
-          <li key={item.to}>
-            <NavLink to={item.to} end={item.end} className={styles.link}>
-              <span aria-hidden="true">{item.icon}</span>
-              {item.label}
-            </NavLink>
-          </li>
-        ))}
+        {MAIN_NAV.map((item) => {
+          let current: 'page' | 'true' | undefined;
+          if (pathname === item.to) {
+            current = 'page';
+          } else if (isCurrentSection(pathname, item)) {
+            current = 'true';
+          }
+          return (
+            <li key={item.to}>
+              <Link to={item.to} className={styles.link} aria-current={current}>
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
