@@ -1,23 +1,39 @@
 import { DirectionalLight, Group, Mesh, MeshBasicMaterial, PointLight, Vector3 } from 'three';
 import { afterEach, expect, it, vi } from 'vitest';
-import { mountGallery } from './gallery';
+import { MAX_SUN_INTENSITY, mountGallery } from './gallery';
 
 const { renderer, load, intersect } = vi.hoisted(() => ({
   renderer: { setSize: vi.fn(), setPixelRatio: vi.fn(), render: vi.fn(), dispose: vi.fn() },
-  load: vi.fn<(
-    url: string, ready: (asset: { scene: Group }) => void,
-    progress: (event: ProgressEvent) => void, error: () => void,
-  ) => void>(),
+  load: vi.fn<
+    (
+      url: string,
+      ready: (asset: { scene: Group }) => void,
+      progress: (event: ProgressEvent) => void,
+      error: () => void,
+    ) => void
+  >(),
   intersect: vi.fn<() => { point: Vector3 }[]>(),
 }));
 
 vi.mock('three', async (original) => ({
-  ...await original<typeof import('three')>(),
-  WebGLRenderer: class { constructor() { return renderer; } },
-  Raycaster: class { setFromCamera = vi.fn(); intersectObject = intersect; },
+  ...(await original<typeof import('three')>()),
+  WebGLRenderer: class {
+    constructor() {
+      return renderer;
+    }
+  },
+  Raycaster: class {
+    setFromCamera = vi.fn();
+    intersectObject = intersect;
+  },
 }));
 vi.mock('three/addons/loaders/GLTFLoader.js', () => ({
-  GLTFLoader: class { setMeshoptDecoder() { return this; } load = load; },
+  GLTFLoader: class {
+    setMeshoptDecoder() {
+      return this;
+    }
+    load = load;
+  },
 }));
 
 afterEach(() => {
@@ -27,11 +43,21 @@ afterEach(() => {
 
 function setup() {
   const disconnect = vi.fn();
-  vi.stubGlobal('ResizeObserver', class { observe = vi.fn(); disconnect = disconnect; });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      disconnect = disconnect;
+    },
+  );
   const canvas = document.createElement('canvas');
   const bounds = vi.spyOn(canvas, 'getBoundingClientRect');
   const events = {
-    onPosition: vi.fn(), onReady: vi.fn(), onSelect: vi.fn(), onError: vi.fn(), onProgress: vi.fn(),
+    onPosition: vi.fn(),
+    onReady: vi.fn(),
+    onSelect: vi.fn(),
+    onError: vi.fn(),
+    onProgress: vi.fn(),
   };
   const gallery = mountGallery(canvas, events);
   const [url, ready, progress, error] = load.mock.calls.at(-1)!;
@@ -61,7 +87,9 @@ it('publie la position mondiale au chargement, au focus et après un déplacemen
   expect(gallery.move('Tab')).toBe(false);
   expect(gallery.move('ArrowRight')).toBe(true);
   expect(events.onPosition.mock.calls).toEqual([
-    [{ x: 1, z: 6 }], [{ x: 2, z: -2.25 }], [{ x: 2.45, z: -2.25 }],
+    [{ x: 1, z: 6 }],
+    [{ x: 2, z: -2.25 }],
+    [{ x: 2.45, z: -2.25 }],
   ]);
   gallery.dispose();
 });
@@ -72,13 +100,17 @@ it('sélectionne uniquement une œuvre proche du point touché et libère ses re
   const scene = new Group();
   const materials = [new MeshBasicMaterial(), new MeshBasicMaterial()];
   const exhibit = new Mesh(undefined, materials);
-  const disposed = [exhibit.geometry, ...materials].map(resource => vi.spyOn(resource, 'dispose'));
+  const disposed = [exhibit.geometry, ...materials].map((resource) =>
+    vi.spyOn(resource, 'dispose'),
+  );
   exhibit.userData.exhibitId = 'roulette';
   scene.add(exhibit);
   ready({ scene });
   expect(renderer.render).not.toHaveBeenCalled();
   bounds.mockReturnValue(new DOMRect(0, 0, 80, 40));
-  intersect.mockReturnValueOnce([]).mockReturnValueOnce([{ point: new Vector3(3, 0, 0) }])
+  intersect
+    .mockReturnValueOnce([])
+    .mockReturnValueOnce([{ point: new Vector3(3, 0, 0) }])
     .mockReturnValueOnce([{ point: new Vector3(0.1, 0, 0) }]);
   canvas.click();
   canvas.click();
@@ -124,5 +156,20 @@ it.each([
   ready({ scene: model });
   const added = model.parent?.children.filter((child) => child instanceof DirectionalLight) ?? [];
   expect(added).toHaveLength(suns);
+  gallery.dispose();
+});
+
+it.each([
+  ['un soleil exporté en lux', 1570.9, MAX_SUN_INTENSITY],
+  ['un soleil raisonnable', 2.1, 2.1],
+])('plafonne %s pour ne pas brûler la scène', (_label, exported, expected) => {
+  const { gallery, ready } = setup();
+  const model = new Group();
+  const sun = new DirectionalLight(0xffffff, exported);
+  const lamp = new PointLight(0xffffff, 7);
+  model.add(sun, lamp);
+  ready({ scene: model });
+  expect(sun.intensity).toBe(expected);
+  expect(lamp.intensity).toBe(7);
   gallery.dispose();
 });

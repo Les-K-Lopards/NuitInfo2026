@@ -37,11 +37,17 @@ function disposeModel(model: Object3D) {
 /** Lumière d’ambiance : discrète si le GLB apporte ses lampes, sinon complétée par un « soleil ». */
 const FILL_WITH_MODEL_LIGHTS = 0.6;
 const FILL_ALONE = 1.2;
+/** Plafond d’un soleil exporté : Blender peut écrire des lux (1 500 et plus), ce qui brûle la scène. */
+export const MAX_SUN_INTENSITY = 4;
 
 function lightScene(scene: Scene, model: Object3D, fill: HemisphereLight) {
   let modelLights = false;
   model.traverse((object) => {
-    if (object instanceof Light) modelLights = true;
+    if (!(object instanceof Light)) return;
+    modelLights = true;
+    if (object instanceof DirectionalLight) {
+      object.intensity = Math.min(object.intensity, MAX_SUN_INTENSITY);
+    }
   });
   if (modelLights) return;
   fill.intensity = FILL_ALONE;
