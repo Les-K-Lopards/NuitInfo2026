@@ -4,7 +4,7 @@
   flex-direction: column;
   overflow: hidden;
   border: var(--border-width) solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -35,11 +35,10 @@
 
 .eyebrow {
   margin: 0;
+  line-height: var(--line-height-tight);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .title {
