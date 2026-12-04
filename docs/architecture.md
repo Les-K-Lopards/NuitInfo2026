@@ -8,10 +8,10 @@ Monorepo npm (workspaces), TypeScript strict, ESM.
 | `apps/api` (`@mnemosyne/api`) | Hono : `/api/*` et `/mcp`, une seule fabrique `createApp(deps)` |
 | `packages/core` (`@mnemosyne/core/{shared,museum,casino,detective}`) | Logique métier pure, partagée par le web, l'API et le MCP |
 | `packages/content` (`@mnemosyne/content`) | Données JSON + schémas zod + chargeur typé |
-| `packages/litha-coffee-loader` (`@k-lopards/litha-coffee-loader`) | Loader « café », zéro dépendance |
+| `packages/litha-coffee-loader` (publié sur npm sous `litha-coffee-machine-loader` ; alias interne `@k-lopards/litha-coffee-loader`) | Loader « machine à café », zéro dépendance |
 | `api/` | Adaptateur Vercel de `createApp()` |
 
-Les paquets internes sont importés depuis leurs sources (`src/**/index.ts`), sans étape de build : des alias dans `tsconfig.base.json`, `vitest.config.ts` et `apps/web/vite.config.ts` les font pointer vers le worktree courant.
+Les paquets internes sont importés depuis leurs sources (`src/**/index.ts`), sans étape de build : des alias dans `tsconfig.base.json`, `vitest.config.ts` et `apps/web/vite.config.ts` les font pointer vers les sources du dépôt.
 
 ## Commandes
 
@@ -48,9 +48,10 @@ Déploiement continu : le projet Vercel est relié au dépôt GitHub, branche de
 | `LLM_BASE_URL` | URL https de l'API compatible OpenAI | — |
 | `LLM_API_KEY` | Clé du fournisseur LLM (secret) | — |
 | `LLM_MODEL` | Modèle utilisé | — |
-| `MCP_WRITE_TOKENS` | Jetons autorisés pour les outils MCP en écriture, séparés par des virgules (secret) | aucun |
-| `PUBLIC_SITE_URL` | URL https publique du site (liens profonds du MCP) | — |
-| `ALLOWED_HOSTS` | Hôtes acceptés par le serveur MCP (protection DNS rebinding), séparés par des virgules | — |
-| `ALLOWED_ORIGINS` | Origines autorisées (CORS en liste blanche), séparées par des virgules | — |
+| `MCP_WRITE_TOKENS` | Jetons Bearer des outils MCP en écriture, séparés par des virgules, au format `nom=jeton` (16 caractères au moins ; seul leur condensé SHA-256 est gardé en mémoire) | aucun : écriture refusée |
+| `PUBLIC_SITE_URL` | URL https publique du site (liens profonds du MCP) | sur Vercel, `https://` + `VERCEL_PROJECT_PRODUCTION_URL` ; sinon `https://mnemosyne-klopards.vercel.app` |
+| `ALLOWED_HOSTS` | Hôtes supplémentaires acceptés par le serveur MCP (protection DNS rebinding), séparés par des virgules | hôte de `PUBLIC_SITE_URL` et hôtes du déploiement Vercel |
+| `ALLOWED_ORIGINS` | Origines supplémentaires acceptées par le serveur MCP (en-tête `Origin`), séparées par des virgules | mêmes valeurs que les hôtes |
+| `VERCEL_URL` / `VERCEL_BRANCH_URL` / `VERCEL_PROJECT_PRODUCTION_URL` | Variables système fournies par Vercel, jamais à définir : leurs hôtes sont acceptés automatiquement par le MCP | — |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Persistance du livre d'or (optionnelle) | stockage en mémoire |
 | `API_PORT` | Port de l'API en développement local | 8787 |

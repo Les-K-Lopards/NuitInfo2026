@@ -10,7 +10,7 @@ Types, routes et points de branchement partagés par le web, l’API, le serveur
 | `apps/api` | `@mnemosyne/api` (privé) | Hono : `/api/*` et `/mcp` |
 | `packages/core` | `@mnemosyne/core` (privé) | Logique métier pure (sans DOM ni réseau) |
 | `packages/content` | `@mnemosyne/content` (privé) | Données JSON + schémas zod + chargeur typé |
-| `packages/litha-coffee-loader` | `@k-lopards/litha-coffee-loader` (public ; `litha-coffee-loader` est déjà pris) | Loader café, zéro dépendance |
+| `packages/litha-coffee-loader` | `@k-lopards/litha-coffee-loader` (alias interne ; publié sur npm sous `litha-coffee-machine-loader`, `litha-coffee-loader` étant déjà pris) | Loader café, zéro dépendance |
 
 Imports par sous-chemins (pas de baril global partagé) : `@mnemosyne/core/shared`, `@mnemosyne/core/museum`, `@mnemosyne/core/casino`, `@mnemosyne/core/detective`. Chaque domaine a son `index.ts`.
 

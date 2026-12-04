@@ -39,7 +39,7 @@ Chaque tool a une description en français et en anglais (ce qu'il fait, quand l
 
 ## Brancher un client
 
-Dans les exemples, remplacez `https://mnemosyne-klopards.vercel.app/mcp` par l'URL réelle et `<jeton>` par le jeton du jury. Sans jeton, tout fonctionne sauf l'écriture.
+Dans les exemples, remplacez `<jeton>` par le jeton du jury. Sans jeton, tout fonctionne sauf l'écriture. En local, après `npm run dev`, l'endpoint est `/mcp` sur le port 8787.
 
 ### Claude Code
 
