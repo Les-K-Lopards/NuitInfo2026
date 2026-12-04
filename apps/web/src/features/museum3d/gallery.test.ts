@@ -102,8 +102,9 @@ it('signale la progression mesurable et les erreurs, puis ignore les rappels tar
   error();
   progress(new ProgressEvent('progress', { loaded: 4, total: 4 }));
   const scene = new Group();
-  const mesh = new Mesh();
-  const dispose = vi.spyOn(mesh.material, 'dispose');
+  const material = new MeshBasicMaterial();
+  const mesh = new Mesh(undefined, material);
+  const dispose = vi.spyOn(material, 'dispose');
   scene.add(mesh);
   ready({ scene });
   expect(dispose).toHaveBeenCalledOnce();
