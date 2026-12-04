@@ -28,26 +28,16 @@
   min-block-size: var(--target-min-size);
 }
 
-.spin,
-.cta {
-  min-block-size: var(--target-min-size);
-  padding: var(--space-2) var(--space-5);
-  border: var(--border-width) solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-text-on-accent);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-}
-
-.spin:hover:not(:disabled),
-.cta:hover {
-  background: var(--color-accent-hover);
+.spin {
+  composes: action from '../../../design/surfaces.module.css';
 }
 
 .spin:disabled {
   cursor: progress;
-  opacity: 0.75;
+}
+
+.cta {
+  composes: action from '../../../design/surfaces.module.css';
 }
 
 .cta {

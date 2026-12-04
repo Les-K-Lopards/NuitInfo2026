@@ -14,6 +14,7 @@ import {
 } from '@mnemosyne/core/casino';
 import type { Exhibit, Room } from '@mnemosyne/core/museum';
 import type { Rng } from '@mnemosyne/core/shared';
+import roomStyles from '../../museum/pages/rooms.module.css';
 import { useCasinoSound } from '../sounds';
 import { useCasinoStore } from '../store';
 import panels from './WheelPanels.module.css';
@@ -149,7 +150,12 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
         const cards = deck.filter((c) => c.roomId === room.id);
         const owned = cards.filter((c) => (collection[c.id] ?? 0) > 0).length;
         return (
-          <section key={room.id} aria-labelledby={`cartes-${room.id}`}>
+          <section
+            key={room.id}
+            aria-labelledby={`cartes-${room.id}`}
+            className={`${roomStyles.roomColor} ${styles.room}`}
+            data-room={room.id}
+          >
             <h2 id={`cartes-${room.id}`}>
               {room.title}{' '}
               <span className={styles.meta}>

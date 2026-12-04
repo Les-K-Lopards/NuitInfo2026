@@ -13,6 +13,7 @@ import {
 } from '@mnemosyne/core/casino';
 import type { BluffCard, Exhibit } from '@mnemosyne/core/museum';
 import { createRng, type Rng } from '@mnemosyne/core/shared';
+import { buttonClassName } from '../../../design/Button';
 import { useCoffeeLoader } from '../../cafe/useCoffeeLoader';
 import { fetchLiveBluff } from '../liveBluff';
 import { useCasinoSound } from '../sounds';
@@ -124,7 +125,8 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
   return (
     <div className={styles.game}>
       <p className={styles.balance}>
-        Solde : <strong>{balance} jetons</strong> · cote d’esprit critique : {Math.round(progress.rating)}
+        Solde : <strong>{balance} jetons</strong> · cote d’esprit critique (elle règle la difficulté) :{' '}
+        {Math.round(progress.rating)}
       </p>
       {card ? (
         <article className={styles.card} aria-labelledby="bluff-card-title">
@@ -159,7 +161,12 @@ export function BluffGame({ exhibits, bluffs, fetchImpl, rng: injectedRng }: Rea
           <button type="button" className={styles.primary} onClick={() => showCard(draw())} disabled={loading}>
             Carte suivante
           </button>
-          <button type="button" onClick={() => void surpriseCard()} disabled={loading}>
+          <button
+            type="button"
+            className={buttonClassName('secondary')}
+            onClick={() => void surpriseCard()}
+            disabled={loading}
+          >
             {loading ? 'Fortuna réfléchit…' : 'Carte surprise de Fortuna'}
           </button>
         </div>

@@ -21,8 +21,8 @@ export function CalibrationPanel({ history }: Readonly<{ history: readonly Bluff
     <section aria-labelledby="calibration-title">
       <h2 id="calibration-title">Cotes et calibration</h2>
       <p>
-        Les gains suivent une règle de score « propre », calquée sur le score de Brier : en moyenne,
-        vous gagnez le plus en misant exactement à la hauteur de votre confiance. Ni bluff, ni
+        Gains et pertes sont calculés pour qu’en moyenne, vous gagniez le plus en misant exactement
+        votre vraie confiance (règle de score « propre », dérivée du score de Brier). Ni bluff, ni
         fausse modestie.
       </p>
       <TableScroll label="Table des cotes">

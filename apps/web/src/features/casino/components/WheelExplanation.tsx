@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { formatProbability, WHEEL_PARAMS, type RoomScore } from '@mnemosyne/core/casino';
 import styles from './WheelPanels.module.css';
+import { buttonClassName } from '../../../design/Button';
 
 interface WheelExplanationProps {
   scores: readonly RoomScore[];
@@ -16,7 +17,13 @@ export function WheelExplanation({ scores, labels }: Readonly<WheelExplanationPr
   const { temperature, exploration, epsilon } = WHEEL_PARAMS;
   return (
     <section className={styles.explanation} aria-label="Explication du calcul de la roue">
-      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
+      <button
+        type="button"
+        className={buttonClassName('secondary')}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
         Pourquoi ces chances ?
       </button>
       <div id={panelId} hidden={!open}>

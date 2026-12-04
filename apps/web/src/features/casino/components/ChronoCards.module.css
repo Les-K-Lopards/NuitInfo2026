@@ -12,19 +12,16 @@
 }
 
 .open {
-  min-block-size: var(--target-min-size);
-  padding: var(--space-2) var(--space-5);
-  border: var(--border-width) solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-text-on-accent);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
+  composes: action from '../../../design/surfaces.module.css';
 }
 
-.open[aria-disabled='true'] {
-  cursor: not-allowed;
-  opacity: 0.75;
+.room {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 6px solid var(--room-color);
+}
+
+.room h2 {
+  font-size: var(--font-size-xl);
 }
 
 .live {
@@ -36,14 +33,16 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
   gap: var(--space-3);
+  max-inline-size: none;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .grid li {
   padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
 
