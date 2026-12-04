@@ -17,7 +17,7 @@ Mnémosyne, le Musée des souvenirs du futur (2006→2046), expose un **serveur 
 | Endpoint (Streamable HTTP) | `https://mnemosyne-klopards.vercel.app/mcp` (l'URL publique du site, suivie de `/mcp`) |
 | Lecture | publique, sans jeton |
 | Écriture (`propose_future_memory`) | en-tête `Authorization: Bearer <jeton>` |
-| Jeton de démonstration « jury » | fourni dans le guide du jury (`docs/jury/`) ; faible privilège : il permet **seulement** de proposer un souvenir, soumis à confirmation, modération et limite de débit |
+| Jeton de démonstration « jury » | remis au jury par l'équipe avec le rendu du défi, **jamais publié dans le dépôt** ; faible privilège : il permet **seulement** de proposer un souvenir, soumis à confirmation, modération et limite de débit |
 | Transport local | stdio : `npm run mcp:stdio -w @mnemosyne/api` (voir plus bas) |
 
 Le serveur parle les deux générations du protocole MCP : la révision `2026-07-28` (ère « modern », sans état) et les révisions 2025 (ère « legacy », `initialize`), à la même adresse.
@@ -39,7 +39,7 @@ Chaque tool a une description en français et en anglais (ce qu'il fait, quand l
 
 ## Brancher un client
 
-Dans les exemples, remplacez `<jeton>` par le jeton du jury. Sans jeton, tout fonctionne sauf l'écriture. En local, après `npm run dev`, l'endpoint est `/mcp` sur le port 8787.
+Dans les exemples, remplacez `<jeton>` par le jeton du jury (transmis avec le rendu). Sans jeton, tout fonctionne sauf l'écriture. En local, après `npm run dev`, l'endpoint est `/mcp` sur le port 8787.
 
 ### Claude Code
 
@@ -147,7 +147,7 @@ npx @modelcontextprotocol/inspector --cli --transport http --server-url https://
 | Destruction de données | aucun tool de suppression, de modification ou d'administration |
 | Traçabilité | une ligne JSON par appel sur stderr (tool, statut, client), jamais le texte des visiteurs |
 
-Limites connues : la limite de débit est comptée par instance de serveur (suffisant pour la démo) ; le jeton du jury est public par conception, d'où son privilège minimal.
+Limites connues : la limite de débit est comptée par instance de serveur (suffisant pour la démo) ; le jeton du jury circule hors du dépôt mais reste partagé, d'où son privilège minimal (proposer un souvenir, rien d'autre) et sa révocation simple : retirer l'entrée `jury=…` de `MCP_WRITE_TOKENS` sur Vercel.
 
 ## Usage local (stdio)
 

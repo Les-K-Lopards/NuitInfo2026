@@ -2,7 +2,7 @@
 
 Défi « IA qu'à demander ». Écran partagé : à gauche l'assistant (Claude Desktop ou Claude Code), à droite le site Mnémosyne. Voix off en français, sous-titres.
 
-Préparation : connecteur « Mnémosyne » ajouté avec l'URL `/mcp` et l'en-tête `Authorization: Bearer <jeton du jury>` (voir `README.md`) ; page `/livre-dor` ouverte dans un onglet ; son coupé côté site.
+Préparation : connecteur « Mnémosyne » ajouté avec l'URL `/mcp` et l'en-tête `Authorization: Bearer <jeton du jury>` (jeton transmis avec le rendu, jamais dans le dépôt ; voir `README.md`) ; page `/livre-dor` ouverte dans un onglet ; son coupé côté site.
 
 | Temps | À l'écran | Prompt ou action | Voix off |
 |---|---|---|---|
