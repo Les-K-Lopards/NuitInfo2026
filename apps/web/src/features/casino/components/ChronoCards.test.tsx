@@ -4,10 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { axe } from 'vitest-axe';
 import { exhibits, rooms } from '@mnemosyne/content';
-import { CARDS } from '@mnemosyne/core/casino';
+import { boosterRates, buildDeck, CARDS, RARITIES, RARITY_LABELS } from '@mnemosyne/core/casino';
 import { rngFromSource } from '@mnemosyne/core/shared';
 import { STARTING_BALANCE, useCasinoStore } from '../store';
-import { boosterMessage, ChronoCards } from './ChronoCards';
+import { absentRaritiesNote, boosterMessage, ChronoCards } from './ChronoCards';
 
 /** Une seule œuvre : chaque booster donne 1 nouveauté, 2 doublons et le jackpot de sa salle. */
 const single = exhibits.slice(0, 1);
@@ -26,10 +26,14 @@ describe('ChronoCards', () => {
     useCasinoStore.getState().reset();
   });
 
-  it('affiche les taux d’apparition exacts', () => {
+  it('affiche les taux d’apparition exacts, et nomme sous le tableau les raretés absentes', () => {
     renderCards();
     const table = screen.getByRole('table', { name: /Taux d’apparition/ });
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(4);
+    const note = absentRaritiesNote(boosterRates(buildDeck(single)));
+    const absent = RARITIES.filter((rarity) => note.includes(RARITY_LABELS[rarity]));
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(RARITIES.length - absent.length);
+    expect(absent.length).toBeGreaterThan(0);
+    expect(screen.getByText(note)).toBeInTheDocument();
     expect(screen.getByText(/^Carte à découvrir · /)).toBeInTheDocument();
   });
 
@@ -64,6 +68,14 @@ describe('ChronoCards', () => {
     expect(button).toHaveFocus();
     expect(screen.getByRole('status')).toHaveTextContent('Il faut 5 jetons');
     expect(useCasinoStore.getState().collection).toEqual({});
+  });
+
+  it.each([
+    [{ commune: 0.6, rare: 0.25, epique: 0.12, legendaire: 0.03 }, ''],
+    [{ commune: 0, rare: 0.6, epique: 0.3, legendaire: 0.1 }, 'Aucune carte Commune dans cette collection : leur taux est de 0 %.'],
+    [{ commune: 0, rare: 1, epique: 0, legendaire: 0 }, 'Aucune carte Commune ni Épique ni Légendaire dans cette collection : leur taux est de 0 %.'],
+  ])('absentRaritiesNote(%o) = « %s »', (rates, expected) => {
+    expect(absentRaritiesNote(rates)).toBe(expected);
   });
 
   it('résume un booster sans doublon ni jackpot', () => {

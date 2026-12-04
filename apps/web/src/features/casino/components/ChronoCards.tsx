@@ -10,6 +10,7 @@ import {
   RARITY_LABELS,
   type BoosterResult,
   type ChronoCard,
+  type Rarity,
 } from '@mnemosyne/core/casino';
 import type { Exhibit, Room } from '@mnemosyne/core/museum';
 import type { Rng } from '@mnemosyne/core/shared';
@@ -18,6 +19,15 @@ import { useCasinoStore } from '../store';
 import panels from './WheelPanels.module.css';
 import styles from './ChronoCards.module.css';
 import { TableScroll } from './TableScroll';
+
+/** Les raretés absentes de la collection (taux nul) sont nommées sous le tableau plutôt qu'affichées à 0 %. */
+export function absentRaritiesNote(rates: Readonly<Record<Rarity, number>>): string {
+  const absent = RARITIES.filter((rarity) => rates[rarity] === 0).map((rarity) => RARITY_LABELS[rarity]);
+  if (absent.length === 0) {
+    return '';
+  }
+  return `Aucune carte ${absent.join(' ni ')} dans cette collection : leur taux est de 0 %.`;
+}
 
 interface ChronoCardsProps {
   rooms: readonly Room[];
@@ -73,6 +83,7 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
   const play = useCasinoSound();
   const deck = useMemo(() => buildDeck(exhibits), [exhibits]);
   const rates = useMemo(() => boosterRates(deck), [deck]);
+  const absentNote = absentRaritiesNote(rates);
   const [announcement, setAnnouncement] = useState('');
   const roomTitle = (id: string) => rooms.find((r) => r.id === id)?.title ?? id;
 
@@ -100,7 +111,7 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
             </tr>
           </thead>
           <tbody>
-            {RARITIES.map((rarity) => (
+            {RARITIES.filter((rarity) => rates[rarity] > 0).map((rarity) => (
               <tr key={rarity}>
                 <th scope="row">{RARITY_LABELS[rarity]}</th>
                 <td>{formatProbability(rates[rarity])}</td>
@@ -110,6 +121,7 @@ export function ChronoCards({ rooms, exhibits, secrets = {}, rng }: Readonly<Chr
           </tbody>
         </table>
       </TableScroll>
+      {absentNote && <p>{absentNote}</p>}
       <p>
         Rareté : <strong>Légendaire</strong> pour les hasards heureux, <strong>Épique</strong> pour
         les futurs imaginés, <strong>Rare</strong> pour les œuvres à quiz, <strong>Commune</strong>{' '}
