@@ -27,9 +27,10 @@ describe('JuryPage', () => {
     ]);
     for (const challenge of JURY_CHALLENGES) {
       expect(screen.getByRole('heading', { level: 2, name: challenge.title })).toBeTruthy();
-      expect(screen.getAllByRole('link', { name: challenge.where })[0]?.getAttribute('href')).toBe(
-        challenge.path,
-      );
+      const where = screen.getAllByRole('link', {
+        name: (name) => name.startsWith(challenge.where),
+      })[0];
+      expect(where?.getAttribute('href')).toBe(challenge.path);
     }
     await expectNoAxeViolations(container);
   });
@@ -48,6 +49,15 @@ describe('JuryPage', () => {
       expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
     },
   );
+
+  it('montre Toyota TPS dans le dépôt public, ouvert dans un nouvel onglet', () => {
+    renderPage();
+    const runs = screen.getByRole('link', { name: /runs « TPS Challenge »/ });
+    expect(runs.getAttribute('href')).toBe(
+      'https://github.com/Les-K-Lopards/NuitInfo2026/actions/workflows/appeler-tps-challenge.yml',
+    );
+    expect(runs.getAttribute('target')).toBe('_blank');
+  });
 
   it('affiche l’adresse MCP absolue du site courant', () => {
     renderPage();

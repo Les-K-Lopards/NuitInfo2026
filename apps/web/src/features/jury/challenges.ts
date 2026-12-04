@@ -3,6 +3,7 @@ import { REPOSITORY_URL } from '../../app/shell/navigation';
 export interface JuryChallenge {
   id: string;
   title: string;
+  /** Adresse dans le site, ou URL https (dépôt public) quand le défi se voit hors du site. */
   path: string;
   where: string;
   how: string;
@@ -77,8 +78,8 @@ export const JURY_CHALLENGES: readonly JuryChallenge[] = [
   {
     id: 'tps',
     title: 'Toyota TPS (amélioration continue)',
-    path: '/accessibilite',
-    where: 'Pied de page : Accessibilité et réglages',
+    path: `${REPOSITORY_URL}/actions/workflows/appeler-tps-challenge.yml`,
+    where: 'Dépôt GitHub : runs « TPS Challenge » à chaque push',
     how: 'Le dépôt contient le journal des améliorations (kaizen) et la chaîne de vérification automatique.',
     value:
       'Un projet qui s’améliore à chaque passe : zéro défaut visé, tests et audits à chaque étape.',

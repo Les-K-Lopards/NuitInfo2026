@@ -10,6 +10,15 @@ function absoluteUrl(path: string): string {
   return new URL(path, globalThis.location.href).href;
 }
 
+/** Lien « Où » : page du site, ou dépôt public ouvert dans un nouvel onglet. */
+function WhereLink({ path, label }: Readonly<{ path: string; label: string }>) {
+  return path.startsWith('https://') ? (
+    <ExternalLink href={path}>{label}</ExternalLink>
+  ) : (
+    <Link to={path}>{label}</Link>
+  );
+}
+
 /** Guide du jury : où trouver chaque défi, comment l'essayer et ce qu'il apporte. */
 export default function JuryPage() {
   return (
@@ -30,7 +39,7 @@ export default function JuryPage() {
             <dl className={styles.facts}>
               <dt>Où</dt>
               <dd>
-                <Link to={challenge.path}>{challenge.where}</Link>
+                <WhereLink path={challenge.path} label={challenge.where} />
               </dd>
               {challenge.endpoint && (
                 <>
