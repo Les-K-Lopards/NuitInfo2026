@@ -24,13 +24,14 @@ export default function GuestbookPage() {
 
   return (
     <div className={styles.page}>
-      <PageHeading eyebrow="Mnémosyne">Livre d’or</PageHeading>
+      <PageHeading>Livre d’or</PageHeading>
       <p className={styles.intro}>
-        Nos souvenirs du futur s’effacent. Aidez le musée à s’en souvenir : racontez une réussite humaine que vous
-        avez vécue depuis 2006, ou imaginez celle que vous aimeriez voir d’ici 2046.
+        Laissez une trace de votre visite : racontez une réussite humaine que vous avez vécue depuis 2006, ou imaginez
+        celle que vous aimeriez voir d’ici 2046. Les assistants IA reliés au musée peuvent aussi proposer des
+        souvenirs. Tout est relu avant publication.
       </p>
 
-      <section aria-labelledby="livre-dor-deposer" className={styles.section}>
+      <section aria-labelledby="livre-dor-deposer" className={`${styles.section} ${styles.panel}`}>
         <h2 id="livre-dor-deposer">Déposer un souvenir</h2>
         <MemoryForm onPublished={load} />
       </section>

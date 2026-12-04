@@ -1,6 +1,8 @@
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
+  padding-bottom: var(--space-6);
 }
 
 .intro {
@@ -11,9 +13,17 @@
 
 .section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .section h2 {
   margin: 0;
+}
+
+/* Le formulaire posé sur un pupitre blanc, comme le registre à l'entrée d'une exposition */
+.panel {
+  composes: plaque from '../../../design/surfaces.module.css';
+  max-width: calc(var(--measure) + 2 * var(--space-5));
+  padding: var(--space-5);
 }

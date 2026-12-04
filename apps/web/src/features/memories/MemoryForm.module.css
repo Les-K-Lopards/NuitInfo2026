@@ -7,8 +7,9 @@
 .notice {
   margin: 0;
   padding: var(--space-3) var(--space-4);
-  border-left: var(--focus-ring-width) solid var(--color-accent);
-  background: var(--color-surface);
+  border-left: var(--focus-ring-width) solid var(--color-brass);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
   color: var(--color-text);
 }
 
@@ -40,6 +41,10 @@
 
 .field textarea {
   resize: vertical;
+}
+
+.form button[type='submit'] {
+  justify-self: start;
 }
 
 .field input:focus-visible,
